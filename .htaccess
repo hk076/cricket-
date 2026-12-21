@@ -1,0 +1,23 @@
+# Root .htaccess - Hostinger Shared Hosting Safety
+# Direct all web traffic into /public and block internal directories.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to sensitive application directories
+    RewriteRule ^(app|bin|config|database|docs|routes|storage|tests|src)/ - [F,L,NC]
+
+    # Block hidden files and sensitive extensions
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule \.(sql|log|md|lock|json|ts|tsx|mjs)$ - [F,L,NC]
+
+    # Forward everything else to /public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^(env\.php|env\.example\.php|\.env|\.gitignore)$">
+    Require all denied
+</FilesMatch>

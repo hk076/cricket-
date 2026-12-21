@@ -1,0 +1,1329 @@
+/* Cricket Tournament Management Platform — HK COMPUTERS – RUNIJA
+ * Design System Tokens (Bootstrap 5 Compatible)
+ */
+
+:root {
+  --hk-primary: #0B1F4D;
+  --hk-primary-dark: #071535;
+  --hk-secondary: #FF7A00;
+  --hk-secondary-hover: #E66D00;
+  --hk-bg: #F5F7FB;
+  --hk-surface: #FFFFFF;
+  --hk-text: #10203E;
+  --hk-muted: #5C6B84;
+  --hk-border: #E2E8F0;
+}
+
+body {
+  background-color: var(--hk-bg);
+  color: var(--hk-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hk-navbar {
+  background-color: var(--hk-primary);
+  border-bottom: 3px solid var(--hk-secondary);
+}
+
+.hk-brand-accent {
+  color: var(--hk-secondary);
+}
+
+.hk-card {
+  background-color: var(--hk-surface);
+  border: 1px solid var(--hk-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 10px rgba(11, 31, 77, 0.04);
+}
+
+.hk-hero {
+  background: linear-gradient(135deg, var(--hk-primary) 0%, #163578 100%);
+  color: #FFFFFF;
+  border-radius: 0.875rem;
+}
+
+.hk-btn-accent {
+  background-color: var(--hk-secondary);
+  border-color: var(--hk-secondary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.hk-btn-accent:hover,
+.hk-btn-accent:focus {
+  background-color: var(--hk-secondary-hover);
+  border-color: var(--hk-secondary-hover);
+  color: #FFFFFF;
+}
+
+.hk-footer {
+  margin-top: auto;
+  background-color: var(--hk-surface);
+  border-top: 1px solid var(--hk-border);
+  color: var(--hk-muted);
+  font-size: 0.875rem;
+}
+
+.hk-table th {
+  color: var(--hk-primary);
+  font-weight: 600;
+  background-color: #EEF2F9;
+}
+
+.hk-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ==========================================================================
+ * Phase 4 — Organizer Dashboard Layout & Responsive Sidebar
+ * ========================================================================== */
+
+.hk-dashboard-body {
+  background-color: var(--hk-bg);
+  color: var(--hk-text);
+  min-height: 100vh;
+}
+
+.hk-app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.hk-sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  background-color: var(--hk-primary);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.hk-sidebar-offcanvas {
+  background-color: var(--hk-primary);
+  color: #FFFFFF;
+  width: 272px !important;
+}
+
+.hk-sidebar-brand {
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hk-sidebar-brand-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #FFFFFF;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.hk-sidebar-brand-sub {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.68);
+  letter-spacing: 0.04em;
+}
+
+.hk-sidebar-nav {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1 1 auto;
+}
+
+.hk-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.58rem 0.85rem;
+  border-radius: 0.5rem;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hk-sidebar-link:hover,
+.hk-sidebar-link:focus {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.hk-sidebar-link.active {
+  background-color: var(--hk-secondary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.hk-sidebar-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.hk-sidebar-footer {
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.hk-main-column {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--hk-bg);
+}
+
+.hk-topbar {
+  background-color: var(--hk-surface);
+  border-bottom: 1px solid var(--hk-border);
+  padding: 0.75rem 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.hk-topbar-org-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 0.4rem;
+  border: 1px solid var(--hk-border);
+}
+
+.hk-dashboard-content {
+  padding: 1.5rem 1.25rem 2.25rem;
+  flex: 1 1 auto;
+}
+
+.hk-stat-card {
+  background-color: var(--hk-surface);
+  border: 1px solid var(--hk-border);
+  border-radius: 0.75rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(11, 31, 77, 0.04);
+  border-top: 3px solid var(--hk-primary);
+  height: 100%;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hk-stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(11, 31, 77, 0.07);
+}
+
+.hk-stat-card-accent {
+  border-top-color: var(--hk-secondary);
+}
+
+.hk-stat-card-live {
+  border-top-color: #DC2626;
+}
+
+.hk-stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hk-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hk-stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--hk-primary);
+  line-height: 1.15;
+  margin-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hk-stat-sub {
+  font-size: 0.78rem;
+  color: var(--hk-muted);
+  margin-top: 0.25rem;
+}
+
+.hk-status-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+
+.hk-status-live {
+  background-color: #FEE2E2;
+  color: #B91C1C;
+}
+
+.hk-status-upcoming {
+  background-color: #E0E7FF;
+  color: var(--hk-primary);
+}
+
+.hk-status-completed {
+  background-color: #DCFCE7;
+  color: #166534;
+}
+
+.hk-status-other {
+  background-color: #F1F5F9;
+  color: #475569;
+}
+
+.hk-empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--hk-muted);
+}
+
+.hk-btn-primary {
+  background-color: var(--hk-primary);
+  border-color: var(--hk-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.hk-btn-primary:hover,
+.hk-btn-primary:focus {
+  background-color: var(--hk-primary-dark);
+  border-color: var(--hk-primary-dark);
+  color: #FFFFFF;
+}
+
+.hk-page-link.active .page-link,
+.page-item.active .page-link {
+  background-color: var(--hk-primary);
+  border-color: var(--hk-primary);
+}
+
+.page-link {
+  color: var(--hk-primary);
+}
+
+@media (max-width: 991.98px) {
+  .hk-dashboard-content {
+    padding: 1rem 0.85rem 2rem;
+  }
+
+  .hk-stat-value {
+    font-size: 1.55rem;
+  }
+}
+
+/* ==========================================================================
+ * Phase 5 — Tournament Management Visual Assets
+ * ========================================================================== */
+
+.hk-tourn-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 0.45rem;
+  object-fit: cover;
+  border: 1px solid var(--hk-border);
+  flex-shrink: 0;
+}
+
+.hk-tourn-thumb-fallback {
+  width: 38px;
+  height: 38px;
+  border-radius: 0.45rem;
+  background-color: var(--hk-primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hk-tourn-banner {
+  height: 150px;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.hk-tourn-banner-default {
+  background: linear-gradient(135deg, var(--hk-primary) 0%, #163578 70%, var(--hk-secondary) 100%);
+}
+
+.hk-tourn-logo-lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(11, 31, 77, 0.14);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+ * Phase 7 — Responsive Fixture Calendar Grid
+ * ========================================================================== */
+
+.hk-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.hk-calendar-head {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hk-primary);
+  background-color: #EEF2F9;
+  text-align: center;
+  padding: 0.45rem 0.25rem;
+  border-radius: 0.4rem;
+}
+
+.hk-calendar-cell {
+  min-height: 112px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--hk-border);
+  border-radius: 0.5rem;
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.hk-calendar-cell-empty {
+  background-color: #F8FAFC;
+  border-style: dashed;
+}
+
+.hk-calendar-day {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--hk-muted);
+}
+
+.hk-calendar-event {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  padding: 0.28rem 0.38rem;
+  border-radius: 0.35rem;
+  background-color: #EEF2F9;
+  color: var(--hk-primary);
+  border-left: 3px solid var(--hk-secondary);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hk-calendar-event:hover {
+  background-color: #E0E7FF;
+  color: var(--hk-primary-dark);
+}
+
+@media (max-width: 767.98px) {
+  .hk-calendar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hk-calendar-head,
+  .hk-calendar-cell-empty {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+ * Phase 8 — Mobile-First Ball-by-Ball Live Cricket Scoring Console
+ * ========================================================================== */
+
+.hk-console-title {
+  color: var(--hk-primary);
+}
+
+.hk-label-accent {
+  color: #C2410C;
+}
+
+.hk-console-freehit-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.4rem;
+  background-color: var(--hk-secondary);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.hk-inn-tab {
+  min-height: 36px;
+}
+
+.hk-console-hero .hk-overs-readout {
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hk-chase-box {
+  display: inline-block;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.65rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hk-freehit-strip {
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  background-color: rgba(255, 122, 0, 0.22);
+  border: 1px solid rgba(255, 180, 90, 0.55);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hk-score-big {
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crease strip + Swap Strike */
+.hk-crease-card {
+  overflow: hidden;
+}
+
+.hk-crease-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+}
+
+.hk-crease-slot {
+  padding: 0.8rem 0.95rem;
+  min-width: 0;
+}
+
+.hk-crease-striker {
+  border-left: 4px solid var(--hk-secondary);
+  background-color: #FFFBF7;
+}
+
+.hk-crease-swap-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.45rem;
+  border-left: 1px solid var(--hk-border);
+  border-right: 1px solid var(--hk-border);
+  background-color: #F8FAFC;
+}
+
+.hk-swap-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--hk-border);
+  background-color: #FFFFFF;
+  color: var(--hk-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hk-swap-btn:hover,
+.hk-swap-btn:focus-visible {
+  background-color: var(--hk-primary);
+  border-color: var(--hk-primary);
+  color: #FFFFFF;
+}
+
+@media (max-width: 575.98px) {
+  .hk-crease-grid {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "striker swap"
+      "nonstriker swap";
+  }
+  .hk-crease-striker {
+    grid-area: striker;
+    border-bottom: 1px solid var(--hk-border);
+  }
+  .hk-crease-slot:not(.hk-crease-striker) {
+    grid-area: nonstriker;
+  }
+  .hk-crease-swap-wrap {
+    grid-area: swap;
+    border-right: 0;
+  }
+}
+
+.hk-new-over-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.7rem;
+  background-color: #FFF7ED;
+  border: 1px solid #FDBA74;
+  color: #9A3412;
+}
+
+/* Current Over & Ball Chips */
+.hk-over-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hk-recent-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--hk-border);
+}
+
+.hk-ball-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background-color: #EEF2F9;
+  color: var(--hk-primary);
+  border: 1px solid var(--hk-border);
+}
+
+.hk-ball-chip-sm {
+  min-width: 28px;
+  height: 28px;
+  font-size: 0.7rem;
+  padding: 0 0.35rem;
+  opacity: 0.88;
+}
+
+.hk-ball-slot {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px dashed #CBD5E1;
+  background-color: #F8FAFC;
+}
+
+.hk-ball-b {
+  background-color: #DCFCE7;
+  color: #166534;
+  border-color: #86EFAC;
+}
+
+.hk-ball-e {
+  background-color: #FEF3C7;
+  color: #92400E;
+  border-color: #FCD34D;
+}
+
+.hk-ball-w {
+  background-color: #FEE2E2;
+  color: #B91C1C;
+  border-color: #FCA5A5;
+}
+
+@keyframes hkScoreBump {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-2px) scale(1.06); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes hkScoreBoundary {
+  0% { transform: translateY(0) scale(1); text-shadow: 0 0 0 rgba(255, 122, 0, 0); }
+  30% { transform: translateY(-3px) scale(1.11); text-shadow: 0 0 18px rgba(255, 162, 64, 0.72); }
+  100% { transform: translateY(0) scale(1); text-shadow: 0 0 0 rgba(255, 122, 0, 0); }
+}
+
+@keyframes hkHeroBoundaryPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 122, 0, 0.45); }
+  100% { box-shadow: 0 0 0 10px rgba(255, 122, 0, 0); }
+}
+
+@keyframes hkWicketFlash {
+  0% { color: #FFFFFF; }
+  35% { color: #FCA5A5; }
+  100% { color: #FFFFFF; }
+}
+
+@keyframes hkBallEnter {
+  0% { opacity: 0; transform: scale(0.55) translateY(4px); }
+  65% { opacity: 1; transform: scale(1.07) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes hkBallBoundaryRing {
+  0% { opacity: 0; transform: scale(0.55) translateY(4px); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  55% { opacity: 1; transform: scale(1.12) translateY(0); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.22); }
+  100% { opacity: 1; transform: scale(1) translateY(0); box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+}
+
+@keyframes hkBallWicketPop {
+  0% { opacity: 0; transform: scale(0.55); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+  50% { opacity: 1; transform: scale(1.12); box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.22); }
+  100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+}
+
+.hk-anim-score-run {
+  display: inline-block;
+  transform-origin: left center;
+  animation: hkScoreBump 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hk-anim-score-boundary {
+  display: inline-block;
+  transform-origin: left center;
+  animation: hkScoreBoundary 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hk-anim-score-wicket {
+  display: inline-block;
+  transform-origin: left center;
+  animation: hkWicketFlash 520ms ease-out;
+}
+
+.hk-anim-hero-boundary {
+  animation: hkHeroBoundaryPulse 650ms ease-out;
+}
+
+.hk-ball-enter {
+  animation: hkBallEnter 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hk-ball-enter-boundary {
+  animation: hkBallBoundaryRing 580ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hk-ball-enter-wicket {
+  animation: hkBallWicketPop 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-anim-score-run,
+  .hk-anim-score-boundary,
+  .hk-anim-score-wicket,
+  .hk-anim-hero-boundary,
+  .hk-ball-enter,
+  .hk-ball-enter-boundary,
+  .hk-ball-enter-wicket {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Tactile Quick Scoring Keypad */
+.hk-pad-runs-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.hk-pad-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .hk-pad-runs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hk-pad-actions-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hk-pad-actions-grid .hk-pad-wicket {
+    grid-column: span 2;
+  }
+}
+
+.hk-pad-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 1px solid var(--hk-border);
+  background-color: #FFFFFF;
+  color: var(--hk-primary);
+  border-radius: 0.65rem;
+  transition: transform 0.08s ease, background-color 0.12s ease;
+}
+
+.hk-pad-btn:active {
+  transform: scale(0.97);
+}
+
+.hk-pad-btn:hover,
+.hk-pad-btn:focus-visible {
+  background-color: #EEF2F9;
+  color: var(--hk-primary);
+}
+
+.hk-pad-main {
+  font-size: 1.15rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hk-pad-sub {
+  font-size: 0.66rem;
+  font-weight: 600;
+  opacity: 0.72;
+  letter-spacing: 0.03em;
+}
+
+.hk-pad-boundary {
+  background-color: var(--hk-primary);
+  color: #FFFFFF;
+  border-color: var(--hk-primary);
+}
+
+.hk-pad-boundary:hover,
+.hk-pad-boundary:focus-visible {
+  background-color: var(--hk-primary-dark);
+  color: #FFFFFF;
+}
+
+.hk-pad-extra {
+  background-color: #FFF7ED;
+  color: #C2410C;
+  border-color: #FDBA74;
+}
+
+.hk-pad-extra:hover,
+.hk-pad-extra:focus-visible {
+  background-color: #FFEDD5;
+  color: #9A3412;
+}
+
+.hk-pad-more {
+  background-color: #F1F5F9;
+  color: var(--hk-primary);
+  border-color: #CBD5E1;
+  font-size: 0.78rem;
+}
+
+.hk-pad-wicket {
+  background-color: #DC2626;
+  color: #FFFFFF;
+  border-color: #DC2626;
+}
+
+.hk-pad-wicket:hover,
+.hk-pad-wicket:focus-visible {
+  background-color: #B91C1C;
+  color: #FFFFFF;
+}
+
+/* Extras & Wicket Drawers */
+.hk-drawer {
+  border: 1px solid var(--hk-border);
+  border-radius: 0.7rem;
+  padding: 0.9rem;
+  background-color: #F8FAFC;
+}
+
+.hk-wicket-drawer {
+  border-color: #FCA5A5;
+  background-color: #FEF2F2;
+}
+
+.hk-extra-group {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hk-extra-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hk-chip-btn {
+  min-height: 40px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #FDBA74;
+  background-color: #FFFFFF;
+  color: #C2410C;
+  font-weight: 700;
+  border-radius: 0.5rem;
+}
+
+.hk-chip-btn:hover,
+.hk-chip-btn:focus-visible {
+  background-color: #FFEDD5;
+  color: #9A3412;
+}
+
+.hk-dismissal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.hk-dismissal-btn {
+  min-height: 40px;
+  border: 1px solid #E2E8F0;
+  background-color: #FFFFFF;
+  color: var(--hk-primary);
+  font-weight: 600;
+  border-radius: 0.5rem;
+}
+
+.hk-dismissal-btn:hover:not(:disabled) {
+  border-color: #DC2626;
+  color: #B91C1C;
+}
+
+.hk-dismissal-btn.is-selected {
+  background-color: #DC2626;
+  border-color: #DC2626;
+  color: #FFFFFF;
+}
+
+.hk-dismissal-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Bowler Rotation Rail */
+@media (min-width: 992px) {
+  .hk-bowler-rail {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.hk-active-bowler {
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.6rem;
+  background-color: #F5F7FB;
+  border-left: 4px solid var(--hk-primary);
+}
+
+.hk-bowler-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.hk-bowler-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--hk-border);
+  background-color: #FFFFFF;
+  color: var(--hk-primary);
+  text-align: left;
+}
+
+.hk-bowler-row:hover:not(:disabled):not(.is-active),
+.hk-bowler-row:focus-visible:not(:disabled) {
+  border-color: var(--hk-secondary);
+  background-color: #FFFBF7;
+}
+
+.hk-bowler-row.is-active {
+  border-color: var(--hk-primary);
+  background-color: #EEF2F9;
+}
+
+.hk-bowler-row.is-locked {
+  opacity: 0.55;
+  background-color: #F8FAFC;
+  cursor: not-allowed;
+}
+
+.hk-bowler-meta {
+  font-size: 0.73rem;
+}
+
+.hk-bowler-state {
+  flex-shrink: 0;
+  color: #C2410C;
+}
+
+.hk-bowler-row.is-active .hk-bowler-state {
+  color: var(--hk-primary);
+}
+
+.hk-bowler-row.is-locked .hk-bowler-state {
+  color: #64748B;
+}
+
+.hk-summary-clean {
+  cursor: pointer;
+}
+
+.hk-row-active {
+  background-color: #FFFBF7;
+}
+
+.hk-shortcuts-hint kbd {
+  background-color: #EEF2F9;
+  color: var(--hk-primary);
+  border: 1px solid #CBD5E1;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.35rem;
+}
+
+/* ==========================================================================
+ * Phase 9 — Scorecards, Points Table, Leaderboards & Awards
+ * ========================================================================== */
+
+.hk-fow-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.45rem;
+  background-color: #F8FAFC;
+  border: 1px solid var(--hk-border);
+  color: var(--hk-primary);
+}
+
+.hk-over-row {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--hk-border);
+  border-radius: 0.55rem;
+  background-color: #FFFFFF;
+}
+
+.hk-qual-row {
+  background-color: #F0FDF4;
+  border-left: 3px solid #16A34A;
+}
+
+.hk-leader-card {
+  border-top: 3px solid var(--hk-secondary);
+}
+
+.hk-btn-secondary {
+  background-color: var(--hk-secondary);
+  border-color: var(--hk-secondary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.hk-btn-secondary:hover,
+.hk-btn-secondary:focus {
+  background-color: #E06B00;
+  border-color: #E06B00;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+ * Phase 10 — Public Cricket Website & Live Match Center
+ * ========================================================================== */
+
+.hk-pub-hero {
+  background: linear-gradient(135deg, var(--hk-primary) 0%, #143273 65%, #1D4394 100%);
+  box-shadow: 0 10px 28px rgba(11, 31, 77, 0.16);
+}
+
+.hk-pub-hero-stat {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.75rem;
+  padding: 0.9rem 0.65rem;
+}
+
+.hk-pub-scoreboard {
+  background: linear-gradient(135deg, var(--hk-primary) 0%, #132F6E 70%, #0E2354 100%);
+  box-shadow: 0 10px 28px rgba(11, 31, 77, 0.18);
+}
+
+.hk-pub-rate-box {
+  min-width: 78px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.65rem;
+  padding: 0.4rem 0.65rem;
+}
+
+.hk-pub-match-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.hk-pub-match-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11, 31, 77, 0.1);
+  border-color: rgba(255, 122, 0, 0.45);
+}
+
+.hk-pub-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--hk-border);
+  flex-shrink: 0;
+}
+
+.hk-pub-logo-fallback {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hk-pub-logo-md {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.hk-pub-logo-md-fallback {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+.hk-pub-logo-xl {
+  width: 72px;
+  height: 72px;
+  border-radius: 0.75rem;
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hk-pub-banner-sm {
+  height: 112px;
+  background-size: cover;
+  background-position: center;
+}
+
+.hk-pub-banner-lg {
+  height: 170px;
+  background-size: cover;
+  background-position: center;
+}
+
+.hk-pub-banner-default {
+  background: linear-gradient(135deg, var(--hk-primary) 0%, #163578 65%, var(--hk-secondary) 100%);
+}
+
+.hk-pub-live-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+.hk-live-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #DC2626;
+  animation: hkPulse 1.4s ease-in-out infinite;
+}
+
+.hk-live-dot-white {
+  background: #FFFFFF;
+  width: 7px;
+  height: 7px;
+}
+
+@keyframes hkPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.hk-commentary-list {
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+@media (max-width: 767.98px) {
+  .hk-pub-hero {
+    padding: 1.5rem 1.25rem !important;
+  }
+  .hk-pub-banner-lg {
+    height: 120px;
+  }
+  .hk-commentary-list {
+    max-height: 360px;
+  }
+}
+
+/* ===== Phase 11 — Progressive Web Application & Offline Queue ===== */
+.hk-offline-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1080;
+  background: #B45309;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.45rem 1rem;
+  letter-spacing: 0.01em;
+}
+
+.hk-sw-update-banner {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1090;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--hk-primary);
+  color: #FFFFFF;
+  padding: 0.65rem 1rem;
+  border-radius: 0.65rem;
+  box-shadow: 0 10px 28px rgba(11, 31, 77, 0.28);
+}
+
+.hk-ios-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(11, 31, 77, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.hk-ios-modal-card {
+  width: 100%;
+  max-width: 380px;
+  background: #FFFFFF;
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+  box-shadow: 0 20px 45px rgba(11, 31, 77, 0.32);
+}
+
+.hk-text-primary {
+  color: var(--hk-primary);
+}
+
+.hk-offline-queue-card {
+  border-left: 4px solid var(--hk-primary);
+}
+
+.hk-conn-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.5rem;
+  border-radius: 0.3rem;
+}
+
+.hk-conn-online {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.hk-conn-offline {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.hk-queue-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.35rem;
+  background: #EFF6FF;
+  color: var(--hk-primary);
+  border: 1px solid #BFDBFE;
+}
+
+.hk-queue-chip-conflict {
+  background: #FEE2E2;
+  color: #991B1B;
+  border-color: #FCA5A5;
+}
+
+.hk-queue-chip-error {
+  background: #FFEDD5;
+  color: #9A3412;
+  border-color: #FDBA74;
+}
+
+.hk-conflict-box {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+}
+

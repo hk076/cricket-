@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1F4D">
+  <title>Offline — HK Cricket SaaS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <style>
+    :root { --hk-primary: #0B1F4D; --hk-secondary: #FF7A00; --hk-bg: #F5F7FB; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--hk-bg);
+      color: #1E293B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 1rem;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(11, 31, 77, 0.12);
+      border-top: 4px solid var(--hk-secondary);
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1rem;
+      border-radius: 1rem;
+      display: block;
+    }
+    h1 { color: var(--hk-primary); font-size: 1.4rem; margin: 0 0 0.5rem; }
+    p { font-size: 0.92rem; color: #64748B; line-height: 1.5; margin: 0 0 1.25rem; }
+    .note {
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      color: #9A3412;
+      font-size: 0.84rem;
+      border-radius: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 1.25rem;
+      text-align: left;
+    }
+    .actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.25rem;
+      border-radius: 0.55rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--hk-primary); color: #FFFFFF; }
+    .btn-accent { background: var(--hk-secondary); color: #FFFFFF; }
+    .status { font-size: 0.8rem; color: #64748B; margin-top: 1rem; }
+    .brand { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #94A3B8; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="/assets/icons/icon-192.png" alt="HK Cricket" class="logo">
+    <h1>You Are Offline</h1>
+    <p>No internet connection is currently available. Private pages and live server feeds are intentionally not cached in shared storage for your security.</p>
+    <div class="note">
+      <strong>Authorized Scorer?</strong> Any deliveries you entered while disconnected in the Live Scoring panel are saved locally in IndexedDB and will sync automatically once your connection returns.
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-accent" id="retryBtn">Try Again</button>
+      <a href="/" class="btn btn-primary">Home</a>
+    </div>
+    <div class="status" id="netStatus">Waiting for network connection…</div>
+    <div class="brand">HK COMPUTERS &ndash; RUNIJA &middot; WE DESIGN | WE DEVELOP | WE DELIVER</div>
+  </main>
+  <script>
+    (function () {
+      var btn = document.getElementById('retryBtn');
+      var st = document.getElementById('netStatus');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          window.location.reload();
+        });
+      }
+      window.addEventListener('online', function () {
+        if (st) st.textContent = 'Connection restored! Reloading…';
+        window.setTimeout(function () { window.location.reload(); }, 600);
+      });
+    })();
+  </script>
+</body>
+</html>

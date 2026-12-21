@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HK Cricket SaaS">
+  <defs>
+    <linearGradient id="hkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1F4D"/>
+      <stop offset="100%" stop-color="#143273"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#hkBg)"/>
+  <!-- Cricket ball seam motif -->
+  <circle cx="256" cy="240" r="128" fill="#FF7A00"/>
+  <path d="M168 148 Q256 240 168 332" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 14"/>
+  <path d="M344 148 Q256 240 344 332" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 14"/>
+  <!-- Stumps bar -->
+  <rect x="196" y="392" width="16" height="48" rx="6" fill="#FFFFFF"/>
+  <rect x="248" y="392" width="16" height="48" rx="6" fill="#FFFFFF"/>
+  <rect x="300" y="392" width="16" height="48" rx="6" fill="#FFFFFF"/>
+  <rect x="188" y="382" width="136" height="12" rx="6" fill="#FF7A00"/>
+</svg>

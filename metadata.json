@@ -1,0 +1,6 @@
+{
+  "name": "Cricket Tournament Management Platform",
+  "description": "Multi-tenant cricket tournament management and live scoring SaaS platform by HK COMPUTERS – RUNIJA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
