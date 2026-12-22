@@ -8,4 +8,4 @@ coverage/
 !.env.example
 config/env.php
 storage/logs/*.log
-
+storage/cache/

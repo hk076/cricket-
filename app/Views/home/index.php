@@ -18,46 +18,87 @@ $renderLogo = static function (?string $logoPath, string $shortName, string $col
     return '<span class="hk-pub-logo-fallback" style="background:' . e($safeColor) . ';">' . e(mb_strtoupper(mb_substr($shortName, 0, 3))) . '</span>';
 };
 ?>
-<section class="hk-pub-hero p-4 p-md-5 rounded-4 text-white mb-4">
+<section class="hk-pub-hero p-4 p-md-5 text-white mb-4">
     <div class="row align-items-center g-4">
-        <div class="col-12 col-lg-8">
-            <div class="text-uppercase small fw-semibold hk-brand-accent mb-2"><?= e($tagline) ?></div>
-            <h1 class="display-6 fw-bold mb-2">Live Cricket Scores, Tournaments &amp; Verified Scorecards</h1>
-            <p class="mb-4 text-white-75">
-                Follow ball-by-ball action, league standings, net run rates, player stats, and public fixtures across tournaments powered by <?= e($developer) ?>.
+        <div class="col-12 col-lg-7">
+            <div class="small text-uppercase fw-bold mb-2" style="color:#fb923c;letter-spacing:0.12em;"><?= e($tagline) ?> &middot; PUBLIC BROADCAST PORTAL</div>
+            <h1 class="display-6 fw-bold mb-2">Live Cricket Scores, Hawk-Eye 3D &amp; Verified Scorecards</h1>
+            <p class="mb-4 text-white-75" style="max-width:560px;">
+                Follow real-time scores, interactive 3D stadium ball tracking, pitch maps, wagon wheels, league standings, and YouTube Live streams powered by <?= e($developer) ?>.
             </p>
-            <div class="d-flex flex-wrap gap-2">
-                <a href="/live" class="btn hk-btn-accent px-4">Live Matches</a>
-                <a href="/series" class="btn btn-outline-light px-4">Browse Tournaments</a>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                <a href="/3d-stadium" class="btn hk-btn-accent px-4">Open 3D Match Center</a>
+                <a href="/live" class="btn btn-outline-light px-4">Live Matches</a>
+                <a href="/admin" class="btn btn-sm btn-outline-light px-3 d-inline-flex align-items-center opacity-75">Admin Backend &rarr;</a>
             </div>
-        </div>
-        <div class="col-12 col-lg-4">
-            <div class="row g-2 text-center">
-                <div class="col-6">
-                    <div class="hk-pub-hero-stat">
-                        <div class="h3 fw-bold mb-0 hk-brand-accent"><?= (int) ($counts['live'] ?? 0) ?></div>
-                        <div class="small text-white-75">Live Now</div>
+            <div class="row g-2 text-center" style="max-width:500px;">
+                <div class="col-3">
+                    <div class="hk-pub-hero-stat py-2">
+                        <div class="h4 fw-bold mb-0" style="color:#fb923c;"><?= (int) ($counts['live'] ?? 0) ?></div>
+                        <div class="small text-white-75">Live</div>
                     </div>
                 </div>
-                <div class="col-6">
-                    <div class="hk-pub-hero-stat">
-                        <div class="h3 fw-bold mb-0"><?= (int) ($counts['tournaments'] ?? 0) ?></div>
-                        <div class="small text-white-75">Tournaments</div>
+                <div class="col-3">
+                    <div class="hk-pub-hero-stat py-2">
+                        <div class="h4 fw-bold mb-0"><?= (int) ($counts['tournaments'] ?? 0) ?></div>
+                        <div class="small text-white-75">Series</div>
                     </div>
                 </div>
-                <div class="col-6">
-                    <div class="hk-pub-hero-stat">
-                        <div class="h3 fw-bold mb-0"><?= (int) ($counts['upcoming'] ?? 0) ?></div>
+                <div class="col-3">
+                    <div class="hk-pub-hero-stat py-2">
+                        <div class="h4 fw-bold mb-0"><?= (int) ($counts['upcoming'] ?? 0) ?></div>
                         <div class="small text-white-75">Upcoming</div>
                     </div>
                 </div>
-                <div class="col-6">
-                    <div class="hk-pub-hero-stat">
-                        <div class="h3 fw-bold mb-0"><?= (int) ($counts['completed'] ?? 0) ?></div>
+                <div class="col-3">
+                    <div class="hk-pub-hero-stat py-2">
+                        <div class="h4 fw-bold mb-0"><?= (int) ($counts['completed'] ?? 0) ?></div>
                         <div class="small text-white-75">Results</div>
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="col-12 col-lg-5">
+            <div class="hk-stadium-stage hk-stadium-stage-sm"
+                 data-hk-stadium-3d="1"
+                 data-camera="stadium"
+                 data-auto-demo="true">
+                <canvas class="hk-stadium-canvas" aria-label="Photorealistic 3D cricket stadium broadcast preview"></canvas>
+                <div class="hk-stadium-hud-top">
+                    <span class="hk-stadium-badge"><span class="hk-live-pip-sm"></span> HAWK-EYE 3D</span>
+                </div>
+                <div class="hk-stadium-callout" aria-live="polite"></div>
+                <div class="hk-stadium-controls">
+                    <div class="d-flex gap-1">
+                        <button type="button" class="hk-shot-btn hk-shot-four" data-sim-shot="four">4</button>
+                        <button type="button" class="hk-shot-btn hk-shot-six" data-sim-shot="six">6</button>
+                        <button type="button" class="hk-shot-btn hk-shot-wicket" data-sim-shot="wicket">W</button>
+                    </div>
+                    <a href="/3d-stadium" class="hk-cam-btn is-active text-decoration-none">Full Broadcast &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mobile App Download Promo Strip -->
+<section class="hk-app-promo p-3 p-md-4 mb-4" aria-label="Download HK Cricket Mobile App">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="hk-app-icon-tile">
+                <img src="/assets/icons/icon-192.png" alt="HK Cricket App Icon">
+            </div>
+            <div>
+                <div class="badge bg-success-subtle text-success mb-1" style="font-size:0.65rem;letter-spacing:0.06em;">ANDROID &middot; IPHONE &middot; PC &middot; &lt; 2 MB</div>
+                <h2 class="h6 fw-bold text-white mb-0">Get the HK Cricket Mobile App</h2>
+                <div class="small text-white-75">Live ball-by-ball scores, 3D Hawk-Eye &amp; offline ground scoring right on your Home Screen.</div>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <a href="/download-app" class="hk-getapp-btn px-4 py-2">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download App</span>
+            </a>
         </div>
     </div>
 </section>

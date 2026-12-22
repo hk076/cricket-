@@ -63,10 +63,12 @@ $selB = $buildSelectionMap($teamBPlayers);
     </div>
     <div class="d-flex flex-wrap gap-2">
         <a href="/matches/<?= e($matchUuid) ?>/scorecard" class="btn btn-outline-primary btn-sm">Full Scorecard</a>
+        <a href="/matches/<?= e($matchUuid) ?>/print" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm">Print Sheet</a>
         <?php if (\App\Core\TenantContext::hasPermission('scoring.assist') || \App\Core\TenantContext::hasPermission('scoring.live')): ?>
             <a href="/scoring/<?= e($matchUuid) ?>" class="btn hk-btn-accent btn-sm">Live Scorer</a>
         <?php endif; ?>
         <?php if ($canManage): ?>
+            <a href="/streaming?match=<?= e($matchUuid) ?>" class="btn btn-outline-warning btn-sm">Stream / OBS</a>
             <a href="/matches/<?= e($matchUuid) ?>/edit" class="btn btn-outline-secondary btn-sm">Edit Details</a>
         <?php endif; ?>
         <a href="/fixtures" class="btn hk-btn-primary btn-sm">Fixtures</a>

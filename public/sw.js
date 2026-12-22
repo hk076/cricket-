@@ -10,13 +10,19 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'hk-cricket-static-v1';
+var CACHE_VERSION = 'hk-cricket-static-v5';
 var OFFLINE_URL = '/offline.html';
 
 var STATIC_PRECACHE = [
   OFFLINE_URL,
   '/manifest.webmanifest',
   '/assets/css/theme.css',
+  '/assets/css/theme-3d.css',
+  '/assets/css/theme-pro.css',
+  '/assets/js/stadium-3d.js',
+  '/assets/js/i18n.js',
+  '/assets/js/advanced-tools.js',
+  '/assets/js/overlay.js',
   '/assets/js/pwa.js',
   '/assets/js/public_live.js',
   '/assets/js/scoring.js',
@@ -27,14 +33,22 @@ var STATIC_PRECACHE = [
   '/assets/icons/apple-touch-icon.png'
 ];
 
-var STATIC_PATH_PREFIXES = ['/assets/css/', '/assets/js/', '/assets/icons/'];
+var STATIC_PATH_PREFIXES = ['/assets/css/', '/assets/js/', '/assets/icons/', '/assets/images/'];
 var EXACT_STATIC_PATHS = ['/offline.html', '/manifest.webmanifest'];
 
 function isPrivateOrApiPath(pathname) {
   if (pathname.indexOf('/api/') === 0) return true;
   var blockedPrefixes = [
+    '/admin',
+    '/registrations',
+    '/finances',
+    '/director',
     '/dashboard',
     '/scoring',
+    '/streaming',
+    '/scorers',
+    '/reports',
+    '/overlay',
     '/organization',
     '/organizations',
     '/profile',

@@ -172,10 +172,10 @@ final class TournamentService
             $errors['no_ball_runs'][] = 'No-ball runs penalty must be between 0 and 5.';
         }
 
-        $pointsWin = is_numeric((string) ($input['points_win'] ?? 2)) ? (float) $input['points_win'] : -1.0;
-        $pointsTie = is_numeric((string) ($input['points_tie'] ?? 1)) ? (float) $input['points_tie'] : -1.0;
-        $pointsNr = is_numeric((string) ($input['points_no_result'] ?? 1)) ? (float) $input['points_no_result'] : -1.0;
-        $pointsLoss = is_numeric((string) ($input['points_loss'] ?? 0)) ? (float) $input['points_loss'] : -1.0;
+        $pointsWin = is_numeric((string) ($input['points_win'] ?? 2)) ? (float) ($input['points_win'] ?? 2) : -1.0;
+        $pointsTie = is_numeric((string) ($input['points_tie'] ?? 1)) ? (float) ($input['points_tie'] ?? 1) : -1.0;
+        $pointsNr = is_numeric((string) ($input['points_no_result'] ?? 1)) ? (float) ($input['points_no_result'] ?? 1) : -1.0;
+        $pointsLoss = is_numeric((string) ($input['points_loss'] ?? 0)) ? (float) ($input['points_loss'] ?? 0) : -1.0;
         if ($pointsWin < 0 || $pointsTie < 0 || $pointsNr < 0 || $pointsLoss < 0 || $pointsWin > 10) {
             $errors['points_win'][] = 'Points configuration must be non-negative values (max 10 for win).';
         }

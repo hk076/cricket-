@@ -146,7 +146,10 @@ final class MatchService
 
         $matchNumber = $d['match_number'] ?? $this->matches->nextMatchNumber($organizationId, $d['tournament_id']);
 
-        $pdo->beginTransaction();
+        $ownsTx = !$pdo->inTransaction();
+        if ($ownsTx) {
+            $pdo->beginTransaction();
+        }
         try {
             $stmt = $pdo->prepare(
                 'INSERT INTO matches (
@@ -187,9 +190,11 @@ final class MatchService
             // Optional inline official assignments from creation form
             $this->applyInlineOfficials($pdo, $organizationId, $matchId, $input);
 
-            $pdo->commit();
+            if ($ownsTx) {
+                $pdo->commit();
+            }
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) {
+            if ($ownsTx && $pdo->inTransaction()) {
                 $pdo->rollBack();
             }
             Logger::error('Failed creating match', ['org_id' => $organizationId, 'error' => $e->getMessage()]);
@@ -481,7 +486,10 @@ final class MatchService
         $newStatus = (string) $existing['status'] === 'scheduled' ? 'toss' : (string) $existing['status'];
 
         $pdo = Database::connection();
-        $pdo->beginTransaction();
+        $ownsTx = !$pdo->inTransaction();
+        if ($ownsTx) {
+            $pdo->beginTransaction();
+        }
         try {
             $stmt = $pdo->prepare(
                 'UPDATE matches
@@ -504,9 +512,11 @@ final class MatchService
             $this->upsertPendingInnings($pdo, $organizationId, (int) $existing['tournament_id'], $matchId, 1, $battingFirstId, $bowlingFirstId, $maxBalls);
             $this->upsertPendingInnings($pdo, $organizationId, (int) $existing['tournament_id'], $matchId, 2, $bowlingFirstId, $battingFirstId, $maxBalls);
 
-            $pdo->commit();
+            if ($ownsTx) {
+                $pdo->commit();
+            }
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) {
+            if ($ownsTx && $pdo->inTransaction()) {
                 $pdo->rollBack();
             }
             Logger::error('Failed saving toss setup', ['match_uuid' => $matchUuid, 'error' => $e->getMessage()]);
@@ -701,7 +711,10 @@ final class MatchService
         }
 
         $pdo = Database::connection();
-        $pdo->beginTransaction();
+        $ownsTx = !$pdo->inTransaction();
+        if ($ownsTx) {
+            $pdo->beginTransaction();
+        }
         try {
             $del = $pdo->prepare(
                 'DELETE FROM match_players WHERE organization_id = :org_id AND match_id = :match_id AND team_id = :team_id'
@@ -753,9 +766,11 @@ final class MatchService
                 ]);
             }
 
-            $pdo->commit();
+            if ($ownsTx) {
+                $pdo->commit();
+            }
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) {
+            if ($ownsTx && $pdo->inTransaction()) {
                 $pdo->rollBack();
             }
             Logger::error('Failed saving Playing XI', ['match_uuid' => $matchUuid, 'error' => $e->getMessage()]);
@@ -870,7 +885,10 @@ final class MatchService
         $createdCount = 0;
         $nextMatchNo = $this->matches->nextMatchNumber($organizationId, $tournamentId);
 
-        $pdo->beginTransaction();
+        $ownsTx = !$pdo->inTransaction();
+        if ($ownsTx) {
+            $pdo->beginTransaction();
+        }
         try {
             $ins = $pdo->prepare(
                 'INSERT INTO matches (
@@ -934,9 +952,11 @@ final class MatchService
                 ':id'     => $tournamentId,
             ]);
 
-            $pdo->commit();
+            if ($ownsTx) {
+                $pdo->commit();
+            }
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) {
+            if ($ownsTx && $pdo->inTransaction()) {
                 $pdo->rollBack();
             }
             Logger::error('Fixture generation failed', ['tourn_id' => $tournamentId, 'error' => $e->getMessage()]);

@@ -551,6 +551,12 @@ final class PublicCricketService
         }
 
         $awards = $this->repo->listPublicAwards($orgId, $tournId, $matchId);
+        $streams = [];
+        try {
+            $streams = (new StreamingService())->getPublicStreamsForMatch($orgId, $matchId);
+        } catch (\Throwable) {
+            $streams = [];
+        }
 
         $result = [
             'match' => [
@@ -587,6 +593,7 @@ final class PublicCricketService
             'innings_briefs'    => $inningsBriefs,
             'live'              => $live,
             'awards'            => $awards,
+            'streams'           => $streams,
             'total_ball_events' => $totalBallEvents,
             'poll_interval_ms'  => $pollIntervalMs,
             'updated_at_utc'    => gmdate('Y-m-d\TH:i:s\Z'),

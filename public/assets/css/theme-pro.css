@@ -1,0 +1,376 @@
+/* ==========================================================================
+ * HK Cricket Live — Modern Sports Broadcast App Design System (v5)
+ * Inspired by FotMob / OneFootball / Cricbuzz / ESPNcricinfo
+ * Crisp typography, airy card hierarchy, sleek navbar, mobile bottom tab bar
+ * & always-visible Mobile App Install experience.
+ * ========================================================================== */
+
+:root {
+  --hk-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --hk-font-display: "Barlow Condensed", "Plus Jakarta Sans", system-ui, sans-serif;
+  --hk-obsidian: #070f1d;
+  --hk-slate-900: #0c172a;
+  --hk-slate-800: #16233a;
+  --hk-emerald: #10b981;
+  --hk-emerald-dark: #059669;
+  --hk-orange: #f97316;
+  --hk-canvas: #f2f5f9;
+  --hk-card-bg: #ffffff;
+  --hk-line: rgba(15, 23, 42, 0.08);
+  --hk-text-main: #0f172a;
+  --hk-text-sub: #64748b;
+  --hk-radius: 16px;
+  --hk-radius-sm: 10px;
+  --hk-elev-1: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.035);
+  --hk-elev-2: 0 12px 32px -10px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+html, body {
+  font-family: var(--hk-font-sans);
+  background-color: var(--hk-canvas);
+  color: var(--hk-text-main);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+/* Crisp condensed broadcast score numerals */
+.hk-score-num,
+.display-5,
+.display-6,
+.hk-stat-value,
+#simScore,
+#simCrr,
+#simRrr,
+#mc-score {
+  font-family: var(--hk-font-display);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+ * Sleek Single-Line Top Navbar (Decluttered + Visible Get App Button)
+ * ========================================================================== */
+.hk-pub-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.hk-navbar {
+  background: rgba(7, 15, 29, 0.96);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 4px 24px rgba(2, 6, 23, 0.2);
+  min-height: 60px;
+}
+
+.hk-brand-wordmark {
+  font-family: var(--hk-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.hk-nav-link {
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  color: rgba(226, 232, 240, 0.84) !important;
+  padding: 0.44rem 0.72rem !important;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.hk-nav-link:hover,
+.hk-nav-link:focus {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff !important;
+}
+
+.hk-nav-highlight {
+  color: #fb923c !important;
+  background: rgba(249, 115, 22, 0.12);
+}
+
+.hk-nav-highlight:hover {
+  background: rgba(249, 115, 22, 0.22);
+  color: #fdba74 !important;
+}
+
+.hk-dropdown-menu {
+  background: #0c172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.4rem;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.48);
+}
+
+.hk-dropdown-menu .dropdown-item {
+  color: #e2e8f0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+}
+
+.hk-dropdown-menu .dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Always-Visible Emerald Get Mobile App CTA */
+.hk-getapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff !important;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hk-getapp-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+  color: #ffffff !important;
+}
+
+.hk-admin-portal-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f1f5f9 !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  white-space: nowrap;
+}
+
+.hk-admin-portal-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+ * Refined Cards, Forms & Typography Hierarchy
+ * ========================================================================== */
+.hk-card,
+.hk-card-3d,
+.hk-pub-match-card {
+  background: var(--hk-card-bg);
+  border: 1px solid var(--hk-line);
+  border-radius: var(--hk-radius);
+  box-shadow: var(--hk-elev-1);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.hk-pub-match-card:hover {
+  box-shadow: var(--hk-elev-2);
+  border-color: rgba(16, 185, 129, 0.42);
+  transform: translateY(-2px);
+}
+
+.hk-card .form-control,
+.hk-card .form-select {
+  border-radius: 10px;
+  border-color: #dce3ec;
+  background-color: #f8fafc;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.8rem;
+}
+
+.hk-card .form-control:focus,
+.hk-card .form-select:focus {
+  background-color: #ffffff;
+  border-color: #10b981;
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.16);
+}
+
+.hk-btn-accent,
+.hk-btn-secondary {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  border: 0;
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 6px 18px -6px rgba(234, 88, 12, 0.55);
+}
+
+.hk-btn-accent:hover,
+.hk-btn-secondary:hover {
+  color: #ffffff;
+  filter: brightness(1.06);
+}
+
+.hk-btn-primary,
+.hk-btn-broadcast-primary {
+  background: linear-gradient(135deg, #16233a 0%, #070f1d 100%);
+  border: 0;
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.hk-pub-hero {
+  border-radius: 22px;
+  box-shadow: 0 24px 56px -20px rgba(2, 6, 23, 0.52);
+}
+
+.hk-pub-scoreboard {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+ * Homepage Mobile App Promo Strip
+ * ========================================================================== */
+.hk-app-promo {
+  background: linear-gradient(120deg, #070f1d 0%, #0f293d 55%, #064e3b 100%);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 18px;
+  color: #ffffff;
+  box-shadow: 0 18px 40px -16px rgba(6, 78, 59, 0.45);
+}
+
+.hk-app-icon-tile {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #162b4d, #070f1d);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+  flex-shrink: 0;
+}
+
+.hk-app-icon-tile img {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+}
+
+/* Realistic Smartphone Mockup on /download-app */
+.hk-phone-frame {
+  width: 270px;
+  margin: 0 auto;
+  border-radius: 38px;
+  padding: 12px;
+  background: linear-gradient(145deg, #1e293b, #020617);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 28px 60px -12px rgba(2, 6, 23, 0.6);
+}
+
+.hk-phone-screen {
+  border-radius: 28px;
+  overflow: hidden;
+  background: #070f1d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hk-phone-notch {
+  width: 84px;
+  height: 18px;
+  background: #020617;
+  border-radius: 0 0 12px 12px;
+  margin: 0 auto;
+}
+
+.hk-install-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #070f1d;
+  color: #10b981;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+ * Native-Style Mobile Bottom Navigation Bar (< 992px)
+ * ========================================================================== */
+.hk-mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  body {
+    padding-bottom: 68px;
+  }
+
+  .hk-mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    background: rgba(7, 15, 29, 0.96);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -8px 24px rgba(2, 6, 23, 0.25);
+  }
+
+  .hk-mb-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: rgba(203, 213, 225, 0.8);
+    text-decoration: none;
+    font-size: 0.66rem;
+    font-weight: 600;
+    padding: 4px 0;
+    border-radius: 10px;
+  }
+
+  .hk-mb-item:hover,
+  .hk-mb-item.is-active {
+    color: #10b981;
+  }
+
+  .hk-mb-item svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .hk-mb-app {
+    color: #fbbf24;
+  }
+}
+
+/* Refined Footer */
+.hk-footer {
+  background: var(--hk-obsidian);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.5rem 0;
+}
+
+@media print {
+  .hk-mobile-bottom-nav,
+  .hk-pub-topbar,
+  .hk-footer {
+    display: none !important;
+  }
+  body {
+    padding-bottom: 0 !important;
+  }
+}

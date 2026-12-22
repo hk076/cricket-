@@ -66,11 +66,12 @@ try {
     $check($updTeam['ok'] && ($updTeam['team']['short_name'] ?? '') === 'RLX', 'Team updated successfully');
 
     // 2. Player CRUD + duplicate identity protection
-    $p1 = $playerSvc->create($orgAId, ['full_name' => 'Arjun Sharma', 'batting_style' => 'right_hand', 'player_role' => 'batter', 'phone' => "99000{$suffix}", 'city' => 'Runija'], $userAId);
+    $phoneNum = '99000' . str_pad((string) random_int(10000, 99999), 5, '0', STR_PAD_LEFT);
+    $p1 = $playerSvc->create($orgAId, ['full_name' => 'Arjun Sharma', 'batting_style' => 'right_hand', 'player_role' => 'batter', 'phone' => $phoneNum, 'city' => 'Runija'], $userAId);
     $check($p1['ok'], 'Player 1 created');
     $p1Uuid = (string) ($p1['player']['uuid'] ?? '');
 
-    $dupPhone = $playerSvc->create($orgAId, ['full_name' => 'Arjun Duplicate', 'phone' => "99000{$suffix}", 'city' => 'Indore'], $userAId);
+    $dupPhone = $playerSvc->create($orgAId, ['full_name' => 'Arjun Duplicate', 'phone' => $phoneNum, 'city' => 'Indore'], $userAId);
     $check(!$dupPhone['ok'] && !empty($dupPhone['duplicate']), 'Duplicate player by phone blocked');
 
     $p2 = $playerSvc->create($orgAId, ['full_name' => 'Karan Patel', 'batting_style' => 'left_hand', 'player_role' => 'all_rounder', 'city' => 'Runija'], $userAId);
@@ -107,7 +108,7 @@ try {
 
     // 7. CSV import deduplicates existing Arjun & creates new player
     $csv = "full_name,batting_style,player_role,phone,city,jersey_number\n" .
-           "Arjun Sharma,right_hand,batter,99000{$suffix},Runija,7\n" .
+           "Arjun Sharma,right_hand,batter,{$phoneNum},Runija,7\n" .
            "Deepak Verma,left_hand,bowler,9988776655,Runija,99\n";
     $csvRes = $playerSvc->importFromCsvString($orgAId, $csv, $userAId);
     $check($csvRes['ok'] && ($csvRes['summary']['created'] ?? 0) === 1 && ($csvRes['summary']['reused'] ?? 0) === 1, 'CSV import creates new player and reuses duplicate without duplication');

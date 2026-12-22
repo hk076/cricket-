@@ -246,6 +246,7 @@
 
             var nextVersion = parseInt(live.state_version || '0', 10);
             if (nextVersion !== lastVersion || !root.hasAttribute('data-hydrated')) {
+                var wasHydrated = root.hasAttribute('data-hydrated');
                 lastVersion = nextVersion;
                 root.setAttribute('data-state-version', String(nextVersion));
                 root.setAttribute('data-hydrated', '1');
@@ -254,6 +255,23 @@
                 renderLastSix(live);
                 renderCommentary(live);
                 renderBriefs(data.innings_briefs);
+
+                if (wasHydrated && window.HKStadium3D && Array.isArray(live.commentary) && live.commentary.length > 0) {
+                    var latest = live.commentary[0];
+                    if (latest.is_wicket) {
+                        window.HKStadium3D.trigger('wicket', { label: 'WICKET!' });
+                    } else if (String(latest.badge) === '6') {
+                        window.HKStadium3D.trigger('six', { label: 'SIX! +6' });
+                    } else if (String(latest.badge) === '4') {
+                        window.HKStadium3D.trigger('four', { label: 'FOUR! +4' });
+                    } else if (latest.extra_type === 'wide' || latest.extra_type === 'no_ball') {
+                        window.HKStadium3D.trigger('extra', { label: String(latest.badge || 'EXTRA') });
+                    } else if (parseInt(latest.badge, 10) > 0) {
+                        window.HKStadium3D.trigger(String(parseInt(latest.badge, 10)));
+                    } else {
+                        window.HKStadium3D.trigger('dot', { silent: true });
+                    }
+                }
             }
 
             var clock = document.getElementById('mc-updated-clock');

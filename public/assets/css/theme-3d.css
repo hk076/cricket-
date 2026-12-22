@@ -1,0 +1,733 @@
+/* ==========================================================================
+ * HK Cricket Live — Realistic Broadcast & 3D Match Center Design System
+ * Inspired by ICC / ESPNcricinfo / Cricbuzz / Star Sports Broadcast Graphics
+ * Pure HTML5 + CSS3 + CSS3D + Vanilla JS (Zero Node / Zero External Frameworks)
+ * ========================================================================== */
+
+:root {
+  --hk-primary: #0a1628;
+  --hk-primary-soft: #112240;
+  --hk-secondary: #f97316;
+  --hk-accent: #10b981;
+  --hk-danger: #ef4444;
+  --hk-gold: #f59e0b;
+  --hk-bg: #f1f4f8;
+  --hk-surface: #ffffff;
+  --hk-ink: #0f172a;
+  --hk-muted: #64748b;
+  --hk-hairline: rgba(15, 23, 42, 0.09);
+  --hk-shadow-sm: 0 1px 2px rgba(10, 22, 40, 0.05), 0 4px 12px rgba(10, 22, 40, 0.04);
+  --hk-shadow-md: 0 10px 28px -8px rgba(10, 22, 40, 0.14), 0 2px 6px rgba(10, 22, 40, 0.05);
+  --hk-shadow-lg: 0 24px 54px -16px rgba(2, 8, 23, 0.45);
+}
+
+body {
+  background-color: var(--hk-bg);
+  color: var(--hk-ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.text-white-75 {
+  color: rgba(241, 245, 249, 0.82) !important;
+}
+
+/* ==========================================================================
+ * Public Broadcast Navbar (Strictly Separated from Admin Backend)
+ * ========================================================================== */
+.hk-pub-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.hk-navbar {
+  background: rgba(7, 16, 31, 0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(2, 8, 23, 0.24);
+}
+
+.hk-brand-wordmark {
+  letter-spacing: 0.06em;
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.hk-nav-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(241, 245, 249, 0.82) !important;
+  padding: 0.42rem 0.56rem !important;
+  border-radius: 0.4rem;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.hk-nav-link:hover,
+.hk-nav-link:focus {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hk-nav-highlight {
+  color: #fb923c !important;
+}
+
+.hk-live-pip-sm {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
+  animation: hkPulse 1.4s ease-in-out infinite;
+}
+
+.hk-admin-portal-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 0.45rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.hk-admin-portal-btn:hover {
+  background: var(--hk-secondary);
+  border-color: var(--hk-secondary);
+  color: #ffffff;
+}
+
+/* Realistic glossy crimson cricket ball emblem */
+.hk-ball-3d-emblem {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #f87171 0%, #b91c1c 48%, #450a0a 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), inset -2px -2px 5px rgba(0, 0, 0, 0.55);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  animation: hkBallSlowSpin 11s linear infinite;
+}
+
+.hk-ball-3d-emblem::after {
+  content: "";
+  position: absolute;
+  inset: -2px 7.5px;
+  border-left: 1.5px dashed rgba(255, 255, 255, 0.85);
+  border-right: 1px dashed rgba(255, 255, 255, 0.55);
+  transform: rotate(22deg);
+  border-radius: 50%;
+}
+
+@keyframes hkBallSlowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+ * Live Match Ticker Strip (Cricbuzz / ESPNcricinfo Style)
+ * ========================================================================== */
+.hk-ticker-strip {
+  background: #ffffff;
+  border: 1px solid var(--hk-hairline);
+  border-radius: 0.75rem;
+  padding: 0.55rem;
+  box-shadow: var(--hk-shadow-sm);
+  display: flex;
+  gap: 0.55rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.hk-ticker-card {
+  flex: 0 0 250px;
+  border: 1px solid var(--hk-hairline);
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  background: #f8fafc;
+  text-decoration: none;
+  color: var(--hk-ink);
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hk-ticker-card:hover {
+  border-color: rgba(15, 23, 42, 0.25);
+  background: #ffffff;
+  box-shadow: var(--hk-shadow-sm);
+}
+
+.hk-ticker-card.is-active {
+  background: #ffffff;
+  border-color: #0a1628;
+  box-shadow: 0 0 0 1px #0a1628 inset;
+}
+
+.hk-ticker-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.hk-ticker-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.hk-ticker-note {
+  font-size: 0.69rem;
+  color: #dc2626;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+ * Clean Realistic Surfaces & Cards (No Cartoon Bevels)
+ * ========================================================================== */
+.hk-card,
+.hk-card-3d {
+  background: #ffffff;
+  border: 1px solid var(--hk-hairline);
+  border-radius: 0.8rem;
+  box-shadow: var(--hk-shadow-sm);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hk-card-3d:hover,
+.hk-pub-match-card:hover {
+  box-shadow: var(--hk-shadow-md);
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+.hk-stat-card {
+  border-radius: 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--hk-hairline);
+  border-top: 3px solid var(--hk-primary);
+  box-shadow: var(--hk-shadow-sm);
+}
+
+.hk-stat-card-accent { border-top-color: var(--hk-secondary); }
+.hk-stat-card-live { border-top-color: var(--hk-danger); }
+
+/* Clean crisp broadcast buttons */
+.hk-btn-accent,
+.hk-btn-secondary {
+  background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+  border: 1px solid #c2410c;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.hk-btn-accent:hover,
+.hk-btn-secondary:hover {
+  color: #ffffff;
+  filter: brightness(1.06);
+}
+
+.hk-btn-primary,
+.hk-btn-broadcast-primary {
+  background: linear-gradient(180deg, #1e3a8a 0%, #0a1628 100%);
+  border: 1px solid #0a1628;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(10, 22, 40, 0.22);
+}
+
+.hk-btn-primary:hover,
+.hk-btn-broadcast-primary:hover {
+  color: #ffffff;
+  filter: brightness(1.12);
+}
+
+/* ==========================================================================
+ * Photorealistic Broadcast Scoreboard & Stadium Hero
+ * ========================================================================== */
+.hk-pub-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(95deg, rgba(4, 12, 26, 0.92) 0%, rgba(7, 19, 38, 0.78) 50%, rgba(4, 12, 26, 0.42) 100%),
+    url('/assets/images/stadium-hero.jpg') center/cover no-repeat;
+  box-shadow: var(--hk-shadow-lg);
+}
+
+.hk-pub-scoreboard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(135deg, rgba(6, 15, 31, 0.94) 0%, rgba(12, 26, 51, 0.92) 60%, rgba(7, 17, 36, 0.96) 100%);
+  box-shadow: var(--hk-shadow-md);
+}
+
+.hk-pub-hero-stat,
+.hk-pub-rate-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.6rem;
+  backdrop-filter: blur(8px);
+}
+
+.hk-team-crest {
+  width: 38px;
+  height: 38px;
+  border-radius: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+/* Win Probability Meter */
+.hk-winprob-bar {
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+}
+
+.hk-winprob-a {
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hk-winprob-b {
+  background: linear-gradient(90deg, #ea580c, #fb923c);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Crisp Realistic Over Ball Badges */
+.hk-ball-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 0.45rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  box-shadow: inset 0 -1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.hk-ball-b {
+  background: linear-gradient(160deg, #10b981 0%, #047857 100%);
+  color: #ffffff;
+  border-color: #065f46;
+}
+
+.hk-ball-six {
+  background: linear-gradient(160deg, #f59e0b 0%, #b45309 100%);
+  color: #ffffff;
+  border-color: #92400e;
+}
+
+.hk-ball-w {
+  background: linear-gradient(160deg, #ef4444 0%, #991b1b 100%);
+  color: #ffffff;
+  border-color: #7f1d1d;
+}
+
+.hk-ball-e {
+  background: linear-gradient(160deg, #fde047 0%, #ca8a04 100%);
+  color: #0f172a;
+  border-color: #a16207;
+}
+
+/* ==========================================================================
+ * Realistic Photorealistic 3D Broadcast Arena + Hawk-Eye Canvas Overlay
+ * ========================================================================== */
+.hk-stadium-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: #040c18;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--hk-shadow-lg);
+  user-select: none;
+  touch-action: none;
+}
+
+.hk-stadium-canvas {
+  display: block;
+  width: 100%;
+  height: 410px;
+  cursor: crosshair;
+}
+
+.hk-stadium-stage-lg .hk-stadium-canvas {
+  height: min(64vh, 520px);
+  min-height: 360px;
+}
+
+.hk-stadium-stage-sm .hk-stadium-canvas {
+  height: 255px;
+}
+
+.hk-stadium-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.hk-stadium-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 0.4rem;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  background: rgba(4, 12, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+/* Telemetry Readout Corner Card (Star Sports / Hawk-Eye Style) */
+.hk-telemetry-card {
+  position: absolute;
+  top: 52px;
+  right: 16px;
+  z-index: 6;
+  background: rgba(6, 15, 31, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 3px solid #10b981;
+  border-radius: 0.5rem;
+  padding: 8px 13px;
+  color: #f8fafc;
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  min-width: 152px;
+}
+
+.hk-telemetry-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(203, 213, 225, 0.8);
+}
+
+.hk-telemetry-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+/* Sleek Broadcast Event Ribbon (Replaces Cartoon Slab!) */
+.hk-stadium-callout {
+  position: absolute;
+  bottom: 66px;
+  left: 50%;
+  transform: translate(-50%, 14px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 7;
+  padding: 7px 22px;
+  border-radius: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  white-space: nowrap;
+}
+
+.hk-stadium-callout.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hk-callout-six { background: rgba(180, 83, 9, 0.94); border-color: rgba(253, 224, 71, 0.7); }
+.hk-callout-four { background: rgba(4, 120, 87, 0.94); border-color: rgba(110, 231, 183, 0.7); }
+.hk-callout-wicket { background: rgba(153, 27, 27, 0.95); border-color: rgba(252, 165, 165, 0.75); }
+.hk-callout-run { background: rgba(15, 23, 42, 0.92); border-color: rgba(148, 163, 184, 0.55); }
+
+.hk-stadium-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  z-index: 6;
+}
+
+.hk-cam-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 0.45rem;
+  background: rgba(4, 12, 26, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.hk-cam-btn {
+  border: 0;
+  border-radius: 0.32rem;
+  padding: 5px 11px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(226, 232, 240, 0.85);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.hk-cam-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.1); }
+.hk-cam-btn.is-active { background: var(--hk-secondary); color: #ffffff; }
+
+.hk-shot-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.38rem;
+  padding: 5px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.82);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+.hk-shot-btn:hover { background: rgba(30, 41, 59, 0.95); }
+.hk-shot-btn:active { transform: scale(0.96); }
+.hk-shot-four { background: rgba(4, 120, 87, 0.9); border-color: rgba(52, 211, 153, 0.6); }
+.hk-shot-six { background: rgba(180, 83, 9, 0.92); border-color: rgba(251, 191, 36, 0.65); }
+.hk-shot-wicket { background: rgba(153, 27, 27, 0.92); border-color: rgba(248, 113, 113, 0.65); }
+
+/* Match Center Tabs (ESPNcricinfo Style) */
+.hk-mc-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--hk-hairline);
+  overflow-x: auto;
+}
+
+.hk-mc-tab {
+  border: 0;
+  background: transparent;
+  padding: 0.65rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--hk-muted);
+  border-bottom: 2.5px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.hk-mc-tab:hover { color: var(--hk-ink); }
+.hk-mc-tab.is-active {
+  color: var(--hk-primary);
+  border-bottom-color: var(--hk-secondary);
+}
+
+/* ==========================================================================
+ * Dedicated Admin Backend Portal Styling (Strictly Separated)
+ * ========================================================================== */
+.hk-admin-tag {
+  display: inline-block;
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  border-radius: 0.3rem;
+  background: #0f172a;
+  color: #fb923c;
+  border: 1px solid rgba(251, 146, 60, 0.45);
+}
+
+.hk-admin-auth-body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050c18;
+}
+
+.hk-admin-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: 100vh;
+}
+
+.hk-admin-visual {
+  position: relative;
+  background: url('/assets/images/stadium-hero.jpg') center/cover no-repeat;
+}
+
+.hk-admin-visual-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 3rem;
+  background: linear-gradient(180deg, rgba(4, 12, 26, 0.72) 0%, rgba(4, 12, 26, 0.5) 45%, rgba(4, 12, 26, 0.94) 100%);
+}
+
+.hk-admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+
+.hk-portal-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #fb923c;
+  background: rgba(251, 146, 60, 0.14);
+  border: 1px solid rgba(251, 146, 60, 0.4);
+  padding: 4px 10px;
+  border-radius: 0.35rem;
+}
+
+.hk-admin-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1.25rem;
+  max-width: 480px;
+}
+
+.hk-admin-form-pane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  background: linear-gradient(180deg, #07101f 0%, #050c18 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hk-admin-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #ffffff;
+}
+
+.hk-admin-input:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fb923c;
+  color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(251, 146, 60, 0.2);
+}
+
+.hk-admin-input::placeholder { color: #64748b; }
+
+.hk-admin-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  color: #64748b;
+  letter-spacing: 0.12em;
+}
+
+.hk-admin-divider::before,
+.hk-admin-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.2);
+}
+
+/* Realistic Admin Sidebar */
+.hk-sidebar {
+  background: #07101f;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hk-sidebar-link.active {
+  background: linear-gradient(90deg, #ea580c, #f97316);
+}
+
+/* Award Trophy Cards */
+.hk-award-3d-card {
+  background: linear-gradient(165deg, #fffdf7 0%, #ffffff 60%, #f8fafc 100%);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  border-top: 3px solid #d97706;
+  border-radius: 0.75rem;
+  box-shadow: var(--hk-shadow-sm);
+}
+
+/* Crisp Footer */
+.hk-footer {
+  background: #07101f;
+  color: rgba(203, 213, 225, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Accessibility & Responsive */
+@media (prefers-reduced-motion: reduce) {
+  .hk-ball-3d-emblem, .hk-live-pip-sm { animation: none; }
+}
+
+@media (max-width: 991.98px) {
+  .hk-admin-split { grid-template-columns: 1fr; }
+  .hk-admin-visual { min-height: 220px; }
+  .hk-admin-visual-overlay { padding: 1.5rem; }
+  .hk-telemetry-card { display: none; }
+}
+
+@media (max-width: 767.98px) {
+  .hk-stadium-canvas { height: 290px; }
+  .hk-stadium-stage-lg .hk-stadium-canvas { height: 320px; min-height: 270px; }
+  .hk-stadium-controls { justify-content: center; }
+}

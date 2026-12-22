@@ -55,6 +55,12 @@ $isArchived = $t['status'] === 'archived';
                 <a href="/statistics?tournament=<?= e($tUuid) ?>" class="btn btn-outline-primary btn-sm">Stats</a>
                 <a href="/awards?tournament=<?= e($tUuid) ?>" class="btn btn-outline-primary btn-sm">Awards</a>
                 <a href="/tournaments" class="btn btn-outline-secondary btn-sm">All Tournaments</a>
+                <?php if ($canManage): ?>
+                    <form method="post" action="/tournaments/<?= e($tUuid) ?>/clone" class="d-inline m-0">
+                        <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
+                        <button type="submit" class="btn btn-outline-dark btn-sm">Clone Season</button>
+                    </form>
+                <?php endif; ?>
                 <?php if ($canManage && !$isArchived): ?>
                     <a href="/tournaments/<?= e($tUuid) ?>/edit" class="btn hk-btn-primary btn-sm px-3">Edit</a>
                     <?php if ($t['status'] === 'draft'): ?>

@@ -32,8 +32,13 @@ $partialsDir = APP_PATH . '/Views/partials';
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
     <title><?= e($pageTitle) ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
     <link href="/assets/css/theme.css" rel="stylesheet">
+    <link href="/assets/css/theme-3d.css?v=3" rel="stylesheet">
+    <link href="/assets/css/theme-pro.css?v=5" rel="stylesheet">
 </head>
 <body class="hk-dashboard-body">
     <div class="hk-app-shell">
@@ -64,12 +69,16 @@ $partialsDir = APP_PATH . '/Views/partials';
                         <img src="<?= e($orgLogo) ?>" alt="<?= e($activeOrgName) ?> logo" class="hk-topbar-org-logo">
                     <?php endif; ?>
                     <div class="text-truncate">
-                        <div class="fw-bold text-truncate" style="color: var(--hk-primary);"><?= e($activeOrgName) ?></div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="hk-admin-tag">ADMIN BACKEND</span>
+                            <span class="fw-bold text-truncate" style="color: var(--hk-primary);"><?= e($activeOrgName) ?></span>
+                        </div>
                         <div class="small text-muted"><?= e($roleLabel) ?></div>
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button type="button" class="btn btn-outline-primary btn-sm d-none" data-pwa-install>Install App</button>
+                    <a href="/" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm d-none d-md-inline-block">Public Site &#8599;</a>
+                    <a href="/download-app" class="hk-getapp-btn py-1 px-2" style="font-size:0.75rem;">Get App</a>
                     <a href="/organizations" class="btn btn-outline-secondary btn-sm">Switch Org</a>
                     <a href="/profile" class="btn btn-outline-secondary btn-sm d-none d-sm-inline-block">Profile</a>
                     <form method="post" action="/logout" class="d-inline m-0">
@@ -89,6 +98,9 @@ $partialsDir = APP_PATH . '/Views/partials';
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="/assets/js/stadium-3d.js?v=3" defer></script>
+    <script src="/assets/js/i18n.js?v=4" defer></script>
+    <script src="/assets/js/advanced-tools.js?v=4" defer></script>
     <script src="/assets/js/pwa.js" defer></script>
     <script src="/assets/js/dashboard.js" defer></script>
 </body>

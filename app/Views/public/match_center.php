@@ -143,6 +143,64 @@ $isLiveState = in_array((string) $m['status'], ['live', 'innings_break', 'super_
         </div>
     </section>
 
+    <?php $streams = is_array($payload['streams'] ?? null) ? $payload['streams'] : []; ?>
+    <div class="row g-4 mb-4">
+        <?php if ($streams !== []): ?>
+            <div class="col-12 col-lg-7">
+                <?php $primaryStream = $streams[0]; ?>
+                <section class="hk-card hk-card-3d overflow-hidden h-100">
+                    <div class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center" style="background:#f8fafd;">
+                        <h2 class="h6 fw-bold mb-0 d-flex align-items-center gap-2" style="color: var(--hk-primary);">
+                            <span class="hk-live-dot"></span> <?= e((string) ($primaryStream['label'] ?? 'Live Stream')) ?>
+                        </h2>
+                        <span class="small text-muted text-uppercase"><?= e((string) ($primaryStream['platform'] ?? 'stream')) ?></span>
+                    </div>
+                    <?php if (!empty($primaryStream['embed_url'])): ?>
+                        <div class="ratio ratio-16x9 bg-dark">
+                            <iframe src="<?= e((string) $primaryStream['embed_url']) ?>"
+                                    title="<?= e((string) ($primaryStream['label'] ?? 'Live Cricket Stream')) ?>"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen
+                                    loading="lazy"
+                                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        </div>
+                    <?php else: ?>
+                        <div class="p-4 text-center">
+                            <p class="small text-muted mb-3">Watch this live broadcast on <?= e(ucfirst((string) ($primaryStream['platform'] ?? 'external stream'))) ?>.</p>
+                            <a href="<?= e((string) $primaryStream['stream_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn hk-btn-accent btn-sm px-4">Open Live Stream &rarr;</a>
+                        </div>
+                    <?php endif; ?>
+                </section>
+            </div>
+        <?php endif; ?>
+
+        <div class="col-12 <?= $streams !== [] ? 'col-lg-5' : '' ?>">
+            <section class="hk-stadium-stage hk-stadium-stage-sm h-100"
+                     data-hk-stadium-3d="1"
+                     data-camera="broadcast"
+                     data-team-a-color="<?= e((string) ($m['team_a_color'] ?? '#0ea5e9')) ?>"
+                     data-team-b-color="<?= e((string) ($m['team_b_color'] ?? '#ff7a00')) ?>">
+                <canvas class="hk-stadium-canvas" aria-label="3D live match pitch visualizer"></canvas>
+                <div class="hk-stadium-hud-top">
+                    <span class="hk-stadium-badge"><span class="hk-live-dot"></span> 3D Match Replay</span>
+                </div>
+                <div class="hk-stadium-callout" aria-live="polite"></div>
+                <div class="hk-stadium-controls">
+                    <div class="hk-cam-group">
+                        <button type="button" class="hk-cam-btn is-active" data-cam-preset="stadium">Stadium</button>
+                        <button type="button" class="hk-cam-btn" data-cam-preset="hawkeye">Hawk-Eye</button>
+                        <button type="button" class="hk-cam-btn" data-cam-preset="wagon">Wagon</button>
+                    </div>
+                    <div class="d-flex gap-1">
+                        <button type="button" class="hk-shot-btn hk-shot-four" data-sim-shot="four">4</button>
+                        <button type="button" class="hk-shot-btn hk-shot-six" data-sim-shot="six">6</button>
+                        <button type="button" class="hk-shot-btn hk-shot-wicket" data-sim-shot="wicket">W</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
     <div class="row g-4 mb-4">
         <!-- Left: Active Batters, Bowler, Partnership & Last 6 Balls -->
         <div class="col-12 col-lg-7">

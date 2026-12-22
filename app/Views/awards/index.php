@@ -51,9 +51,9 @@ $awardTypes = $data['award_types'];
             <div class="row g-3">
                 <?php foreach ($suggestions as $sg): ?>
                     <div class="col-12 col-md-6 col-xl-3">
-                        <div class="p-3 rounded-3 h-100" style="background: #f8fafd; border: 1px solid #e2e8f0;">
-                            <div class="small text-muted"><?= e((string) $sg['award_title']) ?></div>
-                            <div class="fw-bold" style="color: var(--hk-primary);"><?= e((string) $sg['player_name']) ?></div>
+                        <div class="p-3 h-100 hk-award-3d-card">
+                            <div class="small text-muted fw-semibold text-uppercase"><?= e((string) $sg['award_title']) ?></div>
+                            <div class="fw-bold fs-6 mt-1" style="color: var(--hk-primary);"><?= e((string) $sg['player_name']) ?></div>
                             <div class="small text-muted mb-2"><?= e((string) $sg['team_name']) ?> &middot; <?= e((string) $sg['metric_value']) ?></div>
                             <?php if ($canManage && $selected !== null): ?>
                                 <form method="post" action="/awards" class="m-0">

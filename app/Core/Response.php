@@ -55,38 +55,38 @@ final class Response
      *
      * @param array<string, mixed> $data
      */
-    public static function view(string $view, array $data = [], ?string $layout = 'layouts/main', int $statusCode = 200): self
+    public static function view(string $__viewName, array $__viewData = [], ?string $__viewLayout = 'layouts/main', int $__viewStatus = 200): self
     {
-        $viewFile = APP_PATH . '/Views/' . ltrim($view, '/') . '.php';
-        if (!is_file($viewFile)) {
+        $__viewFile = APP_PATH . '/Views/' . ltrim($__viewName, '/') . '.php';
+        if (!is_file($__viewFile)) {
             return new self('View not found.', 500, ['Content-Type' => 'text/plain; charset=UTF-8']);
         }
 
         // Prevent path traversal out of Views directory
-        $realViews = realpath(APP_PATH . '/Views');
-        $realTarget = realpath($viewFile);
-        if ($realViews === false || $realTarget === false || !str_starts_with($realTarget, $realViews . DIRECTORY_SEPARATOR)) {
+        $__realViews = realpath(APP_PATH . '/Views');
+        $__realTarget = realpath($__viewFile);
+        if ($__realViews === false || $__realTarget === false || !str_starts_with($__realTarget, $__realViews . DIRECTORY_SEPARATOR)) {
             return new self('Forbidden view path.', 403, ['Content-Type' => 'text/plain; charset=UTF-8']);
         }
 
-        extract($data, EXTR_SKIP);
+        extract($__viewData, EXTR_SKIP);
         ob_start();
-        require $realTarget;
+        require $__realTarget;
         $content = (string) ob_get_clean();
 
-        if ($layout !== null) {
-            $layoutFile = APP_PATH . '/Views/' . ltrim($layout, '/') . '.php';
-            $realLayout = realpath($layoutFile);
-            if ($realLayout !== false && str_starts_with($realLayout, $realViews . DIRECTORY_SEPARATOR)) {
+        if ($__viewLayout !== null) {
+            $__layoutFile = APP_PATH . '/Views/' . ltrim($__viewLayout, '/') . '.php';
+            $__realLayout = realpath($__layoutFile);
+            if ($__realLayout !== false && str_starts_with($__realLayout, $__realViews . DIRECTORY_SEPARATOR)) {
                 ob_start();
-                require $realLayout;
+                require $__realLayout;
                 $content = (string) ob_get_clean();
             }
         }
 
         return new self(
             content: $content,
-            statusCode: $statusCode,
+            statusCode: $__viewStatus,
             headers: ['Content-Type' => 'text/html; charset=UTF-8'],
         );
     }

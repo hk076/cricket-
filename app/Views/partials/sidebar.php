@@ -27,8 +27,8 @@ $iconPaths = [
 ?>
 <div class="hk-sidebar-brand">
     <a href="/dashboard" class="hk-sidebar-brand-title d-flex align-items-center gap-2">
-        <span class="hk-brand-accent">&#9679;</span>
-        <span>HK Cricket <span class="hk-brand-accent">SaaS</span></span>
+        <span class="hk-ball-3d-emblem" aria-hidden="true"></span>
+        <span>HK Cricket <span class="hk-brand-accent">3D</span></span>
     </a>
     <div class="hk-sidebar-brand-sub mt-1">HK COMPUTERS &ndash; RUNIJA</div>
 </div>

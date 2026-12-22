@@ -299,4 +299,19 @@ $router->delete('/api/v1/tournaments/{uuid}/awards/{awardUuid}', [StatisticsApiC
     $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
 ]);
 
-
+// Phase 12: Streaming Links & OBS 3D Overlay API v1
+$router->get('/api/v1/streaming', [\App\Controllers\Api\V1\StreamingApiController::class, 'index'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'),
+]);
+$router->post('/api/v1/streaming', [\App\Controllers\Api\V1\StreamingApiController::class, 'store'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+$router->post('/api/v1/streaming/{uuid}/toggle', [\App\Controllers\Api\V1\StreamingApiController::class, 'toggle'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+$router->delete('/api/v1/streaming/{uuid}', [\App\Controllers\Api\V1\StreamingApiController::class, 'delete'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+$router->get('/api/v1/overlay/{token}', [\App\Controllers\Api\V1\StreamingApiController::class, 'overlayFeed'], [
+    new RateLimitMiddleware(120, 60, 'obs_overlay_feed'),
+]);

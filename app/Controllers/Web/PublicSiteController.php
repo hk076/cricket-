@@ -228,6 +228,27 @@ final class PublicSiteController
         ], 'layouts/main', 422);
     }
 
+    public function stadium3d(Request $request): Response
+    {
+        return Response::view('public/stadium_3d', [
+            'title'     => '3D Cricket Stadium — ' . (string) Config::get('app.name'),
+            'developer' => (string) Config::get('app.developer'),
+            'tagline'   => (string) Config::get('app.tagline'),
+        ]);
+    }
+
+    public function downloadApp(Request $request): Response
+    {
+        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+        $appUrl = $scheme . '://' . (string) ($_SERVER['HTTP_HOST'] ?? 'localhost:8080') . '/';
+        return Response::view('public/download_app', [
+            'title'     => 'Download Mobile App — HK Cricket Live',
+            'appUrl'    => $appUrl,
+            'qrSvg'     => \App\Services\QrBadgeHelper::renderMatrixSvg($appUrl, 148),
+            'developer' => (string) Config::get('app.developer'),
+        ]);
+    }
+
     private function notFound(string $message): Response
     {
         return Response::view('public/not_found', [

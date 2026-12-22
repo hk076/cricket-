@@ -27,7 +27,7 @@ TenantContext::set(
     'Org A'
 );
 $ownerKeys = $keysOf($service->buildSidebarMenu());
-assertSame(15, count($ownerKeys), 'Organization Owner sees all 15 sidebar menu items');
+assertSame(18, count($ownerKeys), 'Organization Owner sees all 18 sidebar menu items');
 assertTrue(in_array('live-scoring', $ownerKeys, true), 'Owner sees Live Scoring');
 assertTrue(in_array('streaming', $ownerKeys, true), 'Owner sees Streaming');
 assertTrue(in_array('scorers', $ownerKeys, true), 'Owner sees Scorers');
@@ -43,7 +43,7 @@ TenantContext::set(
     'Org A'
 );
 $scorerKeys = $keysOf($service->buildSidebarMenu());
-assertSame(13, count($scorerKeys), 'Scorer sees 13 permission-allowed sidebar items');
+assertSame(14, count($scorerKeys), 'Scorer sees 14 permission-allowed sidebar items');
 assertTrue(in_array('live-scoring', $scorerKeys, true), 'Scorer sees Live Scoring');
 assertTrue(!in_array('streaming', $scorerKeys, true), 'Scorer does NOT see Streaming');
 assertTrue(!in_array('scorers', $scorerKeys, true), 'Scorer does NOT see Scorers');
@@ -74,7 +74,7 @@ TenantContext::set(
     'Org A'
 );
 $teamMgrKeys = $keysOf($service->buildSidebarMenu());
-assertSame(12, count($teamMgrKeys), 'Team Manager sees 12 permission-allowed sidebar items');
+assertSame(14, count($teamMgrKeys), 'Team Manager sees 14 permission-allowed sidebar items');
 assertTrue(in_array('teams', $teamMgrKeys, true), 'Team Manager sees Teams');
 assertTrue(!in_array('live-scoring', $teamMgrKeys, true), 'Team Manager does NOT see Live Scoring');
 assertTrue(!in_array('streaming', $teamMgrKeys, true), 'Team Manager does NOT see Streaming');
@@ -91,7 +91,7 @@ TenantContext::set(
     'Org A'
 );
 $playerKeys = $keysOf($service->buildSidebarMenu());
-assertSame(12, count($playerKeys), 'Player sees 12 read-only sidebar items');
+assertSame(13, count($playerKeys), 'Player sees 13 read-only sidebar items');
 assertTrue(!in_array('live-scoring', $playerKeys, true), 'Player does NOT see Live Scoring');
 $forbiddenModule = $service->getModuleShellData(101, 'streaming');
 assertTrue(is_array($forbiddenModule) && $forbiddenModule['forbidden'] === true, 'Player blocked from Streaming module shell');

@@ -290,7 +290,10 @@ final class StatisticsService
         $qualMap = $this->resolveQualificationMap($tournament, $registeredTeams);
 
         $pdo = Database::connection();
-        $pdo->beginTransaction();
+        $ownsTx = !$pdo->inTransaction();
+        if ($ownsTx) {
+            $pdo->beginTransaction();
+        }
         try {
             $verified = $this->buildVerifiedMatchSummaries($organizationId, $tournament, true);
             $standings = PointsAndNrrCalculator::calculateStandings(
@@ -300,9 +303,11 @@ final class StatisticsService
                 $qualMap
             );
             $this->statsRepo->replacePointsTable($pdo, $organizationId, $tournId, $standings);
-            $pdo->commit();
+            if ($ownsTx) {
+                $pdo->commit();
+            }
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) {
+            if ($ownsTx && $pdo->inTransaction()) {
                 $pdo->rollBack();
             }
             Logger::error('Tournament statistics recalculation failed', ['tournament_uuid' => $tournamentUuid, 'error' => $e->getMessage()]);

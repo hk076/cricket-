@@ -1,59 +1,66 @@
 <?php
 /**
- * Reusable Top Navigation Partial (Bootstrap 5)
+ * Public Cricket Broadcast Header (STRICTLY separated from Admin Backend).
+ * Management/organizer controls live exclusively inside /admin & /dashboard.
  */
-$authUserId = \App\Core\Session::get('auth_user_id');
-$isSignedIn = is_int($authUserId) && $authUserId > 0;
-$activeOrgName = (string) \App\Core\Session::get('auth_org_name', '');
-$navCsrf = \App\Core\Session::csrfToken();
-$isSuperAdmin = \App\Core\TenantContext::isSuperAdmin();
+$currentPath = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/');
 ?>
-<nav class="navbar navbar-expand-lg navbar-dark hk-navbar py-3">
-    <div class="container">
-        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
-            <span class="hk-brand-accent">&#9679;</span>
-            <span>HK Cricket <span class="hk-brand-accent">SaaS</span></span>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hkMainNav" aria-controls="hkMainNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="hkMainNav">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
-                <li class="nav-item"><a class="nav-link" href="/live">Live</a></li>
-                <li class="nav-item"><a class="nav-link" href="/upcoming">Upcoming</a></li>
-                <li class="nav-item"><a class="nav-link" href="/results">Results</a></li>
-                <li class="nav-item"><a class="nav-link" href="/series">Tournaments</a></li>
-                <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
-                <?php if ($isSignedIn): ?>
-                    <?php if ($activeOrgName !== ''): ?>
-                        <li class="nav-item"><a class="nav-link fw-semibold hk-brand-accent" href="/dashboard">Dashboard</a></li>
-                    <?php else: ?>
-                        <li class="nav-item"><a class="nav-link fw-semibold" href="/organizations">Organizations</a></li>
-                    <?php endif; ?>
-                    <?php if ($isSuperAdmin): ?>
-                        <li class="nav-item"><a class="nav-link hk-brand-accent fw-semibold" href="/platform/admin">Admin</a></li>
-                    <?php endif; ?>
-                <?php endif; ?>
-            </ul>
-            <div class="ms-auto d-flex flex-column flex-lg-row align-items-lg-center gap-2 mt-2 mt-lg-0">
-                <button type="button" class="btn btn-outline-warning btn-sm px-3 d-none" data-pwa-install>Install App</button>
-                <?php if ($isSignedIn): ?>
-                    <?php if ($activeOrgName !== ''): ?>
-                        <a href="/organizations" class="small text-white-75 text-decoration-none me-lg-2">
-                            Active: <strong class="text-white"><?= e($activeOrgName) ?></strong>
-                        </a>
-                    <?php endif; ?>
-                    <a href="/profile" class="btn btn-outline-light btn-sm px-3">My Profile</a>
-                    <form method="post" action="/logout" class="d-inline m-0">
-                        <input type="hidden" name="_csrf_token" value="<?= e($navCsrf) ?>">
-                        <button type="submit" class="btn hk-btn-accent btn-sm px-3">Sign Out</button>
-                    </form>
-                <?php else: ?>
-                    <a href="/login" class="btn btn-outline-light btn-sm px-3">Sign In</a>
-                    <a href="/register" class="btn hk-btn-accent btn-sm px-3">Create Account</a>
-                <?php endif; ?>
+<header class="hk-pub-topbar">
+    <nav class="navbar navbar-expand-lg navbar-dark hk-navbar py-2" aria-label="Public cricket navigation">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2 me-2" href="/">
+                <span class="hk-ball-3d-emblem" aria-hidden="true"></span>
+                <span class="hk-brand-wordmark">HK CRICKET <span class="hk-brand-accent">LIVE</span></span>
+            </a>
+
+            <!-- Always-visible quick mobile Get App CTA next to hamburger -->
+            <div class="d-flex d-lg-none align-items-center gap-2 ms-auto me-1">
+                <a href="/download-app" class="hk-getapp-btn py-1 px-2" style="font-size:0.74rem;" aria-label="Download mobile app">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Get App</span>
+                </a>
+                <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#hkMainNav" aria-controls="hkMainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="hkMainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link hk-nav-link<?= $currentPath === '/live' ? ' text-white' : '' ?>" href="/live"><span class="hk-live-pip-sm me-1"></span>Live</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link hk-nav-link<?= $currentPath === '/upcoming' ? ' text-white' : '' ?>" href="/upcoming">Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link hk-nav-link<?= $currentPath === '/results' ? ' text-white' : '' ?>" href="/results">Results</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link hk-nav-link<?= str_starts_with($currentPath, '/series') ? ' text-white' : '' ?>" href="/series">Series</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link hk-nav-link hk-nav-highlight" href="/3d-stadium">3D Center</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link hk-nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tools</a>
+                        <ul class="dropdown-menu hk-dropdown-menu">
+                            <li><a class="dropdown-item" href="/tools/dls">DLS Calculator</a></li>
+                            <li><a class="dropdown-item" href="/tools/poster">Poster Generator</a></li>
+                            <li><hr class="dropdown-divider border-secondary border-opacity-25"></li>
+                            <li><a class="dropdown-item" href="/about">About</a></li>
+                            <li><a class="dropdown-item" href="/contact">Contact</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="ms-auto d-flex align-items-center gap-2 mt-2 mt-lg-0 flex-nowrap">
+                    <button type="button" class="btn btn-outline-light btn-sm rounded-pill px-2" data-lang-toggle title="हिंदी में देखें" style="font-size:0.74rem;font-weight:700;">हिं</button>
+                    <a href="/download-app" class="hk-getapp-btn d-none d-lg-inline-flex">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Get App</span>
+                    </a>
+                    <a href="/admin" class="btn hk-admin-portal-btn btn-sm">Admin</a>
+                </div>
             </div>
         </div>
-    </div>
-</nav>
+    </nav>
+</header>

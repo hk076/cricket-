@@ -190,7 +190,7 @@ final class ScoringEngine
         $wicketsCap = $isSuperOver ? 2 : 10;
 
         $pdo = Database::connection();
-        $pdo->beginTransaction();
+        $this->txBegin($pdo);
         try {
             $now = utc_now();
             $existingState = $this->repo->lockInningsState($pdo, $organizationId, $innId);
@@ -258,9 +258,9 @@ final class ScoringEngine
                 'is_super_over'  => $isSuperOver,
             ]);
 
-            $pdo->commit();
+            $this->txCommit($pdo);
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) $pdo->rollBack();
+            $this->txRollback($pdo);
             Logger::error('Failed starting innings', ['match_uuid' => $matchUuid, 'error' => $e->getMessage()]);
             return ['ok' => false, 'message' => 'Could not start innings.', 'status_code' => 500];
         }
@@ -292,11 +292,11 @@ final class ScoringEngine
 
         $innId = (int) $innings['id'];
         $pdo = Database::connection();
-        $pdo->beginTransaction();
+        $this->txBegin($pdo);
         try {
             $state = $this->repo->lockInningsState($pdo, $organizationId, $innId);
             if (!$state) {
-                $pdo->rollBack();
+                $this->txRollback($pdo);
                 return ['ok' => false, 'message' => 'Innings has not started yet.', 'status_code' => 422];
             }
             $prevCtrl = $state['controller_user_id'];
@@ -305,9 +305,9 @@ final class ScoringEngine
                  SET controller_user_id = :ctrl, controller_locked_at_utc = :now, state_version = state_version + 1
                  WHERE organization_id = :org_id AND innings_id = :inn_id'
             )->execute([':ctrl' => $actorUserId, ':now' => utc_now(), ':org_id' => $organizationId, ':inn_id' => $innId]);
-            $pdo->commit();
+            $this->txCommit($pdo);
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) $pdo->rollBack();
+            $this->txRollback($pdo);
             return ['ok' => false, 'message' => 'Could not acquire controller lock.', 'status_code' => 500];
         }
 
@@ -341,12 +341,12 @@ final class ScoringEngine
         $innId = (int) $innings['id'];
 
         $pdo = Database::connection();
-        $pdo->beginTransaction();
+        $this->txBegin($pdo);
         try {
             // 1. Row-level lock on innings_state
             $state = $this->repo->lockInningsState($pdo, $organizationId, $innId);
             if (!$state) {
-                $pdo->rollBack();
+                $this->txRollback($pdo);
                 return ['ok' => false, 'message' => 'Innings state is not initialized. Start innings first.', 'status_code' => 422];
             }
 
@@ -355,7 +355,7 @@ final class ScoringEngine
             if ($idemKey !== '') {
                 $dup = $this->repo->findEventByIdempotencyKey($pdo, $organizationId, $idemKey);
                 if ($dup) {
-                    $pdo->commit();
+                    $this->txCommit($pdo);
                     return [
                         'ok'                => true,
                         'message'           => 'Duplicate request ignored safely (idempotent replay).',
@@ -370,7 +370,7 @@ final class ScoringEngine
             // 3. Exclusive single-controller check
             $ctrlId = $state['controller_user_id'] !== null ? (int) $state['controller_user_id'] : null;
             if ($ctrlId !== null && $ctrlId !== $actorUserId) {
-                $pdo->rollBack();
+                $this->txRollback($pdo);
                 return [
                     'ok'          => false,
                     'message'     => 'Another scorer (' . ($state['controller_name'] ?: 'User #' . $ctrlId) . ') currently controls this innings. Take over control first.',
@@ -382,7 +382,7 @@ final class ScoringEngine
             if (isset($input['expected_state_version']) && is_numeric($input['expected_state_version'])) {
                 $expectedVer = (int) $input['expected_state_version'];
                 if ($expectedVer !== (int) $state['state_version']) {
-                    $pdo->rollBack();
+                    $this->txRollback($pdo);
                     return [
                         'ok'            => false,
                         'message'       => 'Scoring state changed concurrently. Refresh and retry.',
@@ -406,7 +406,7 @@ final class ScoringEngine
             // 6. Validate delivery input
             $delivCheck = DeliveryValidator::validate($input, $strikerId, $nonStrikerId, $bowlerId, $prevOverBowlerId, $atStartOfNewOver);
             if (!$delivCheck['ok']) {
-                $pdo->rollBack();
+                $this->txRollback($pdo);
                 return ['ok' => false, 'message' => (string) $delivCheck['error'], 'status_code' => 422];
             }
             $dn = $delivCheck['normalized'];
@@ -441,7 +441,7 @@ final class ScoringEngine
             if ($hasWicket) {
                 $wCheck = WicketValidator::validate($wicketInput, $calc['extra_type'], $isCurrentFreeHit, $strikerId, $nonStrikerId, $bowlerId);
                 if (!$wCheck['ok']) {
-                    $pdo->rollBack();
+                    $this->txRollback($pdo);
                     return ['ok' => false, 'message' => (string) $wCheck['error'], 'status_code' => 422];
                 }
                 $wicketNorm = $wCheck['normalized'];
@@ -449,7 +449,7 @@ final class ScoringEngine
 
             // 9. Compute integer coordinates & insert source-of-truth ball_events row
             $coords = StrikeAndOverCalculator::computeBallCoordinates((int) $state['legal_balls'], $calc['is_legal_delivery'], $bpo);
-            $nextSeq = (int) $state['last_event_seq'] + 1;
+            $nextSeq = $this->nextEventSeq($pdo, $organizationId, $innId);
             $eventUuid = self::generateUuid();
 
             $insEv = $pdo->prepare(
@@ -617,9 +617,9 @@ final class ScoringEngine
                 'innings_ended' => $inningsEnded,
             ]);
 
-            $pdo->commit();
+            $this->txCommit($pdo);
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) $pdo->rollBack();
+            $this->txRollback($pdo);
             Logger::error('Ball recording transaction rolled back', ['match_uuid' => $matchUuid, 'error' => $e->getMessage()]);
             return ['ok' => false, 'message' => 'Failed recording delivery. Transaction rolled back safely.', 'status_code' => 500];
         }
@@ -653,17 +653,17 @@ final class ScoringEngine
         $innId = (int) $innings['id'];
 
         $pdo = Database::connection();
-        $pdo->beginTransaction();
+        $this->txBegin($pdo);
         try {
             $state = $this->repo->lockInningsState($pdo, $organizationId, $innId);
             if (!$state) {
-                $pdo->rollBack();
+                $this->txRollback($pdo);
                 return ['ok' => false, 'message' => 'Innings has no recorded state.', 'status_code' => 422];
             }
 
             $latest = $this->repo->findLatestActiveEvent($pdo, $organizationId, $innId);
             if (!$latest) {
-                $pdo->rollBack();
+                $this->txRollback($pdo);
                 return ['ok' => false, 'message' => 'No active deliveries to undo.', 'status_code' => 422];
             }
 
@@ -709,9 +709,9 @@ final class ScoringEngine
             ]);
 
             $this->repo->appendOutbox($pdo, $organizationId, $matchId, $innId, (int) $latest['id'], 'ball.undone', ['state_version' => $nextVer]);
-            $pdo->commit();
+            $this->txCommit($pdo);
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) $pdo->rollBack();
+            $this->txRollback($pdo);
             Logger::error('Undo last ball failed', ['error' => $e->getMessage()]);
             return ['ok' => false, 'message' => 'Could not undo last ball.', 'status_code' => 500];
         }
@@ -741,11 +741,11 @@ final class ScoringEngine
         $innId = (int) $innings['id'];
 
         $pdo = Database::connection();
-        $pdo->beginTransaction();
+        $this->txBegin($pdo);
         try {
             $state = $this->repo->lockInningsState($pdo, $organizationId, $innId);
             if (!$state) {
-                $pdo->rollBack();
+                $this->txRollback($pdo);
                 return ['ok' => false, 'message' => 'Start innings first.', 'status_code' => 422];
             }
             $s = ($strikerId !== null && $strikerId > 0) ? $strikerId : (int) ($state['striker_player_id'] ?? 0);
@@ -753,7 +753,7 @@ final class ScoringEngine
             $bw = ($bowlerId !== null && $bowlerId > 0) ? $bowlerId : (int) ($state['current_bowler_player_id'] ?? 0);
 
             if ($s > 0 && $ns > 0 && $s === $ns) {
-                $pdo->rollBack();
+                $this->txRollback($pdo);
                 return ['ok' => false, 'message' => 'Striker and non-striker must be different players.', 'status_code' => 422];
             }
 
@@ -763,7 +763,7 @@ final class ScoringEngine
                 $dismissals = $this->repo->listDismissalsForInnings($pdo, $organizationId, $innId);
                 $rebuilt = ScorecardRebuilder::rebuild($events, $dismissals, max(1, (int) $match['balls_per_over']));
                 if ($rebuilt['state']['at_start_of_new_over'] && $rebuilt['state']['previous_over_bowler_id'] === $bw) {
-                    $pdo->rollBack();
+                    $this->txRollback($pdo);
                     return ['ok' => false, 'message' => 'The same bowler cannot bowl two consecutive overs.', 'status_code' => 422];
                 }
             }
@@ -780,9 +780,9 @@ final class ScoringEngine
                 ':org_id' => $organizationId,
                 ':inn_id' => $innId,
             ]);
-            $pdo->commit();
+            $this->txCommit($pdo);
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) $pdo->rollBack();
+            $this->txRollback($pdo);
             return ['ok' => false, 'message' => 'Could not update active players.', 'status_code' => 500];
         }
 
@@ -803,7 +803,7 @@ final class ScoringEngine
         $innId = (int) $innings['id'];
 
         $pdo = Database::connection();
-        $pdo->beginTransaction();
+        $this->txBegin($pdo);
         try {
             $state = $this->repo->lockInningsState($pdo, $organizationId, $innId);
             $runs = $state ? (int) $state['total_runs'] : 0;
@@ -811,9 +811,9 @@ final class ScoringEngine
             $wcap = $state ? (int) ($state['wickets_cap'] ?? 10) : 10;
 
             $this->finalizeInningsAndMaybeMatch($pdo, $organizationId, $match, $innings, $runs, $wkts, $wcap);
-            $pdo->commit();
+            $this->txCommit($pdo);
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) $pdo->rollBack();
+            $this->txRollback($pdo);
             return ['ok' => false, 'message' => 'Could not end innings.', 'status_code' => 500];
         }
 
@@ -845,7 +845,7 @@ final class ScoringEngine
         $team2 = $team1 === (int) $match['team_a_id'] ? (int) $match['team_b_id'] : (int) $match['team_a_id'];
 
         $pdo = Database::connection();
-        $pdo->beginTransaction();
+        $this->txBegin($pdo);
         try {
             $ins = $pdo->prepare(
                 'INSERT INTO match_innings (uuid, organization_id, tournament_id, match_id, innings_number, is_super_over, batting_team_id, bowling_team_id, max_legal_balls, status)
@@ -856,9 +856,9 @@ final class ScoringEngine
 
             $pdo->prepare('UPDATE matches SET status = \'super_over\' WHERE organization_id = :org_id AND id = :id')
                 ->execute([':org_id' => $organizationId, ':id' => $matchId]);
-            $pdo->commit();
+            $this->txCommit($pdo);
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) $pdo->rollBack();
+            $this->txRollback($pdo);
             return ['ok' => false, 'message' => 'Could not initialize Super Over innings.', 'status_code' => 500];
         }
 
@@ -885,12 +885,12 @@ final class ScoringEngine
         $innId = (int) $innings['id'];
 
         $pdo = Database::connection();
-        $pdo->beginTransaction();
+        $this->txBegin($pdo);
         try {
             $state = $this->repo->lockInningsState($pdo, $organizationId, $innId);
             $orig = $this->repo->findEventByUuid($pdo, $organizationId, $innId, $targetEventUuid);
             if (!$state || !$orig) {
-                $pdo->rollBack();
+                $this->txRollback($pdo);
                 return ['ok' => false, 'message' => 'Target ball event not found.', 'status_code' => 404];
             }
 
@@ -908,7 +908,7 @@ final class ScoringEngine
 
             $prevSnap = $this->snapshotState($state);
             $replUuid = self::generateUuid();
-            $nextSeq = (int) $state['last_event_seq'] + 1;
+            $nextSeq = $this->nextEventSeq($pdo, $organizationId, $innId);
 
             $pdo->prepare(
                 'INSERT INTO ball_events (
@@ -986,9 +986,9 @@ final class ScoringEngine
                 ':user_id'   => $actorUserId,
             ]);
 
-            $pdo->commit();
+            $this->txCommit($pdo);
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) $pdo->rollBack();
+            $this->txRollback($pdo);
             Logger::error('Ball correction failed', ['error' => $e->getMessage()]);
             return ['ok' => false, 'message' => 'Could not correct ball.', 'status_code' => 500];
         }
@@ -1326,5 +1326,42 @@ final class ScoringEngine
             'failed_reason'         => null,
             'server_state_version'  => $lastServerVersion,
         ];
+    }
+
+    private int $txDepth = 0;
+
+    private function txBegin(\PDO $pdo): void {
+        if ($pdo->inTransaction()) {
+            $this->txDepth++;
+            $pdo->exec("SAVEPOINT hk_se_" . $this->txDepth);
+        } else {
+            $this->txDepth = 0;
+            $pdo->beginTransaction();
+        }
+    }
+
+    private function txCommit(\PDO $pdo): void {
+        if ($this->txDepth > 0) {
+            $pdo->exec("RELEASE SAVEPOINT hk_se_" . $this->txDepth);
+            $this->txDepth--;
+        } else {
+            $pdo->commit();
+        }
+    }
+
+    private function txRollback(\PDO $pdo): void {
+        if ($this->txDepth > 0) {
+            $pdo->exec("ROLLBACK TO SAVEPOINT hk_se_" . $this->txDepth);
+            $pdo->exec("RELEASE SAVEPOINT hk_se_" . $this->txDepth);
+            $this->txDepth--;
+        } elseif ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+    }
+
+    private function nextEventSeq(\PDO $pdo, int $organizationId, int $inningsId): int {
+        $stmt = $pdo->prepare("SELECT COALESCE(MAX(event_seq), 0) + 1 FROM ball_events WHERE organization_id = :org_id AND innings_id = :inn_id");
+        $stmt->execute([':org_id' => $organizationId, ':inn_id' => $inningsId]);
+        return (int) $stmt->fetchColumn();
     }
 }

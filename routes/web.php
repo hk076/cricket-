@@ -383,4 +383,94 @@ $router->post('/awards/{awardUuid}/delete', [StatisticsController::class, 'delet
     $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
 ]);
 
+// Phase 12: 3D Cricket Stadium Interactive Experience (Public HTML + PHP + Canvas 3D)
+$router->get('/3d-stadium', [\App\Controllers\Web\PublicSiteController::class, 'stadium3d']);
 
+// Phase 12: YouTube Live Streaming & 3D OBS Broadcast Overlays
+$router->get('/streaming', [\App\Controllers\Web\StreamingController::class, 'index'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'),
+]);
+$router->post('/streaming', [\App\Controllers\Web\StreamingController::class, 'store'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+$router->post('/streaming/{uuid}/toggle', [\App\Controllers\Web\StreamingController::class, 'toggle'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+$router->post('/streaming/{uuid}/rotate-token', [\App\Controllers\Web\StreamingController::class, 'rotateToken'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+$router->post('/streaming/{uuid}/delete', [\App\Controllers\Web\StreamingController::class, 'delete'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+
+// Public Standalone Token-Authenticated 3D OBS Browser Source Overlay
+$router->get('/overlay/{token}', [\App\Controllers\Web\StreamingController::class, 'obsOverlay'], [
+    new RateLimitMiddleware(60, 60, 'obs_overlay_view'),
+]);
+
+// Completed Organizer Modules: Scorers Hub & Reports/CSV Exports
+$router->get('/scorers', [\App\Controllers\Web\OperationsController::class, 'scorers'], [
+    $auth, $tenant, new PermissionMiddleware('org.members.view'),
+]);
+$router->get('/reports', [\App\Controllers\Web\OperationsController::class, 'reports'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.view'),
+]);
+$router->get('/reports/export/{type}', [\App\Controllers\Web\OperationsController::class, 'exportCsv'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.view'),
+]);
+
+// Dedicated Admin & Organizer Backend Portal Entry (separated from Public Website)
+$router->get('/admin', [\App\Controllers\Web\AdminPortalController::class, 'entry']);
+$router->get('/admin/login', [\App\Controllers\Web\AdminPortalController::class, 'showLogin']);
+
+// Phase 14: Public Ground & Share Tools (zero login required)
+$router->get('/download-app', [\App\Controllers\Web\PublicSiteController::class, 'downloadApp']);
+$router->get('/tools/dls', [\App\Controllers\Web\AdvancedSuiteController::class, 'dlsTool']);
+$router->get('/tools/poster', [\App\Controllers\Web\AdvancedSuiteController::class, 'posterTool']);
+$router->get('/player/{uuid}/card', [\App\Controllers\Web\AdvancedSuiteController::class, 'playerCard']);
+$router->get('/register-team/{code}', [\App\Controllers\Web\AdvancedSuiteController::class, 'publicTeamRegistrationForm']);
+$router->post('/register-team/{code}', [\App\Controllers\Web\AdvancedSuiteController::class, 'submitPublicTeamRegistration'], [
+    new RateLimitMiddleware(20, 300, 'public_team_reg'),
+    $csrf,
+]);
+
+// Phase 14: Organizer Automation — Team Registration, Fees/Sponsors, OBS Director, Clone & Print
+$router->get('/registrations', [\App\Controllers\Web\AdvancedSuiteController::class, 'registrations'], [
+    $auth, $tenant, new PermissionMiddleware('teams.manage'),
+]);
+$router->post('/registrations/links', [\App\Controllers\Web\AdvancedSuiteController::class, 'createRegistrationLink'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
+]);
+$router->post('/registrations/{uuid}/review', [\App\Controllers\Web\AdvancedSuiteController::class, 'reviewSubmission'], [
+    $auth, $tenant, new PermissionMiddleware('teams.manage'), $csrf,
+]);
+
+$router->get('/finances', [\App\Controllers\Web\AdvancedSuiteController::class, 'finances'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.view'),
+]);
+$router->post('/finances/entries', [\App\Controllers\Web\AdvancedSuiteController::class, 'storeFinance'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
+]);
+$router->post('/finances/sponsors', [\App\Controllers\Web\AdvancedSuiteController::class, 'storeSponsor'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
+]);
+$router->post('/finances/sponsors/{uuid}/delete', [\App\Controllers\Web\AdvancedSuiteController::class, 'deleteSponsor'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
+]);
+
+$router->get('/director', [\App\Controllers\Web\AdvancedSuiteController::class, 'director'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'),
+]);
+$router->post('/director/slate', [\App\Controllers\Web\AdvancedSuiteController::class, 'updateDirectorSlate'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+$router->post('/director/highlights', [\App\Controllers\Web\AdvancedSuiteController::class, 'addHighlight'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+
+$router->post('/tournaments/{uuid}/clone', [\App\Controllers\Web\AdvancedSuiteController::class, 'cloneTournament'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
+]);
+$router->get('/matches/{uuid}/print', [\App\Controllers\Web\AdvancedSuiteController::class, 'printMatchSheet'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.view'),
+]);

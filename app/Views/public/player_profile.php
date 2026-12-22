@@ -29,6 +29,9 @@ $initials = mb_strtoupper(mb_substr((string) $p['full_name'], 0, 2));
                 <?php if (!empty($p['bowling_style'])): ?><span>&middot; Bowl: <?= e((string) $p['bowling_style']) ?></span><?php endif; ?>
                 <?php if (!empty($p['city'])): ?><span>&middot; <?= e((string) $p['city']) ?></span><?php endif; ?>
             </div>
+            <div class="mt-2">
+                <a href="/player/<?= e((string) $p['uuid']) ?>/card" class="btn hk-btn-accent btn-sm py-1 px-3">Digital QR Card &rarr;</a>
+            </div>
         </div>
     </div>
 </section>

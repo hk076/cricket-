@@ -66,10 +66,13 @@ final class DashboardService
             ['key' => 'points-table', 'label' => 'Points Table',          'href' => '/points-table',               'icon' => 'list',   'perms' => ['tournaments.view']],
             ['key' => 'statistics',   'label' => 'Statistics',            'href' => '/statistics',                 'icon' => 'chart',  'perms' => ['tournaments.view']],
             ['key' => 'awards',       'label' => 'Awards',                'href' => '/awards',                     'icon' => 'award',  'perms' => ['tournaments.view']],
-            ['key' => 'streaming',    'label' => 'Streaming',             'href' => '/dashboard/module/streaming',   'icon' => 'video',  'perms' => ['overlay.tokens.manage', 'matches.manage']],
-            ['key' => 'scorers',      'label' => 'Scorers',               'href' => '/dashboard/module/scorers',     'icon' => 'check',  'perms' => ['org.members.view']],
-            ['key' => 'reports',      'label' => 'Reports',               'href' => '/dashboard/module/reports',     'icon' => 'file',   'perms' => ['audit.view', 'tournaments.view']],
-            ['key' => 'settings',     'label' => 'Organization Settings', 'href' => '/organization/settings',      'icon' => 'gear',   'perms' => ['org.settings.manage', 'org.profile.view']],
+            ['key' => 'streaming',     'label' => 'Streaming & OBS',       'href' => '/streaming',                    'icon' => 'video',  'perms' => ['overlay.tokens.manage', 'matches.manage']],
+            ['key' => 'director',      'label' => 'OBS Director & Clips',  'href' => '/director',                     'icon' => 'play',   'perms' => ['matches.manage']],
+            ['key' => 'registrations', 'label' => 'Team Reg & QR',         'href' => '/registrations',                'icon' => 'users',  'perms' => ['teams.manage', 'tournaments.manage']],
+            ['key' => 'finances',      'label' => 'Fees & Sponsors',       'href' => '/finances',                     'icon' => 'award',  'perms' => ['tournaments.view']],
+            ['key' => 'scorers',       'label' => 'Scorers',               'href' => '/scorers',                      'icon' => 'check',  'perms' => ['org.members.view']],
+            ['key' => 'reports',       'label' => 'Reports & Exports',     'href' => '/reports',                      'icon' => 'file',   'perms' => ['audit.view', 'tournaments.view']],
+            ['key' => 'settings',      'label' => 'Organization Settings', 'href' => '/organization/settings',      'icon' => 'gear',   'perms' => ['org.settings.manage', 'org.profile.view']],
         ];
 
         $visible = [];

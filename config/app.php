@@ -11,7 +11,7 @@ return [
     'developer'        => 'HK COMPUTERS – RUNIJA',
     'founder'          => 'Hariom Kushwah',
     'tagline'          => 'WE DESIGN | WE DEVELOP | WE DELIVER',
-    'version'          => '0.11.0-phase11',
+    'version'          => '1.0.0-3d-phase12',
     'env'              => (string) env('APP_ENV', 'production'),
     'debug'            => filter_var(env('APP_DEBUG', false), FILTER_VALIDATE_BOOLEAN),
     'url'              => rtrim((string) env('APP_URL', ''), '/'),
@@ -21,6 +21,7 @@ return [
     'design'           => [
         'primary'    => '#0B1F4D',
         'secondary'  => '#FF7A00',
+        'turf'       => '#15803D',
         'background' => '#F5F7FB',
         'surface'    => '#FFFFFF',
     ],
