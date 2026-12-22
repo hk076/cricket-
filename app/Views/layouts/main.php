@@ -32,6 +32,7 @@ $partialsDir = APP_PATH . '/Views/partials';
     <link href="/assets/css/theme-3d.css?v=4" rel="stylesheet">
     <link href="/assets/css/theme-pro.css?v=5" rel="stylesheet">
     <link href="/assets/css/theme-phase15.css?v=2" rel="stylesheet">
+    <link href="/assets/css/hk-mobile.css?v=1" rel="stylesheet">
 </head>
 <body>
     <?php require $partialsDir . '/header.php'; ?>
