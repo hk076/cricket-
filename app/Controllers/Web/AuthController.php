@@ -83,7 +83,19 @@ final class AuthController
             ], 'layouts/main', $result['status_code']);
         }
 
+        $userId = (int) ($result['user']['id'] ?? 0);
         Session::flash('success', 'Welcome back, ' . (string) ($result['user']['full_name'] ?? 'User') . '.');
+        if ($userId > 0) {
+            $orgSvc = new \App\Services\OrganizationService();
+            $memberships = $orgSvc->repository()->listForUser($userId);
+            if (count($memberships) === 1) {
+                $orgSvc->switchOrganization($userId, (string) $memberships[0]['uuid']);
+                return Response::redirect('/dashboard');
+            }
+            if (count($memberships) > 1) {
+                return Response::redirect('/organizations');
+            }
+        }
         return Response::redirect('/profile');
     }
 

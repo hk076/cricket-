@@ -221,10 +221,11 @@
             .then(function (r) { return r.json(); })
             .then(function (json) {
               if (msgEl) msgEl.textContent = json.message || 'Done!';
-              if (json.poll) {
-                var a = Number(json.poll.votes_a || 0);
-                var b = Number(json.poll.votes_b || 0);
-                var c = Number(json.poll.votes_c || 0);
+              var pollObj = (json.data && json.data.poll) ? json.data.poll : json.poll;
+              if (pollObj) {
+                var a = Number(pollObj.votes_a || 0);
+                var b = Number(pollObj.votes_b || 0);
+                var c = Number(pollObj.votes_c || 0);
                 var tot = Math.max(1, a + b + c);
                 [['a', a], ['b', b], ['c', c]].forEach(function (pair) {
                   var pct = Math.round((pair[1] / tot) * 100);

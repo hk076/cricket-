@@ -406,6 +406,73 @@ $isLiveState = in_array((string) $m['status'], ['live', 'innings_break', 'super_
         </div>
     </div>
 
+    <!-- Phase 16: IPL Pro Analytics Suite (Live DB-backed) -->
+    <div id="hkProAnalytics" data-match-uuid="<?= e($matchUuid) ?>" class="mt-2 mb-4">
+        <div class="alert alert-danger py-2 fw-bold small d-none" id="proPenalty"></div>
+        <div class="row g-2 mb-3 text-center">
+            <div class="col-6 col-md-3"><div class="hk-card p-2"><div class="text-muted" style="font-size:0.68rem;">POWERPLAY</div><div class="fw-bold small" id="proPowerplay">—</div></div></div>
+            <div class="col-6 col-md-3"><div class="hk-card p-2"><div class="text-muted" style="font-size:0.68rem;">DRS REVIEWS LEFT</div><div class="fw-bold small" id="proDrs">—</div></div></div>
+            <div class="col-6 col-md-3"><div class="hk-card p-2"><div class="text-muted" style="font-size:0.68rem;">VENUE AVG (1ST INN)</div><div class="fw-bold small" id="proVenueAvg">—</div></div></div>
+            <div class="col-6 col-md-3"><div class="hk-card p-2"><div class="text-muted" style="font-size:0.68rem;">RECENT FORM (A / B)</div><div class="small"><span id="proFormA"></span> <span id="proFormB"></span></div></div></div>
+        </div>
+        <div id="proDlsNote" class="small fw-bold text-primary mb-2"></div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6">
+                <section class="hk-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="h6 fw-bold mb-0">Real Wagon Wheel 360&deg;</h2>
+                        <span class="badge bg-success-subtle text-success" style="font-size:0.65rem;">LIVE DB</span>
+                    </div>
+                    <div id="proWagonWheel"></div>
+                </section>
+            </div>
+            <div class="col-12 col-md-6">
+                <section class="hk-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="h6 fw-bold mb-0">Real Hawk-Eye Pitch Map</h2>
+                        <span class="badge bg-primary-subtle text-primary" style="font-size:0.65rem;">BOUNCE ZONES</span>
+                    </div>
+                    <div id="proPitchMap"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-lg-6">
+                <section class="hk-card p-3 h-100">
+                    <h2 class="h6 fw-bold mb-2">Manhattan (Runs Per Over)</h2>
+                    <div id="proManhattan"></div>
+                </section>
+            </div>
+            <div class="col-12 col-lg-6">
+                <section class="hk-card p-3 h-100">
+                    <h2 class="h6 fw-bold mb-2">Win Probability Curve (Chase %)</h2>
+                    <div id="proWinProb"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 col-lg-6">
+                <section class="hk-card p-3 h-100">
+                    <h2 class="h6 fw-bold mb-2">Partnerships</h2>
+                    <div id="proPartnerships"></div>
+                </section>
+            </div>
+            <div class="col-12 col-lg-6">
+                <section class="hk-card p-3 h-100">
+                    <h2 class="h6 fw-bold mb-2">Fall of Wickets &amp; Impact Substitutions</h2>
+                    <div id="proFow" class="mb-2"></div>
+                    <div class="border-top pt-2 mt-2 small">
+                        <div class="text-muted fw-bold mb-1" style="font-size:0.68rem;">IMPACT PLAYER / SUBSTITUTIONS</div>
+                        <div id="proSubs"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
     <?php if (!empty($sponsors)): ?>
         <section class="hk-card p-3 mb-4">
             <div class="small text-muted fw-bold text-uppercase mb-2">Official Match Sponsors</div>
@@ -423,3 +490,4 @@ $isLiveState = in_array((string) $m['status'], ['live', 'innings_break', 'super_
 </div>
 
 <script src="/assets/js/public_live.js" defer></script>
+<script src="/assets/js/phase16-pro.js?v=1" defer></script>

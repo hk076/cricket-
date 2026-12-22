@@ -523,13 +523,14 @@ final class Phase15Repository
 
         foreach ($innings as $inn) {
             $bStmt = $pdo->prepare(
-                'SELECT over_number,
-                        SUM(total_runs) AS over_runs,
-                        SUM(CASE WHEN is_wicket = 1 THEN 1 ELSE 0 END) AS over_wkts
-                 FROM ball_events
-                 WHERE innings_id = :iid AND is_reversed = 0
-                 GROUP BY over_number
-                 ORDER BY over_number ASC'
+                'SELECT be.over_number,
+                        SUM(be.total_runs) AS over_runs,
+                        COUNT(w.id) AS over_wkts
+                 FROM ball_events be
+                 LEFT JOIN ball_dismissals w ON w.ball_event_id = be.id
+                 WHERE be.innings_id = :iid AND be.is_reversed = 0
+                 GROUP BY be.over_number
+                 ORDER BY be.over_number ASC'
             );
             $bStmt->execute([':iid' => (int) $inn['id']]);
             $rows = $bStmt->fetchAll(PDO::FETCH_ASSOC) ?: [];

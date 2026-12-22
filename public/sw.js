@@ -10,7 +10,7 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'hk-cricket-static-v6';
+var CACHE_VERSION = 'hk-cricket-static-v7';
 var OFFLINE_URL = '/offline.html';
 
 var STATIC_PRECACHE = [
@@ -24,6 +24,7 @@ var STATIC_PRECACHE = [
   '/assets/js/i18n.js',
   '/assets/js/advanced-tools.js',
   '/assets/js/phase15-tools.js',
+  '/assets/js/phase16-pro.js',
   '/assets/js/overlay.js',
   '/assets/js/pwa.js',
   '/assets/js/public_live.js',

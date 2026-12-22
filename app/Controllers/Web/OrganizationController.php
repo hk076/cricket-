@@ -70,7 +70,7 @@ final class OrganizationController
         $result = $this->orgs->switchOrganization($userId, $orgUuid);
 
         Session::flash($result['ok'] ? 'success' : 'danger', $result['message']);
-        return Response::redirect($result['ok'] ? '/organization/settings' : '/organizations');
+        return Response::redirect($result['ok'] ? '/dashboard' : '/organizations');
     }
 
     /** Organization Profile, Logo & Settings (requires TenantMiddleware) */

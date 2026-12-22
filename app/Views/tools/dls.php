@@ -41,7 +41,20 @@
                     <input type="number" id="dlsWkts" name="wickets" class="form-control" min="0" max="9" value="<?= (int) $inputs['wkts'] ?>">
                 </div>
             </div>
-            <button type="submit" class="btn hk-btn-accent py-2">Calculate Revised Target</button>
+            <details class="border rounded-3 p-2 bg-light">
+                <summary class="small fw-bold" style="cursor:pointer;">Advanced: Team 1 Rain Stop / 2nd Rain Stop</summary>
+                <div class="row g-2 mt-2 small">
+                    <div class="col-12 fw-semibold text-muted">Team 1 Innings Rain Stop</div>
+                    <div class="col-4"><input type="number" step="0.5" name="t1_lost" class="form-control form-control-sm" placeholder="Overs lost" value="<?= (float) ($inputs['t1Lost'] ?? 0) ?>"></div>
+                    <div class="col-4"><input type="number" step="0.1" name="t1_bowled" class="form-control form-control-sm" placeholder="Ov bowled" value="<?= (float) ($inputs['t1Bowled'] ?? 0) ?>"></div>
+                    <div class="col-4"><input type="number" name="t1_wickets" class="form-control form-control-sm" placeholder="Wkts" min="0" max="9" value="<?= (int) ($inputs['t1Wkts'] ?? 0) ?>"></div>
+                    <div class="col-12 fw-semibold text-muted mt-1">Team 2 — 2nd Rain Stop</div>
+                    <div class="col-4"><input type="number" step="0.5" name="stop2_lost" class="form-control form-control-sm" placeholder="Overs lost" value="<?= (float) ($inputs['s2Lost'] ?? 0) ?>"></div>
+                    <div class="col-4"><input type="number" step="0.1" name="stop2_bowled" class="form-control form-control-sm" placeholder="Ov bowled" value="<?= (float) ($inputs['s2Bowled'] ?? 0) ?>"></div>
+                    <div class="col-4"><input type="number" name="stop2_wickets" class="form-control form-control-sm" placeholder="Wkts" min="0" max="9" value="<?= (int) ($inputs['s2Wkts'] ?? 0) ?>"></div>
+                </div>
+            </details>
+            <button type="submit" class="btn hk-btn-accent py-2">Calculate Revised Target (DLS v2)</button>
         </form>
     </div>
 

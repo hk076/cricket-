@@ -822,6 +822,112 @@ $matchStatus = (string) $match['status'];
             </div>
         </section>
     <?php endif; ?>
+
+    <!-- Phase 16: Collapsible IPL Pro Controls -->
+    <section class="hk-card p-3 mt-3">
+        <details>
+            <summary class="fw-bold small text-uppercase" style="cursor:pointer;color:var(--hk-primary);">&#9889; IPL Pro Controls (Wagon/Pitch Tag &middot; DRS &middot; Impact Player &middot; Timeout &middot; DLS Apply)</summary>
+            <div class="row g-3 mt-2">
+                <!-- 1. Tag Latest Ball Shot/Hawk-Eye Data -->
+                <div class="col-12 col-lg-6">
+                    <div class="p-3 border rounded-3 bg-light h-100">
+                        <div class="fw-bold small mb-2">Tag Latest Ball (Real Wagon Wheel &amp; Pitch Map)</div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <select id="p16Shot" class="form-select form-select-sm">
+                                    <?php foreach (\App\Services\IplProHelper::SHOT_TYPES as $sk => $sl): ?>
+                                        <option value="<?= e($sk) ?>"><?= e($sl) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="col-6"><input type="number" step="0.1" id="p16Speed" class="form-control form-control-sm" placeholder="Speed (km/h) e.g. 138.4"></div>
+                            <div class="col-3"><input type="number" id="p16Wx" class="form-control form-control-sm" placeholder="Wagon X" min="-100" max="100" value="65"></div>
+                            <div class="col-3"><input type="number" id="p16Wy" class="form-control form-control-sm" placeholder="Wagon Y" min="-100" max="100" value="-50"></div>
+                            <div class="col-3"><input type="number" id="p16Px" class="form-control form-control-sm" placeholder="Pitch X" min="-100" max="100" value="12"></div>
+                            <div class="col-3"><input type="number" id="p16Py" class="form-control form-control-sm" placeholder="Pitch Y" min="0" max="100" value="28"></div>
+                        </div>
+                        <button type="button" id="p16TagBtn" class="btn hk-btn-accent btn-sm w-100">Save Shot &amp; Pitch Data to Latest Ball</button>
+                        <div id="p16TagMsg" class="small text-success fw-semibold mt-1"></div>
+                    </div>
+                </div>
+
+                <!-- 2. DRS Review Logger -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <form method="post" action="/matches/<?= e($matchUuid) ?>/drs" class="p-3 border rounded-3 bg-light h-100 d-flex flex-column gap-2">
+                        <input type="hidden" name="_csrf_token" value="<?= e($csrfToken) ?>">
+                        <div class="fw-bold small">DRS Review (A: <?= (int) ($match['drs_left_team_a'] ?? 2) ?> | B: <?= (int) ($match['drs_left_team_b'] ?? 2) ?>)</div>
+                        <select name="team_side" class="form-select form-select-sm"><option value="a"><?= e((string) ($match['team_a_name'] ?? 'Team A')) ?></option><option value="b"><?= e((string) ($match['team_b_name'] ?? 'Team B')) ?></option></select>
+                        <select name="review_type" class="form-select form-select-sm"><option value="lbw">LBW</option><option value="caught_behind">Caught Behind</option><option value="wide_noball">Wide / No-Ball</option><option value="run_out_stumping">Run Out / Stumping</option></select>
+                        <select name="decision" class="form-select form-select-sm"><option value="retained">Retained</option><option value="lost">Lost (-1)</option><option value="umpires_call">Umpire's Call</option></select>
+                        <button type="submit" class="btn btn-dark btn-sm mt-auto">Log DRS</button>
+                    </form>
+                </div>
+
+                <!-- 3. Impact Player / Concussion Sub -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <form method="post" action="/matches/<?= e($matchUuid) ?>/substitute" class="p-3 border rounded-3 bg-light h-100 d-flex flex-column gap-2">
+                        <input type="hidden" name="_csrf_token" value="<?= e($csrfToken) ?>">
+                        <div class="fw-bold small">Impact Player / Sub</div>
+                        <select name="team_side" class="form-select form-select-sm"><option value="a">Team A</option><option value="b">Team B</option></select>
+                        <select name="sub_type" class="form-select form-select-sm"><option value="impact_player">Impact Player</option><option value="concussion_sub">Concussion Sub</option><option value="twelfth_man">12th Man</option></select>
+                        <select name="player_in_id" class="form-select form-select-sm" required>
+                            <option value="">Incoming Player</option>
+                            <?php foreach (array_merge($battingPool, $bowlingPool) as $pl): ?>
+                                <option value="<?= (int) $pl['player_id'] ?>"><?= e((string) $pl['full_name']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm mt-auto">Record Sub</button>
+                    </form>
+                </div>
+
+                <!-- 4. Timeouts, Over-Rate Penalty & Rules -->
+                <div class="col-12 col-lg-6">
+                    <div class="p-3 border rounded-3 bg-light d-flex flex-wrap gap-2 align-items-center">
+                        <form method="post" action="/matches/<?= e($matchUuid) ?>/pro-control" class="m-0"><input type="hidden" name="_csrf_token" value="<?= e($csrfToken) ?>"><input type="hidden" name="action" value="timeout_a"><button type="submit" class="btn btn-sm <?= !empty($match['strategic_timeout_taken_a']) ? 'btn-warning' : 'btn-outline-warning' ?>">Timeout A</button></form>
+                        <form method="post" action="/matches/<?= e($matchUuid) ?>/pro-control" class="m-0"><input type="hidden" name="_csrf_token" value="<?= e($csrfToken) ?>"><input type="hidden" name="action" value="timeout_b"><button type="submit" class="btn btn-sm <?= !empty($match['strategic_timeout_taken_b']) ? 'btn-warning' : 'btn-outline-warning' ?>">Timeout B</button></form>
+                        <form method="post" action="/matches/<?= e($matchUuid) ?>/pro-control" class="m-0"><input type="hidden" name="_csrf_token" value="<?= e($csrfToken) ?>"><input type="hidden" name="action" value="penalty_a"><button type="submit" class="btn btn-sm <?= !empty($match['slow_over_rate_penalty_a']) ? 'btn-danger' : 'btn-outline-danger' ?>">Slow Rate A</button></form>
+                        <form method="post" action="/matches/<?= e($matchUuid) ?>/pro-control" class="m-0"><input type="hidden" name="_csrf_token" value="<?= e($csrfToken) ?>"><input type="hidden" name="action" value="penalty_b"><button type="submit" class="btn btn-sm <?= !empty($match['slow_over_rate_penalty_b']) ? 'btn-danger' : 'btn-outline-danger' ?>">Slow Rate B</button></form>
+                    </div>
+                </div>
+
+                <!-- 5. Quick DLS Apply to Match -->
+                <div class="col-12 col-lg-6">
+                    <form method="post" action="/matches/<?= e($matchUuid) ?>/apply-dls" class="p-3 border rounded-3 bg-light d-flex flex-wrap gap-2 align-items-center">
+                        <input type="hidden" name="_csrf_token" value="<?= e($csrfToken) ?>">
+                        <input type="number" name="revised_overs" class="form-control form-control-sm" style="width:105px;" placeholder="Overs" min="1" max="50" required>
+                        <input type="number" name="revised_target" class="form-control form-control-sm" style="width:115px;" placeholder="Target" min="1" required>
+                        <button type="submit" class="btn btn-info btn-sm text-white fw-bold">Apply DLS Target</button>
+                        <a href="/tools/dls" target="_blank" rel="noopener" class="small ms-auto">DLS Calc &#8599;</a>
+                    </form>
+                </div>
+            </div>
+        </details>
+    </section>
+    <script>
+    (function () {
+      'use strict';
+      var btn = document.getElementById('p16TagBtn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var csrf = (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
+        var payload = {
+          shot_type: document.getElementById('p16Shot').value,
+          ball_speed_kmph: document.getElementById('p16Speed').value,
+          wagon_x: document.getElementById('p16Wx').value,
+          wagon_y: document.getElementById('p16Wy').value,
+          pitch_x: document.getElementById('p16Px').value,
+          pitch_y: document.getElementById('p16Py').value
+        };
+        fetch('/scoring/<?= e($matchUuid) ?>/tag-shot', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-Token': csrf },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          document.getElementById('p16TagMsg').textContent = j.message || 'Saved!';
+        }).catch(function () {});
+      });
+    })();
+    </script>
 <?php endif; ?>
 <script src="/assets/js/offline_scoring.js" defer></script>
 <script src="/assets/js/scoring.js" defer></script>

@@ -49,17 +49,32 @@ final class AdvancedSuiteController
 
     public function dlsTool(Request $request): Response
     {
-        $calc = null;
         $t1 = (int) ($request->query['score'] ?? 160);
         $maxOv = max(1, min(50, (int) ($request->query['overs'] ?? 20)));
         $revOv = max(1, min($maxOv, (int) ($request->query['revised_overs'] ?? 15)));
         $wkts = max(0, min(9, (int) ($request->query['wickets'] ?? 0)));
         $bowled = max(0.0, min((float) $revOv, (float) ($request->query['bowled'] ?? 0)));
-        $calc = DlsCalculator::calculateRevisedTarget($t1, $maxOv, $revOv, $wkts, $bowled);
+        $t1Lost = max(0.0, min((float) ($maxOv - 1), (float) ($request->query['t1_lost'] ?? 0)));
+        $t1Bowled = max(0.0, min((float) $maxOv, (float) ($request->query['t1_bowled'] ?? 0)));
+        $t1Wkts = max(0, min(9, (int) ($request->query['t1_wickets'] ?? 0)));
+        $s2Lost = max(0.0, min((float) $revOv, (float) ($request->query['stop2_lost'] ?? 0)));
+        $s2Bowled = max(0.0, min((float) $revOv, (float) ($request->query['stop2_bowled'] ?? 0)));
+        $s2Wkts = max(0, min(9, (int) ($request->query['stop2_wickets'] ?? 0)));
+
+        $t1Stops = $t1Lost > 0 ? [['overs_bowled' => $t1Bowled, 'wickets_lost' => $t1Wkts, 'overs_lost' => $t1Lost]] : [];
+        $t2Stops = [];
+        $firstLost = max(0.0, (float) $maxOv - (float) $revOv);
+        if ($firstLost > 0) {
+            $t2Stops[] = ['overs_bowled' => $bowled, 'wickets_lost' => $wkts, 'overs_lost' => $firstLost];
+        }
+        if ($s2Lost > 0) {
+            $t2Stops[] = ['overs_bowled' => $s2Bowled, 'wickets_lost' => $s2Wkts, 'overs_lost' => $s2Lost];
+        }
+        $calc = DlsCalculator::calculateMultiStopTarget($t1, $maxOv, $t1Stops, $t2Stops);
 
         return Response::view('tools/dls', [
-            'title'  => 'Rain / DLS Target Calculator — HK Cricket Live',
-            'inputs' => compact('t1', 'maxOv', 'revOv', 'wkts', 'bowled'),
+            'title'  => 'Rain / DLS v2 Target Calculator — HK Cricket Live',
+            'inputs' => compact('t1', 'maxOv', 'revOv', 'wkts', 'bowled', 't1Lost', 't1Bowled', 't1Wkts', 's2Lost', 's2Bowled', 's2Wkts'),
             'calc'   => $calc,
         ]);
     }

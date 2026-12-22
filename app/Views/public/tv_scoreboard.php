@@ -21,6 +21,8 @@ $uuid = (string) $m['uuid'];
     <link href="/assets/css/theme-phase15.css?v=1" rel="stylesheet">
 </head>
 <body class="hk-tv-body">
+    <div id="hkProAnalytics" data-match-uuid="<?= e($uuid) ?>" class="d-none"></div>
+    <div id="tvAlertBanner" class="d-none text-center text-white fw-bold fs-4 py-2 px-4 rounded-pill mb-3 shadow"></div>
     <div class="d-flex justify-content-between align-items-center border-bottom border-light border-opacity-25 pb-3">
         <div>
             <span class="badge bg-danger px-3 py-2 me-2" id="tvStatus"><?= e(strtoupper((string) $m['status_label'])) ?></span>
@@ -74,7 +76,10 @@ $uuid = (string) $m['uuid'];
             <?php if ($sponsors === []): ?>
                 <span class="fw-bold text-warning">HK CRICKET LIVE BROADCAST</span>
             <?php else: foreach ($sponsors as $sp): ?>
-                <span class="badge px-3 py-2 fs-6" style="background:<?= e((string) $sp['logo_color']) ?>;"><?= e((string) $sp['name']) ?></span>
+                <span class="badge px-3 py-2 fs-6 d-inline-flex align-items-center gap-2" style="background:<?= e((string) $sp['logo_color']) ?>;">
+                    <?php if (!empty($sp['logo_path'])): ?><img src="<?= e((string) $sp['logo_path']) ?>" alt="" style="height:22px;border-radius:4px;background:#fff;padding:1px;"><?php endif; ?>
+                    <?= e((string) $sp['name']) ?>
+                </span>
             <?php endforeach; endif; ?>
         </div>
         <div class="small text-white-50">HK COMPUTERS &middot; PRESS F11 FOR FULL SCREEN</div>
@@ -111,5 +116,6 @@ $uuid = (string) $m['uuid'];
       setInterval(poll, 5000);
     })();
     </script>
+    <script src="/assets/js/phase16-pro.js?v=1" defer></script>
 </body>
 </html>

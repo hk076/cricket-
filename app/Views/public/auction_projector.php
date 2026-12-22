@@ -64,7 +64,8 @@ $teams = $bundle['teams'];
       'use strict';
       var url = <?= json_encode('/api/v1/public/auction/' . $token) ?>;
       function poll() {
-        fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (json) {
+          var d = (json && json.data) ? json.data : json;
           if (!d || !d.auction) return;
           var cp = d.current_player;
           var ct = d.current_team;

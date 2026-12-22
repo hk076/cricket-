@@ -177,7 +177,7 @@ final class Phase15Controller
         $orgId = (int) ($oStmt->fetchColumn() ?: 0);
         if ($orgId > 0) {
             $stmt = Database::connection()->prepare(
-                'SELECT uuid, name, tagline, tier, logo_color FROM tournament_sponsors WHERE organization_id = :org_id AND is_active = 1 ORDER BY sort_order ASC LIMIT 10'
+                'SELECT uuid, name, tagline, tier, logo_color, logo_path FROM tournament_sponsors WHERE organization_id = :org_id AND is_active = 1 ORDER BY sort_order ASC LIMIT 10'
             );
             $stmt->execute([':org_id' => $orgId]);
             $sponsors = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
@@ -209,7 +209,7 @@ final class Phase15Controller
         }
         $voterHash = hash('sha256', $voterKey . '|' . $request->ip);
         $res = $this->repo->castPollVote($uuid, $choice, $voterHash);
-        return Response::json($res, $res['ok'] ? 200 : 409);
+        return Response::json((bool) $res['ok'], (string) $res['message'], ['poll' => $res['poll'] ?? null], [], $res['ok'] ? 200 : 409);
     }
 
     public function pollsAdmin(Request $request): Response
@@ -281,7 +281,7 @@ final class Phase15Controller
         $uuid = (string) $request->param('uuid', '');
         $event = strtolower(trim((string) ($request->body['event'] ?? 'impression')));
         $ok = $this->repo->recordSponsorEvent($uuid, $event);
-        return Response::json(['ok' => $ok], $ok ? 200 : 404);
+        return Response::json($ok, $ok ? 'Recorded' : 'Sponsor not found', [], [], $ok ? 200 : 404);
     }
 
     /* ===================== 9. IPL-STYLE LIVE PLAYER AUCTION ===================== */
@@ -481,9 +481,9 @@ final class Phase15Controller
         $token = (string) $request->param('token', '');
         $bundle = $this->repo->getAuctionBundleByToken($token);
         if ($bundle === null) {
-            return Response::json(['error' => 'Not found'], 404);
+            return Response::json(false, 'Not found', [], [], 404);
         }
-        return Response::json($bundle, 200);
+        return Response::json(true, 'OK', $bundle, [], 200);
     }
 
     /* ===================== 10. OFFICIALS & CLASH CHECKER ===================== */

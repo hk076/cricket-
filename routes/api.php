@@ -54,6 +54,9 @@ $router->get('/api/v1/public/auction/{token}', [\App\Controllers\Web\Phase15Cont
 $router->post('/api/v1/public/sponsors/{uuid}/event', [\App\Controllers\Web\Phase15Controller::class, 'sponsorEventApi'], [
     new RateLimitMiddleware(120, 60, 'public_sponsor_event'),
 ]);
+$router->get('/api/v1/public/match/{uuid}/pro', [\App\Controllers\Web\Phase16Controller::class, 'matchProApi'], [
+    new RateLimitMiddleware(90, 60, 'public_match_pro'),
+]);
 
 // Phase 2: Identity-Only Authentication API
 $router->get('/api/v1/auth/csrf', [AuthApiController::class, 'csrf'], [

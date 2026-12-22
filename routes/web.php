@@ -535,3 +535,24 @@ $router->post('/app-settings', [\App\Controllers\Web\Phase15Controller::class, '
     $auth, $tenant, new PermissionMiddleware('org.settings.manage'), $csrf,
 ]);
 
+// Phase 16: IPL Pro Engine — MVP Leaderboard, DRS, Impact Player, Over-Rate, DLS Apply, Shot Tagging & Sponsor Logo
+$router->get('/mvp', [\App\Controllers\Web\Phase16Controller::class, 'mvpLeaderboard']);
+$router->post('/matches/{uuid}/drs', [\App\Controllers\Web\Phase16Controller::class, 'recordDrs'], [
+    $auth, $tenant, new PermissionMiddleware('scoring.live'), $csrf,
+]);
+$router->post('/matches/{uuid}/substitute', [\App\Controllers\Web\Phase16Controller::class, 'recordSubstitution'], [
+    $auth, $tenant, new PermissionMiddleware('scoring.live'), $csrf,
+]);
+$router->post('/matches/{uuid}/pro-control', [\App\Controllers\Web\Phase16Controller::class, 'proControl'], [
+    $auth, $tenant, new PermissionMiddleware('scoring.live'), $csrf,
+]);
+$router->post('/matches/{uuid}/apply-dls', [\App\Controllers\Web\Phase16Controller::class, 'applyDls'], [
+    $auth, $tenant, new PermissionMiddleware('scoring.live'), $csrf,
+]);
+$router->post('/scoring/{uuid}/tag-shot', [\App\Controllers\Web\Phase16Controller::class, 'tagLatestBall'], [
+    $auth, $tenant, new PermissionMiddleware('scoring.live'), $csrf,
+]);
+$router->post('/finances/sponsors/{uuid}/logo', [\App\Controllers\Web\Phase16Controller::class, 'uploadSponsorLogo'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
+]);
+

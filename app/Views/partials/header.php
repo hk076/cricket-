@@ -47,6 +47,7 @@ $currentPath = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PH
                             <li><a class="dropdown-item" href="/quick-match">Quick Match (10-Sec)</a></li>
                             <li><a class="dropdown-item" href="/tools/toss">3D Coin Toss</a></li>
                             <li><a class="dropdown-item" href="/compare">Compare Players / Teams</a></li>
+                            <li><a class="dropdown-item" href="/mvp">MVP Rankings (IPL)</a></li>
                             <li><a class="dropdown-item" href="/certificate">Award Certificates</a></li>
                             <li><hr class="dropdown-divider border-secondary border-opacity-25"></li>
                             <li><a class="dropdown-item" href="/tools/dls">DLS Calculator</a></li>

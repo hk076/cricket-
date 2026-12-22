@@ -23,19 +23,19 @@ final class DashboardService
 
     /** @var array<string, array{title: string, phase: string, description: string, permissions: string[]}> */
     public const MODULE_CATALOG = [
-        'tournaments'  => ['title' => 'Tournaments',  'phase' => 'Upcoming Phase', 'description' => 'Create and manage multi-format cricket tournaments (32+ teams, stages, groups, and rules).', 'permissions' => ['tournaments.view']],
-        'teams'        => ['title' => 'Teams',        'phase' => 'Upcoming Phase', 'description' => 'Manage reusable teams, branding, managers, and tournament entries.', 'permissions' => ['teams.manage', 'tournaments.view']],
-        'players'      => ['title' => 'Players',      'phase' => 'Upcoming Phase', 'description' => 'Manage player registry, batting/bowling styles, and squads.', 'permissions' => ['teams.manage', 'tournaments.view']],
-        'venues'       => ['title' => 'Venues',       'phase' => 'Upcoming Phase', 'description' => 'Configure cricket grounds, pitch metadata, and venue capacity.', 'permissions' => ['tournaments.manage', 'tournaments.view']],
-        'fixtures'     => ['title' => 'Fixtures',     'phase' => 'Upcoming Phase', 'description' => 'Generate and schedule group, league, playoff, and knockout fixtures.', 'permissions' => ['matches.manage', 'tournaments.view']],
-        'matches'      => ['title' => 'Matches',      'phase' => 'Upcoming Phase', 'description' => 'Manage toss, playing XI, match officials, and match status.', 'permissions' => ['matches.manage', 'tournaments.view']],
-        'live-scoring' => ['title' => 'Live Scoring', 'phase' => 'Upcoming Phase', 'description' => 'Mobile-first ball-by-ball scorer powered by the dedicated ScoringEngine.', 'permissions' => ['scoring.live', 'scoring.assist']],
-        'points-table' => ['title' => 'Points Table', 'phase' => 'Upcoming Phase', 'description' => 'Automatic standings and Net Run Rate computed from integer legal balls.', 'permissions' => ['tournaments.view']],
-        'statistics'   => ['title' => 'Statistics',   'phase' => 'Upcoming Phase', 'description' => 'Batting, bowling, and fielding leaderboards rebuilt from ball_events.', 'permissions' => ['tournaments.view']],
-        'awards'       => ['title' => 'Awards',       'phase' => 'Upcoming Phase', 'description' => 'Manage Player of the Match, MVP, and tournament awards.', 'permissions' => ['tournaments.view']],
-        'streaming'    => ['title' => 'Streaming',    'phase' => 'Upcoming Phase', 'description' => 'Manage YouTube Live embeds and restricted OBS overlay tokens.', 'permissions' => ['overlay.tokens.manage', 'matches.manage']],
-        'scorers'      => ['title' => 'Scorers',      'phase' => 'Upcoming Phase', 'description' => 'Assign Official Scorers and Assistant Scorers to organization matches.', 'permissions' => ['org.members.view']],
-        'reports'      => ['title' => 'Reports',      'phase' => 'Upcoming Phase', 'description' => 'Exportable score summaries, attendance, and organization audit reports.', 'permissions' => ['audit.view', 'tournaments.view']],
+        'tournaments'  => ['title' => 'Tournaments',  'phase' => 'Live', 'description' => 'Create and manage multi-format cricket tournaments (32+ teams, stages, groups, and rules).', 'permissions' => ['tournaments.view']],
+        'teams'        => ['title' => 'Teams',        'phase' => 'Live', 'description' => 'Manage reusable teams, branding, managers, and tournament entries.', 'permissions' => ['teams.manage', 'tournaments.view']],
+        'players'      => ['title' => 'Players',      'phase' => 'Live', 'description' => 'Manage player registry, batting/bowling styles, and squads.', 'permissions' => ['teams.manage', 'tournaments.view']],
+        'venues'       => ['title' => 'Venues',       'phase' => 'Live', 'description' => 'Configure cricket grounds, pitch metadata, and venue capacity.', 'permissions' => ['tournaments.manage', 'tournaments.view']],
+        'fixtures'     => ['title' => 'Fixtures',     'phase' => 'Live', 'description' => 'Generate and schedule group, league, playoff, and knockout fixtures.', 'permissions' => ['matches.manage', 'tournaments.view']],
+        'matches'      => ['title' => 'Matches',      'phase' => 'Live', 'description' => 'Manage toss, playing XI, match officials, and match status.', 'permissions' => ['matches.manage', 'tournaments.view']],
+        'live-scoring' => ['title' => 'Live Scoring', 'phase' => 'Live', 'description' => 'Mobile-first ball-by-ball scorer powered by the dedicated ScoringEngine.', 'permissions' => ['scoring.live', 'scoring.assist']],
+        'points-table' => ['title' => 'Points Table', 'phase' => 'Live', 'description' => 'Automatic standings and Net Run Rate computed from integer legal balls.', 'permissions' => ['tournaments.view']],
+        'statistics'   => ['title' => 'Statistics',   'phase' => 'Live', 'description' => 'Batting, bowling, and fielding leaderboards rebuilt from ball_events.', 'permissions' => ['tournaments.view']],
+        'awards'       => ['title' => 'Awards',       'phase' => 'Live', 'description' => 'Manage Player of the Match, MVP, and tournament awards.', 'permissions' => ['tournaments.view']],
+        'streaming'    => ['title' => 'Streaming',    'phase' => 'Live', 'description' => 'Manage YouTube Live embeds and restricted OBS overlay tokens.', 'permissions' => ['overlay.tokens.manage', 'matches.manage']],
+        'scorers'      => ['title' => 'Scorers',      'phase' => 'Live', 'description' => 'Assign Official Scorers and Assistant Scorers to organization matches.', 'permissions' => ['org.members.view']],
+        'reports'      => ['title' => 'Reports',      'phase' => 'Live', 'description' => 'Exportable score summaries, attendance, and organization audit reports.', 'permissions' => ['audit.view', 'tournaments.view']],
     ];
 
     private DashboardRepository $repo;

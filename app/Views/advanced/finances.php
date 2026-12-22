@@ -113,27 +113,37 @@ $csrf = \App\Core\Session::csrfToken();
             <?php else: ?>
                 <div class="list-group list-group-flush">
                     <?php foreach ($sponsors as $sp): ?>
-                        <div class="list-group-item d-flex justify-content-between align-items-center">
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="badge" style="background:<?= e((string) $sp['logo_color']) ?>;"><?= e(strtoupper((string) $sp['tier'])) ?></span>
-                                <div>
-                                    <div class="fw-bold small"><?= e((string) $sp['name']) ?></div>
-                                    <?php if (!empty($sp['tagline'])): ?><div class="text-muted" style="font-size:0.72rem;"><?= e((string) $sp['tagline']) ?></div><?php endif; ?>
-                                    <?php
-                                    $imp = (int) ($sp['impressions_count'] ?? 0);
-                                    $clk = (int) ($sp['clicks_count'] ?? 0);
-                                    $ctr = \App\Services\Phase15Helper::calculateCtr($imp, $clk);
-                                    ?>
-                                    <div class="mt-1 d-flex gap-2" style="font-size:0.7rem;">
-                                        <span class="badge bg-light text-dark border">Views: <?= $imp ?></span>
-                                        <span class="badge bg-light text-dark border">Clicks: <?= $clk ?></span>
-                                        <span class="badge bg-success-subtle text-success">CTR: <?= number_format($ctr, 1) ?>%</span>
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <?php if (!empty($sp['logo_path'])): ?>
+                                        <img src="<?= e((string) $sp['logo_path']) ?>" alt="<?= e((string) $sp['name']) ?>" style="width:42px;height:42px;object-fit:contain;border-radius:8px;border:1px solid #e2e8f0;background:#fff;padding:2px;">
+                                    <?php endif; ?>
+                                    <span class="badge" style="background:<?= e((string) $sp['logo_color']) ?>;"><?= e(strtoupper((string) $sp['tier'])) ?></span>
+                                    <div>
+                                        <div class="fw-bold small"><?= e((string) $sp['name']) ?></div>
+                                        <?php if (!empty($sp['tagline'])): ?><div class="text-muted" style="font-size:0.72rem;"><?= e((string) $sp['tagline']) ?></div><?php endif; ?>
+                                        <?php
+                                        $imp = (int) ($sp['impressions_count'] ?? 0);
+                                        $clk = (int) ($sp['clicks_count'] ?? 0);
+                                        $ctr = \App\Services\Phase15Helper::calculateCtr($imp, $clk);
+                                        ?>
+                                        <div class="mt-1 d-flex gap-2" style="font-size:0.7rem;">
+                                            <span class="badge bg-light text-dark border">Views: <?= $imp ?></span>
+                                            <span class="badge bg-light text-dark border">Clicks: <?= $clk ?></span>
+                                            <span class="badge bg-success-subtle text-success">CTR: <?= number_format($ctr, 1) ?>%</span>
+                                        </div>
                                     </div>
                                 </div>
+                                <form method="post" action="/finances/sponsors/<?= e((string) $sp['uuid']) ?>/delete" class="m-0">
+                                    <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">Remove</button>
+                                </form>
                             </div>
-                            <form method="post" action="/finances/sponsors/<?= e((string) $sp['uuid']) ?>/delete" class="m-0">
+                            <form method="post" action="/finances/sponsors/<?= e((string) $sp['uuid']) ?>/logo" enctype="multipart/form-data" class="d-flex align-items-center gap-2 mt-2">
                                 <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
-                                <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">Remove</button>
+                                <input type="file" name="logo" accept="image/png,image/jpeg,image/webp" class="form-control form-control-sm" style="max-width:240px;" required>
+                                <button type="submit" class="btn btn-outline-primary btn-sm py-0 px-2">Upload Logo</button>
                             </form>
                         </div>
                     <?php endforeach; ?>
