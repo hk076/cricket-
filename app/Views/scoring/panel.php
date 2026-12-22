@@ -930,4 +930,4 @@ $matchStatus = (string) $match['status'];
     </script>
 <?php endif; ?>
 <script src="/assets/js/offline_scoring.js" defer></script>
-<script src="/assets/js/scoring.js" defer></script>
+<script src="/assets/js/scoring.js?v=7" defer></script>

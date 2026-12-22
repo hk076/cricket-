@@ -75,8 +75,17 @@ final class ScoringEngine
                 }
             }
         }
+        if ($activeInnings === null) {
+            // Nothing live: open the next innings waiting to start (e.g. 2nd innings after a break).
+            foreach ($inningsList as $inn) {
+                if ((string) $inn['status'] === 'pending') {
+                    $activeInnings = $inn;
+                    break;
+                }
+            }
+        }
         if ($activeInnings === null && $inningsList !== []) {
-            $activeInnings = $inningsList[0];
+            $activeInnings = $inningsList[count($inningsList) - 1];
         }
 
         $pdo = Database::connection();
@@ -188,6 +197,14 @@ final class ScoringEngine
         $innId = (int) $innings['id'];
         $isSuperOver = !empty($innings['is_super_over']);
         $wicketsCap = $isSuperOver ? 2 : 10;
+        if (!$isSuperOver) {
+            // Short-handed sides (fewer than 11 in the Playing XI) are all out when one batter is left.
+            $battingPool = $this->repo->listTeamPlayersForScoring($organizationId, $tournId, $matchId, (int) $innings['batting_team_id']);
+            $poolSize = count($battingPool);
+            if ($poolSize >= 2 && $poolSize < 11) {
+                $wicketsCap = $poolSize - 1;
+            }
+        }
 
         $pdo = Database::connection();
         $this->txBegin($pdo);

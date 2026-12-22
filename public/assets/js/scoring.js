@@ -281,6 +281,11 @@
               var envelope = resp.json || {};
               var data = (envelope.data && typeof envelope.data === 'object') ? envelope.data : envelope;
               if (resp.status >= 200 && resp.status < 300 && (data.ok || envelope.success)) {
+                if (data.innings_ended && matchUuid) {
+                  // Innings over: drop ?innings= so the panel opens the next innings to start.
+                  window.location.href = '/scoring/' + encodeURIComponent(matchUuid);
+                  return;
+                }
                 window.location.reload();
                 return;
               }
