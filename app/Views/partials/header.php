@@ -44,6 +44,11 @@ $currentPath = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PH
                     <li class="nav-item dropdown">
                         <a class="nav-link hk-nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tools</a>
                         <ul class="dropdown-menu hk-dropdown-menu">
+                            <li><a class="dropdown-item" href="/quick-match">Quick Match (10-Sec)</a></li>
+                            <li><a class="dropdown-item" href="/tools/toss">3D Coin Toss</a></li>
+                            <li><a class="dropdown-item" href="/compare">Compare Players / Teams</a></li>
+                            <li><a class="dropdown-item" href="/certificate">Award Certificates</a></li>
+                            <li><hr class="dropdown-divider border-secondary border-opacity-25"></li>
                             <li><a class="dropdown-item" href="/tools/dls">DLS Calculator</a></li>
                             <li><a class="dropdown-item" href="/tools/poster">Poster Generator</a></li>
                             <li><hr class="dropdown-divider border-secondary border-opacity-25"></li>
@@ -53,6 +58,7 @@ $currentPath = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PH
                     </li>
                 </ul>
                 <div class="ms-auto d-flex align-items-center gap-2 mt-2 mt-lg-0 flex-nowrap">
+                    <button type="button" class="btn btn-outline-light btn-sm rounded-pill px-2" data-theme-toggle title="Switch Light / Dark / Sunlight Mode" style="font-size:0.78rem;">&#9728;</button>
                     <button type="button" class="btn btn-outline-light btn-sm rounded-pill px-2" data-lang-toggle title="हिंदी में देखें" style="font-size:0.74rem;font-weight:700;">हिं</button>
                     <a href="/download-app" class="hk-getapp-btn d-none d-lg-inline-flex">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>

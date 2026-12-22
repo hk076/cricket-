@@ -31,6 +31,7 @@ $partialsDir = APP_PATH . '/Views/partials';
     <link href="/assets/css/theme.css" rel="stylesheet">
     <link href="/assets/css/theme-3d.css?v=3" rel="stylesheet">
     <link href="/assets/css/theme-pro.css?v=5" rel="stylesheet">
+    <link href="/assets/css/theme-phase15.css?v=2" rel="stylesheet">
 </head>
 <body>
     <?php require $partialsDir . '/header.php'; ?>
@@ -77,6 +78,7 @@ $partialsDir = APP_PATH . '/Views/partials';
     <script src="/assets/js/stadium-3d.js?v=3" defer></script>
     <script src="/assets/js/i18n.js?v=5" defer></script>
     <script src="/assets/js/advanced-tools.js?v=4" defer></script>
+    <script src="/assets/js/phase15-tools.js?v=1" defer></script>
     <script src="/assets/js/pwa.js?v=5" defer></script>
 </body>
 </html>

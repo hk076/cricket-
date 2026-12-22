@@ -119,6 +119,16 @@ $csrf = \App\Core\Session::csrfToken();
                                 <div>
                                     <div class="fw-bold small"><?= e((string) $sp['name']) ?></div>
                                     <?php if (!empty($sp['tagline'])): ?><div class="text-muted" style="font-size:0.72rem;"><?= e((string) $sp['tagline']) ?></div><?php endif; ?>
+                                    <?php
+                                    $imp = (int) ($sp['impressions_count'] ?? 0);
+                                    $clk = (int) ($sp['clicks_count'] ?? 0);
+                                    $ctr = \App\Services\Phase15Helper::calculateCtr($imp, $clk);
+                                    ?>
+                                    <div class="mt-1 d-flex gap-2" style="font-size:0.7rem;">
+                                        <span class="badge bg-light text-dark border">Views: <?= $imp ?></span>
+                                        <span class="badge bg-light text-dark border">Clicks: <?= $clk ?></span>
+                                        <span class="badge bg-success-subtle text-success">CTR: <?= number_format($ctr, 1) ?>%</span>
+                                    </div>
                                 </div>
                             </div>
                             <form method="post" action="/finances/sponsors/<?= e((string) $sp['uuid']) ?>/delete" class="m-0">

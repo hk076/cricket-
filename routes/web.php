@@ -474,3 +474,64 @@ $router->post('/tournaments/{uuid}/clone', [\App\Controllers\Web\AdvancedSuiteCo
 $router->get('/matches/{uuid}/print', [\App\Controllers\Web\AdvancedSuiteController::class, 'printMatchSheet'], [
     $auth, $tenant, new PermissionMiddleware('tournaments.view'),
 ]);
+
+// Phase 15: Pro Cricket Suite — Public Tools & Big-Screen Views
+$router->get('/quick-match', [\App\Controllers\Web\Phase15Controller::class, 'quickMatch']);
+$router->get('/tools/toss', [\App\Controllers\Web\Phase15Controller::class, 'coinToss']);
+$router->get('/certificate', [\App\Controllers\Web\Phase15Controller::class, 'certificate']);
+$router->get('/compare', [\App\Controllers\Web\Phase15Controller::class, 'compare']);
+$router->get('/series/{uuid}/bracket', [\App\Controllers\Web\Phase15Controller::class, 'tournamentBracket']);
+$router->get('/match/{uuid}/tv', [\App\Controllers\Web\Phase15Controller::class, 'tvScoreboard']);
+$router->get('/auction/{token}', [\App\Controllers\Web\Phase15Controller::class, 'auctionProjector']);
+$router->post('/polls/{uuid}/vote', [\App\Controllers\Web\Phase15Controller::class, 'votePoll'], [
+    new RateLimitMiddleware(40, 60, 'public_poll_vote'),
+    $csrf,
+]);
+
+// Phase 15: Organizer Pro Modules — Auction Room, Officials Clash Checker, Fan Polls & APK Settings
+$router->get('/auction', [\App\Controllers\Web\Phase15Controller::class, 'auctionAdmin'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'),
+]);
+$router->post('/auction', [\App\Controllers\Web\Phase15Controller::class, 'createAuction'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
+]);
+$router->post('/auction/{uuid}/teams', [\App\Controllers\Web\Phase15Controller::class, 'addAuctionTeam'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
+]);
+$router->post('/auction/{uuid}/players', [\App\Controllers\Web\Phase15Controller::class, 'addAuctionPlayer'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
+]);
+$router->post('/auction/{uuid}/action', [\App\Controllers\Web\Phase15Controller::class, 'auctionAction'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
+]);
+
+$router->get('/officials', [\App\Controllers\Web\Phase15Controller::class, 'officialsAdmin'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'),
+]);
+$router->post('/officials', [\App\Controllers\Web\Phase15Controller::class, 'storeOfficialAssignment'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+$router->post('/officials/{uuid}/delete', [\App\Controllers\Web\Phase15Controller::class, 'deleteOfficialAssignment'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+
+$router->get('/polls', [\App\Controllers\Web\Phase15Controller::class, 'pollsAdmin'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'),
+]);
+$router->post('/polls', [\App\Controllers\Web\Phase15Controller::class, 'storePoll'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+$router->post('/polls/{uuid}/toggle', [\App\Controllers\Web\Phase15Controller::class, 'togglePoll'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+$router->post('/polls/{uuid}/delete', [\App\Controllers\Web\Phase15Controller::class, 'deletePoll'], [
+    $auth, $tenant, new PermissionMiddleware('matches.manage'), $csrf,
+]);
+
+$router->get('/app-settings', [\App\Controllers\Web\Phase15Controller::class, 'appSettingsAdmin'], [
+    $auth, $tenant, new PermissionMiddleware('org.settings.manage'),
+]);
+$router->post('/app-settings', [\App\Controllers\Web\Phase15Controller::class, 'saveAppSettings'], [
+    $auth, $tenant, new PermissionMiddleware('org.settings.manage'), $csrf,
+]);
+

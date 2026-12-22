@@ -109,7 +109,8 @@ $awardTypes = $data['award_types'];
                                         </td>
                                         <td class="small fw-semibold"><?= e((string) ($aw['metric_value'] ?: '—')) ?></td>
                                         <?php if ($canManage): ?>
-                                            <td class="text-end">
+                                            <td class="text-end text-nowrap">
+                                                <a href="/certificate?<?= e(http_build_query(['recipient' => (string) ($aw['player_name'] ?: ($aw['team_name'] ?: '')), 'award' => (string) $aw['award_title'], 'tournament' => (string) ($selected['name'] ?? ''), 'metric' => (string) ($aw['metric_value'] ?? '')])) ?>" class="btn btn-outline-success btn-sm py-0 px-2 me-1" target="_blank" rel="noopener">Cert</a>
                                                 <form method="post" action="/awards/<?= e((string) $aw['uuid']) ?>/delete" class="d-inline m-0">
                                                     <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
                                                     <input type="hidden" name="tournament_uuid" value="<?= e((string) ($selected['uuid'] ?? '')) ?>">

@@ -27,7 +27,11 @@ TenantContext::set(
     'Org A'
 );
 $ownerKeys = $keysOf($service->buildSidebarMenu());
-assertSame(18, count($ownerKeys), 'Organization Owner sees all 18 sidebar menu items');
+assertSame(22, count($ownerKeys), 'Organization Owner sees all 22 sidebar menu items');
+assertTrue(in_array('auction', $ownerKeys, true), 'Owner sees Live Auction Room');
+assertTrue(in_array('officials', $ownerKeys, true), 'Owner sees Officials & Clashes');
+assertTrue(in_array('polls', $ownerKeys, true), 'Owner sees Fan Polls');
+assertTrue(in_array('app-settings', $ownerKeys, true), 'Owner sees Mobile App & APK');
 assertTrue(in_array('live-scoring', $ownerKeys, true), 'Owner sees Live Scoring');
 assertTrue(in_array('streaming', $ownerKeys, true), 'Owner sees Streaming');
 assertTrue(in_array('scorers', $ownerKeys, true), 'Owner sees Scorers');

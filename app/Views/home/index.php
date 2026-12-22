@@ -103,6 +103,18 @@ $renderLogo = static function (?string $logoPath, string $shortName, string $col
     </div>
 </section>
 
+<!-- Quick Ground & Pro Tools Strip (1-Tap Easy Access) -->
+<section class="mb-4" aria-label="Quick ground tools">
+    <div class="row g-2">
+        <div class="col-6 col-md-4 col-lg-2"><a href="/quick-match" class="hk-card d-block p-2 text-center text-decoration-none h-100"><div class="fw-bold small" style="color:var(--hk-primary);">&#9889; Quick Match</div><div class="text-muted" style="font-size:0.7rem;">10-Sec Scorer</div></a></div>
+        <div class="col-6 col-md-4 col-lg-2"><a href="/tools/toss" class="hk-card d-block p-2 text-center text-decoration-none h-100"><div class="fw-bold small" style="color:var(--hk-primary);">&#129689; 3D Coin Toss</div><div class="text-muted" style="font-size:0.7rem;">Fair Flip</div></a></div>
+        <div class="col-6 col-md-4 col-lg-2"><a href="/compare" class="hk-card d-block p-2 text-center text-decoration-none h-100"><div class="fw-bold small" style="color:var(--hk-primary);">&#9878; Compare</div><div class="text-muted" style="font-size:0.7rem;">Player &amp; Team</div></a></div>
+        <div class="col-6 col-md-4 col-lg-2"><a href="/certificate" class="hk-card d-block p-2 text-center text-decoration-none h-100"><div class="fw-bold small" style="color:var(--hk-primary);">&#127942; Certificate</div><div class="text-muted" style="font-size:0.7rem;">QR Verified</div></a></div>
+        <div class="col-6 col-md-4 col-lg-2"><a href="/tools/dls" class="hk-card d-block p-2 text-center text-decoration-none h-100"><div class="fw-bold small" style="color:var(--hk-primary);">&#127783; DLS Calc</div><div class="text-muted" style="font-size:0.7rem;">Rain Target</div></a></div>
+        <div class="col-6 col-md-4 col-lg-2"><a href="/tools/poster" class="hk-card d-block p-2 text-center text-decoration-none h-100"><div class="fw-bold small" style="color:var(--hk-primary);">&#127912; Poster</div><div class="text-muted" style="font-size:0.7rem;">WhatsApp HD</div></a></div>
+    </div>
+</section>
+
 <!-- Live Matches Strip -->
 <section class="mb-5">
     <div class="d-flex justify-content-between align-items-center mb-3">

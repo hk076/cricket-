@@ -42,6 +42,10 @@ $isLiveState = in_array((string) $m['status'], ['live', 'innings_break', 'super_
             <?php if (is_int(\App\Core\Session::get('auth_user_id')) && \App\Core\Session::get('auth_user_id') > 0): ?>
                 <button type="button" class="btn btn-outline-secondary btn-sm d-none" id="hkPushToggleBtn">Enable Alerts</button>
             <?php endif; ?>
+            <a href="/match/<?= e($matchUuid) ?>/tv" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm">TV Mode &#8599;</a>
+            <?php if (!empty($waUrl)): ?>
+                <a href="<?= e((string) $waUrl) ?>" target="_blank" rel="noopener" class="btn btn-success btn-sm">WhatsApp</a>
+            <?php endif; ?>
             <a href="/match/<?= e($matchUuid) ?>/scorecard" class="btn hk-btn-secondary btn-sm">Full Scorecard</a>
         </div>
     </div>
@@ -352,6 +356,66 @@ $isLiveState = in_array((string) $m['status'], ['live', 'innings_break', 'super_
                             </table>
                         </div>
                     </div>
+                <?php endforeach; ?>
+            </div>
+        </section>
+    <?php endif; ?>
+    <!-- Phase 15: Run Worm SVG Chart + Live Fan Poll -->
+    <div class="row g-4 mt-2 mb-4">
+        <div class="col-12 col-lg-7">
+            <section class="hk-card p-3 p-md-4 h-100">
+                <h2 class="h6 fw-bold mb-3" style="color: var(--hk-primary);">Run Worm Comparison (Over-by-Over)</h2>
+                <div data-hk-worm="<?= e(json_encode($wormSeries ?? [])) ?>"></div>
+            </section>
+        </div>
+        <div class="col-12 col-lg-5">
+            <?php if (!empty($fanPoll)):
+                $fp = $fanPoll;
+                $hasC = !empty($fp['option_c']);
+                $pct = \App\Services\Phase15Helper::calculatePollPercentages((int) $fp['votes_a'], (int) $fp['votes_b'], (int) $fp['votes_c'], $hasC);
+            ?>
+                <section class="hk-card p-3 p-md-4 h-100" data-hk-poll="<?= e((string) $fp['uuid']) ?>">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-warning-subtle text-warning-emphasis">LIVE FAN POLL</span>
+                        <span class="small text-muted" data-poll-total><?= $pct['total'] ?> votes</span>
+                    </div>
+                    <h2 class="h6 fw-bold mb-3"><?= e((string) $fp['question']) ?></h2>
+                    <div class="d-flex flex-column gap-2">
+                        <?php foreach ([['a', (string) $fp['option_a'], $pct['pct_a'], (int) $fp['votes_a']], ['b', (string) $fp['option_b'], $pct['pct_b'], (int) $fp['votes_b']]] as $opt): ?>
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center small mb-1">
+                                    <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 fw-semibold" data-poll-vote="<?= $opt[0] ?>"><?= e($opt[1]) ?></button>
+                                    <span class="text-muted fw-semibold" data-poll-pct="<?= $opt[0] ?>"><?= $opt[2] ?>% (<?= $opt[3] ?>)</span>
+                                </div>
+                                <div class="progress" style="height:8px;"><div class="progress-bar bg-success" data-poll-bar="<?= $opt[0] ?>" style="width:<?= $opt[2] ?>%;"></div></div>
+                            </div>
+                        <?php endforeach; ?>
+                        <?php if ($hasC): ?>
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center small mb-1">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 fw-semibold" data-poll-vote="c"><?= e((string) $fp['option_c']) ?></button>
+                                    <span class="text-muted fw-semibold" data-poll-pct="c"><?= $pct['pct_c'] ?>% (<?= (int) $fp['votes_c'] ?>)</span>
+                                </div>
+                                <div class="progress" style="height:8px;"><div class="progress-bar bg-warning" data-poll-bar="c" style="width:<?= $pct['pct_c'] ?>%;"></div></div>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="small text-success fw-semibold mt-2" data-poll-msg></div>
+                </section>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <?php if (!empty($sponsors)): ?>
+        <section class="hk-card p-3 mb-4">
+            <div class="small text-muted fw-bold text-uppercase mb-2">Official Match Sponsors</div>
+            <div class="d-flex flex-wrap gap-2">
+                <?php foreach ($sponsors as $sp):
+                    $spUrl = \App\Services\Phase15Helper::validateSafeAppUrl((string) ($sp['website_url'] ?? ''));
+                ?>
+                    <a href="<?= e($spUrl ?: '#') ?>" <?= $spUrl ? 'target="_blank" rel="noopener"' : '' ?> class="badge text-decoration-none px-3 py-2 text-white" style="background:<?= e((string) $sp['logo_color']) ?>;" data-sponsor-track="<?= e((string) $sp['uuid']) ?>">
+                        <?= e((string) $sp['name']) ?><?php if (!empty($sp['tagline'])): ?> &middot; <?= e((string) $sp['tagline']) ?><?php endif; ?>
+                    </a>
                 <?php endforeach; ?>
             </div>
         </section>

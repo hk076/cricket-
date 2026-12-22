@@ -40,6 +40,7 @@ $uuid = (string) $t['uuid'];
             <div class="d-flex flex-wrap gap-2">
                 <a href="/series/<?= e($uuid) ?>/fixtures" class="btn hk-btn-primary btn-sm">Fixtures</a>
                 <a href="/series/<?= e($uuid) ?>/points-table" class="btn hk-btn-secondary btn-sm">Points Table</a>
+                <a href="/series/<?= e($uuid) ?>/bracket" class="btn btn-outline-dark btn-sm">Bracket Tree</a>
             </div>
         </div>
         <?php if (!empty($t['description'])): ?>

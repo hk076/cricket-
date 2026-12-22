@@ -39,6 +39,7 @@ $partialsDir = APP_PATH . '/Views/partials';
     <link href="/assets/css/theme.css" rel="stylesheet">
     <link href="/assets/css/theme-3d.css?v=3" rel="stylesheet">
     <link href="/assets/css/theme-pro.css?v=5" rel="stylesheet">
+    <link href="/assets/css/theme-phase15.css?v=2" rel="stylesheet">
 </head>
 <body class="hk-dashboard-body">
     <div class="hk-app-shell">
@@ -77,6 +78,7 @@ $partialsDir = APP_PATH . '/Views/partials';
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-2" data-theme-toggle title="Switch Light / Dark / Sunlight Mode">&#9728;</button>
                     <a href="/" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm d-none d-md-inline-block">Public Site &#8599;</a>
                     <a href="/download-app" class="hk-getapp-btn py-1 px-2" style="font-size:0.75rem;">Get App</a>
                     <a href="/organizations" class="btn btn-outline-secondary btn-sm">Switch Org</a>
@@ -99,9 +101,10 @@ $partialsDir = APP_PATH . '/Views/partials';
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
     <script src="/assets/js/stadium-3d.js?v=3" defer></script>
-    <script src="/assets/js/i18n.js?v=4" defer></script>
+    <script src="/assets/js/i18n.js?v=5" defer></script>
     <script src="/assets/js/advanced-tools.js?v=4" defer></script>
-    <script src="/assets/js/pwa.js" defer></script>
+    <script src="/assets/js/phase15-tools.js?v=1" defer></script>
+    <script src="/assets/js/pwa.js?v=5" defer></script>
     <script src="/assets/js/dashboard.js" defer></script>
 </body>
 </html>

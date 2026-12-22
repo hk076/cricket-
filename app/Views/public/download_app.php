@@ -30,6 +30,24 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     <span>Install App Now (1-Tap)</span>
                 </button>
+                <?php
+                $safeApk = (!empty($appSettings['apk_enabled']) && !empty($appSettings['apk_url']))
+                    ? \App\Services\Phase15Helper::validateSafeAppUrl((string) $appSettings['apk_url'])
+                    : null;
+                $safePlay = (!empty($appSettings['apk_enabled']) && !empty($appSettings['play_store_url']))
+                    ? \App\Services\Phase15Helper::validateSafeAppUrl((string) $appSettings['play_store_url'])
+                    : null;
+                ?>
+                <?php if ($safeApk !== null): ?>
+                    <a href="<?= e($safeApk) ?>" class="btn btn-warning px-4 py-2 rounded-pill fw-bold d-inline-flex align-items-center" download>
+                        Download Android APK (<?= e((string) ($appSettings['version_label'] ?? 'v1.0')) ?>)
+                    </a>
+                <?php endif; ?>
+                <?php if ($safePlay !== null): ?>
+                    <a href="<?= e($safePlay) ?>" target="_blank" rel="noopener" class="btn btn-light px-4 py-2 rounded-pill fw-bold d-inline-flex align-items-center">
+                        Google Play Store &#8599;
+                    </a>
+                <?php endif; ?>
                 <a href="#install-steps" class="btn btn-outline-light px-4 py-2 d-inline-flex align-items-center rounded-pill">
                     How to Install &darr;
                 </a>

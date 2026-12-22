@@ -163,9 +163,44 @@ final class PublicSiteController
             return $this->notFound('Match not found or is not publicly visible.');
         }
         $m = $payload['match'];
+        $p15Repo = new \App\Repositories\Phase15Repository();
+        $mMetaStmt = \App\Core\Database::connection()->prepare(
+            "SELECT m.id, m.organization_id FROM matches m INNER JOIN tournaments t ON t.id = m.tournament_id WHERE m.uuid = :uuid AND t.visibility = 'public' LIMIT 1"
+        );
+        $mMetaStmt->execute([':uuid' => $uuid]);
+        $mMeta = $mMetaStmt->fetch(\PDO::FETCH_ASSOC) ?: [];
+        $matchId = (int) ($mMeta['id'] ?? 0);
+        $orgId = (int) ($mMeta['organization_id'] ?? 0);
+        $fanPoll = ($matchId > 0 && $orgId > 0)
+            ? $p15Repo->findOrCreateMatchPoll($matchId, $orgId, (string) $m['team_a_name'], (string) $m['team_b_name'])
+            : null;
+        $wormSeries = $matchId > 0 ? $p15Repo->getMatchWormSeries($matchId) : [];
+        $sponsors = [];
+        if ($orgId > 0) {
+            $spStmt = \App\Core\Database::connection()->prepare(
+                'SELECT uuid, name, tagline, website_url, tier, logo_color FROM tournament_sponsors WHERE organization_id = :org_id AND is_active = 1 ORDER BY sort_order ASC LIMIT 6'
+            );
+            $spStmt->execute([':org_id' => $orgId]);
+            $sponsors = $spStmt->fetchAll(\PDO::FETCH_ASSOC) ?: [];
+        }
+        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+        $shareUrl = $scheme . '://' . (string) ($_SERVER['HTTP_HOST'] ?? 'localhost:8080') . '/match/' . $uuid;
+        $waText = \App\Services\Phase15Helper::buildWhatsAppShareText(
+            (string) $m['team_a_name'],
+            (string) $m['team_b_name'],
+            (string) ($payload['live']['score_text'] ?? '—') . ' (' . (string) ($payload['live']['overs_text'] ?? '0.0') . ' ov)',
+            (string) ($m['result_summary'] ?: ($m['status_label'] ?? '')),
+            $shareUrl
+        );
+
         return Response::view('public/match_center', [
-            'title'   => $m['team_a_short'] . ' vs ' . $m['team_b_short'] . ' — Live Match Center',
-            'payload' => $payload,
+            'title'      => $m['team_a_short'] . ' vs ' . $m['team_b_short'] . ' — Live Match Center',
+            'payload'    => $payload,
+            'fanPoll'    => $fanPoll,
+            'wormSeries' => $wormSeries,
+            'sponsors'   => $sponsors,
+            'waText'     => $waText,
+            'waUrl'      => 'https://wa.me/?text=' . rawurlencode($waText),
         ]);
     }
 
@@ -241,11 +276,13 @@ final class PublicSiteController
     {
         $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
         $appUrl = $scheme . '://' . (string) ($_SERVER['HTTP_HOST'] ?? 'localhost:8080') . '/';
+        $appSettings = (new \App\Repositories\Phase15Repository())->getAppSettings(null);
         return Response::view('public/download_app', [
-            'title'     => 'Download Mobile App — HK Cricket Live',
-            'appUrl'    => $appUrl,
-            'qrSvg'     => \App\Services\QrBadgeHelper::renderMatrixSvg($appUrl, 148),
-            'developer' => (string) Config::get('app.developer'),
+            'title'       => 'Download Mobile App — HK Cricket Live',
+            'appUrl'      => $appUrl,
+            'qrSvg'       => \App\Services\QrBadgeHelper::renderMatrixSvg($appUrl, 148),
+            'developer'   => (string) Config::get('app.developer'),
+            'appSettings' => $appSettings,
         ]);
     }
 

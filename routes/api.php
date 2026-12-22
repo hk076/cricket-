@@ -48,6 +48,12 @@ $router->get('/api/v1/public/live', [PublicApiController::class, 'liveMatches'],
 $router->get('/api/v1/public/match/{uuid}', [PublicApiController::class, 'matchCenter'], [
     new RateLimitMiddleware(90, 60, 'public_match_live'),
 ]);
+$router->get('/api/v1/public/auction/{token}', [\App\Controllers\Web\Phase15Controller::class, 'auctionProjectorApi'], [
+    new RateLimitMiddleware(90, 60, 'public_auction_live'),
+]);
+$router->post('/api/v1/public/sponsors/{uuid}/event', [\App\Controllers\Web\Phase15Controller::class, 'sponsorEventApi'], [
+    new RateLimitMiddleware(120, 60, 'public_sponsor_event'),
+]);
 
 // Phase 2: Identity-Only Authentication API
 $router->get('/api/v1/auth/csrf', [AuthApiController::class, 'csrf'], [
