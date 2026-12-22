@@ -60,7 +60,7 @@ final class OrganizationController
         }
 
         Session::flash('success', $result['message']);
-        return Response::redirect('/organization/settings');
+        return Response::redirect('/dashboard');
     }
 
     public function switchOrg(Request $request): Response
@@ -173,7 +173,7 @@ final class OrganizationController
             (string) $user['email']
         );
         Session::flash($result['ok'] ? 'success' : 'danger', $result['message']);
-        return Response::redirect($result['ok'] ? '/organization/settings' : '/organizations');
+        return Response::redirect($result['ok'] ? '/dashboard' : '/organizations');
     }
 
     public function assignRole(Request $request): Response

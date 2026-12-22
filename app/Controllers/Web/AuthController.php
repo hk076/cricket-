@@ -57,8 +57,9 @@ final class AuthController
 
     public function showLogin(Request $request): Response
     {
-        if ($this->auth->currentUser() !== null) {
-            return Response::redirect('/profile');
+        $current = $this->auth->currentUser();
+        if ($current !== null) {
+            return Response::redirect($this->landingPath((int) ($current['id'] ?? 0)));
         }
         return Response::view('auth/login', [
             'title' => 'Sign In — HK Cricket SaaS',
@@ -83,20 +84,40 @@ final class AuthController
             ], 'layouts/main', $result['status_code']);
         }
 
-        $userId = (int) ($result['user']['id'] ?? 0);
-        Session::flash('success', 'Welcome back, ' . (string) ($result['user']['full_name'] ?? 'User') . '.');
-        if ($userId > 0) {
-            $orgSvc = new \App\Services\OrganizationService();
-            $memberships = $orgSvc->repository()->listForUser($userId);
-            if (count($memberships) === 1) {
-                $orgSvc->switchOrganization($userId, (string) $memberships[0]['uuid']);
-                return Response::redirect('/dashboard');
-            }
-            if (count($memberships) > 1) {
-                return Response::redirect('/organizations');
-            }
+        Session::flash('success', 'Welcome back, ' . (string) ($result['user']['full_name'] ?? 'User') . '. / स्वागत है।');
+        return Response::redirect($this->landingPath((int) ($result['user']['id'] ?? 0)));
+    }
+
+    /**
+     * Where a user lands after sign-in:
+     * Super Admin -> /platform/admin; single-organization member -> that org's /dashboard; otherwise the org picker.
+     */
+    private function landingPath(int $userId): string
+    {
+        if ($userId <= 0) {
+            return '/profile';
         }
-        return Response::redirect('/profile');
+        try {
+            $stmt = \App\Core\Database::connection()->prepare('SELECT is_super_admin FROM users WHERE id = :id LIMIT 1');
+            $stmt->execute([':id' => $userId]);
+            if ((int) $stmt->fetchColumn() === 1) {
+                return '/platform/admin';
+            }
+            $orgs = new \App\Services\OrganizationService();
+            $active = array_values(array_filter(
+                $orgs->repository()->listForUser($userId),
+                static fn (array $o): bool => (string) ($o['member_status'] ?? $o['status'] ?? 'active') === 'active'
+            ));
+            if (count($active) === 1 && !empty($active[0]['uuid'])) {
+                $res = $orgs->switchOrganization($userId, (string) $active[0]['uuid']);
+                if (!empty($res['ok'])) {
+                    return '/dashboard';
+                }
+            }
+            return '/organizations';
+        } catch (\Throwable $e) {
+            return '/profile';
+        }
     }
 
     public function logout(Request $request): Response
