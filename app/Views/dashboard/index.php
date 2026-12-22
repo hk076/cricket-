@@ -71,6 +71,11 @@ $formatUtc = static function (?string $dt): string {
     </div>
 </section>
 
+<?php if (!empty($guide)): ?>
+    <?php $guideCompact = ($guide['next'] ?? null) === null || (int) $guide['done'] >= 3; ?>
+    <?php require APP_PATH . '/Views/partials/setup-guide.php'; ?>
+<?php endif; ?>
+
 <!-- KPI Stat Cards -->
 <section class="row g-3 mb-4" aria-label="Organization metrics">
     <?php

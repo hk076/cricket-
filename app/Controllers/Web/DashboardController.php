@@ -40,6 +40,38 @@ final class DashboardController
             'activeNav'   => 'dashboard',
             'sidebarMenu' => $this->dashboard->buildSidebarMenu(),
             'overview'    => $overview,
+            'guide'       => $this->guideFor($orgId),
+            'flash'       => Session::pullFlash(),
+        ], 'layouts/dashboard');
+    }
+
+    /** Guided setup is shown to members who can manage tournaments or matches. */
+    private function guideFor(int $orgId): ?array
+    {
+        if (!TenantContext::hasPermission('tournaments.manage') && !TenantContext::hasPermission('matches.manage')) {
+            return null;
+        }
+        try {
+            return (new \App\Services\SetupGuideService())->build($orgId);
+        } catch (\Throwable $e) {
+            \App\Core\Logger::warning('setup_guide_failed', ['error' => $e->getMessage()]);
+            return null;
+        }
+    }
+
+    public function setup(Request $request): Response
+    {
+        $orgId = TenantContext::requireOrganizationId();
+        $guide = $this->guideFor($orgId);
+        if ($guide === null) {
+            Session::flash('info', 'The setup guide is for organizers who manage tournaments.');
+            return Response::redirect('/dashboard');
+        }
+        return Response::view('dashboard/setup', [
+            'title'       => 'Setup Guide — HK Cricket SaaS',
+            'activeNav'   => 'setup',
+            'sidebarMenu' => $this->dashboard->buildSidebarMenu(),
+            'guide'       => $guide,
             'flash'       => Session::pullFlash(),
         ], 'layouts/dashboard');
     }
