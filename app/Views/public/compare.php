@@ -64,9 +64,17 @@ $statRow = static function (string $label, float|int $v1, float|int $v2): string
     <?php if ($p1 && $p2): ?>
         <section class="hk-card p-4">
             <div class="row text-center mb-4">
-                <div class="col-5"><div class="h5 fw-bold text-primary mb-0"><?= e((string) $p1['player']['full_name']) ?></div><div class="small text-muted"><?= e((string) ($p1['player']['playing_role'] ?? '')) ?></div></div>
+                <div class="col-5">
+                    <?php if (!empty($p1['player']['photo_path'])): ?><img src="<?= e((string) $p1['player']['photo_path']) ?>" alt="" class="rounded-circle border mb-2" style="width:64px;height:64px;object-fit:cover;"><?php endif; ?>
+                    <div class="h5 fw-bold text-primary mb-0"><?= e((string) $p1['player']['full_name']) ?></div>
+                    <div class="small text-muted"><?= e((string) ($p1['player']['playing_role'] ?? '')) ?></div>
+                </div>
                 <div class="col-2 d-flex align-items-center justify-content-center"><span class="badge bg-dark">VS</span></div>
-                <div class="col-5"><div class="h5 fw-bold hk-brand-accent mb-0"><?= e((string) $p2['player']['full_name']) ?></div><div class="small text-muted"><?= e((string) ($p2['player']['playing_role'] ?? '')) ?></div></div>
+                <div class="col-5">
+                    <?php if (!empty($p2['player']['photo_path'])): ?><img src="<?= e((string) $p2['player']['photo_path']) ?>" alt="" class="rounded-circle border mb-2" style="width:64px;height:64px;object-fit:cover;"><?php endif; ?>
+                    <div class="h5 fw-bold hk-brand-accent mb-0"><?= e((string) $p2['player']['full_name']) ?></div>
+                    <div class="small text-muted"><?= e((string) ($p2['player']['playing_role'] ?? '')) ?></div>
+                </div>
             </div>
             <?= $statRow('Innings', $p1['innings'], $p2['innings']) ?>
             <?= $statRow('Total Runs', $p1['runs'], $p2['runs']) ?>

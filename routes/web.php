@@ -258,6 +258,9 @@ $router->post('/players/{uuid}', [PlayerController::class, 'update'], [
 $router->post('/players/{uuid}/photo', [PlayerController::class, 'uploadPhoto'], [
     $auth, $tenant, new PermissionMiddleware('teams.manage'), $csrf,
 ]);
+$router->post('/players/{uuid}/photo/remove', [PlayerController::class, 'removePhoto'], [
+    $auth, $tenant, new PermissionMiddleware('teams.manage'), $csrf,
+]);
 
 // Phase 7: Venue Management (Auth + TenantMiddleware + RBAC)
 $router->get('/venues', [VenueController::class, 'index'], [

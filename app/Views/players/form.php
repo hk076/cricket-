@@ -22,8 +22,25 @@ $err = static fn (string $f): string => isset($errors[$f][0]) ? (string) $errors
     <a href="<?= $isEdit && !empty($player['uuid']) ? '/players/' . e((string) $player['uuid']) : '/players' ?>" class="btn btn-outline-secondary btn-sm">Back</a>
 </div>
 
-<form method="post" action="<?= e($formAction) ?>" class="hk-card p-3 p-md-4">
+<form method="post" action="<?= e($formAction) ?>" enctype="multipart/form-data" class="hk-card p-3 p-md-4">
     <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3 pb-3 mb-3 border-bottom">
+        <div id="plPhotoPreviewWrap" class="flex-shrink-0">
+            <?php if (!empty($player['photo_path'])): ?>
+                <img id="plPhotoPreviewImg" src="<?= e((string) $player['photo_path']) ?>" alt="Player photo preview" class="rounded-circle border" style="width:72px;height:72px;object-fit:cover;">
+            <?php else: ?>
+                <div id="plPhotoPlaceholder" class="rounded-circle border d-flex align-items-center justify-content-center fw-bold text-white" style="width:72px;height:72px;background:linear-gradient(135deg,#0b1f4d,#162b4d);font-size:1.3rem;">
+                    <?= e($isEdit && !empty($player['full_name']) ? strtoupper(mb_substr((string) $player['full_name'], 0, 2)) : '+') ?>
+                </div>
+                <img id="plPhotoPreviewImg" src="" alt="Player photo preview" class="rounded-circle border d-none" style="width:72px;height:72px;object-fit:cover;">
+            <?php endif; ?>
+        </div>
+        <div class="flex-grow-1">
+            <label for="plPhotoInput" class="form-label small fw-bold mb-1">Player Photo (Optional &middot; PNG, JPEG, WebP &middot; Max 2 MB)</label>
+            <input type="file" id="plPhotoInput" name="photo" accept="image/png,image/jpeg,image/webp" class="form-control form-control-sm" style="max-width:340px;">
+            <div class="form-text small">Upload a clear face/jersey photo — it appears on the Digital QR Card, MVP Leaderboard, Compare &amp; Public Profile.</div>
+        </div>
+    </div>
     <div class="row g-3">
         <div class="col-12 col-md-5">
             <label for="plName" class="form-label small fw-semibold">Player Name <span class="text-danger">*</span></label>
@@ -91,3 +108,20 @@ $err = static fn (string $f): string => isset($errors[$f][0]) ? (string) $errors
         <button type="submit" class="btn hk-btn-accent px-4"><?= $isEdit ? 'Save Changes' : 'Create Player' ?></button>
     </div>
 </form>
+<script>
+(function () {
+  'use strict';
+  var input = document.getElementById('plPhotoInput');
+  var img = document.getElementById('plPhotoPreviewImg');
+  var ph = document.getElementById('plPhotoPlaceholder');
+  if (!input || !img) return;
+  input.addEventListener('change', function () {
+    var file = input.files && input.files[0];
+    if (!file || !file.type || file.type.indexOf('image/') !== 0) return;
+    if (file.type === 'image/svg+xml') return;
+    img.src = URL.createObjectURL(file);
+    img.classList.remove('d-none');
+    if (ph) ph.classList.add('d-none');
+  });
+})();
+</script>

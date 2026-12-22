@@ -17,9 +17,10 @@ $pUuid = (string) $player['uuid'];
     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div class="d-flex align-items-center gap-3">
             <?php if (!empty($player['photo_path'])): ?>
-                <img src="<?= e((string) $player['photo_path']) ?>" alt="<?= e((string) $player['full_name']) ?>" class="hk-tourn-logo-lg rounded-circle">
+                <img id="plShowAvatar" src="<?= e((string) $player['photo_path']) ?>" alt="<?= e((string) $player['full_name']) ?>" class="hk-tourn-logo-lg rounded-circle" style="object-fit:cover;">
             <?php else: ?>
-                <div class="hk-tourn-logo-lg hk-tourn-thumb-fallback rounded-circle fs-4"><?= e(strtoupper(mb_substr((string) $player['full_name'], 0, 2))) ?></div>
+                <div id="plShowPlaceholder" class="hk-tourn-logo-lg hk-tourn-thumb-fallback rounded-circle fs-4"><?= e(strtoupper(mb_substr((string) $player['full_name'], 0, 2))) ?></div>
+                <img id="plShowAvatar" src="" alt="<?= e((string) $player['full_name']) ?>" class="hk-tourn-logo-lg rounded-circle d-none" style="object-fit:cover;">
             <?php endif; ?>
             <div>
                 <div class="d-flex align-items-center gap-2 mb-1">
@@ -45,12 +46,36 @@ $pUuid = (string) $player['uuid'];
     </div>
 
     <?php if ($canManage): ?>
-        <form method="post" action="/players/<?= e($pUuid) ?>/photo" enctype="multipart/form-data" class="row g-2 align-items-center mt-3 pt-3 border-top">
-            <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
-            <div class="col-12 col-md-auto small fw-semibold">Update Player Photo (PNG/JPEG/WebP, max 2 MB):</div>
-            <div class="col-8 col-md-4"><input type="file" name="photo" accept="image/png,image/jpeg,image/webp" required class="form-control form-control-sm"></div>
-            <div class="col-4 col-md-auto"><button type="submit" class="btn hk-btn-primary btn-sm">Upload Photo</button></div>
-        </form>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-3 border-top">
+            <form method="post" action="/players/<?= e($pUuid) ?>/photo" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2 m-0">
+                <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
+                <span class="small fw-semibold">Update Photo (PNG/JPEG/WebP, max 2 MB):</span>
+                <input type="file" id="plShowPhotoInput" name="photo" accept="image/png,image/jpeg,image/webp" required class="form-control form-control-sm" style="max-width:260px;">
+                <button type="submit" class="btn hk-btn-primary btn-sm">Upload Photo</button>
+            </form>
+            <?php if (!empty($player['photo_path'])): ?>
+                <form method="post" action="/players/<?= e($pUuid) ?>/photo/remove" class="m-0">
+                    <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Remove Photo</button>
+                </form>
+            <?php endif; ?>
+        </div>
+        <script>
+        (function () {
+          'use strict';
+          var inp = document.getElementById('plShowPhotoInput');
+          var av = document.getElementById('plShowAvatar');
+          var ph = document.getElementById('plShowPlaceholder');
+          if (!inp || !av) return;
+          inp.addEventListener('change', function () {
+            var f = inp.files && inp.files[0];
+            if (!f || !f.type || f.type.indexOf('image/') !== 0 || f.type === 'image/svg+xml') return;
+            av.src = URL.createObjectURL(f);
+            av.classList.remove('d-none');
+            if (ph) ph.classList.add('d-none');
+          });
+        })();
+        </script>
     <?php endif; ?>
 </section>
 

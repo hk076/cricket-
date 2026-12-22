@@ -104,8 +104,19 @@ final class PlayerController
             ], 'layouts/dashboard', 422);
         }
 
-        Session::flash('success', $result['message']);
         $uuid = (string) ($result['player']['uuid'] ?? '');
+        $msg = (string) $result['message'];
+        $flashType = 'success';
+        if ($uuid !== '' && isset($_FILES['photo']) && is_array($_FILES['photo']) && (int) ($_FILES['photo']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+            $photoRes = $this->players->uploadPhoto($orgId, $uuid, $_FILES['photo'], $userId);
+            if ($photoRes['ok']) {
+                $msg .= ' Photo uploaded!';
+            } else {
+                $msg .= ' (Photo skipped: ' . $photoRes['message'] . ')';
+                $flashType = 'warning';
+            }
+        }
+        Session::flash($flashType, $msg);
         return Response::redirect($uuid !== '' ? '/players/' . $uuid : '/players');
     }
 
@@ -194,7 +205,18 @@ final class PlayerController
             ], 'layouts/dashboard', 422);
         }
 
-        Session::flash('success', $result['message']);
+        $msg = (string) $result['message'];
+        $flashType = 'success';
+        if (isset($_FILES['photo']) && is_array($_FILES['photo']) && (int) ($_FILES['photo']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+            $photoRes = $this->players->uploadPhoto($orgId, $uuid, $_FILES['photo'], $userId);
+            if ($photoRes['ok']) {
+                $msg .= ' Photo updated!';
+            } else {
+                $msg .= ' (Photo skipped: ' . $photoRes['message'] . ')';
+                $flashType = 'warning';
+            }
+        }
+        Session::flash($flashType, $msg);
         return Response::redirect('/players/' . $uuid);
     }
 
@@ -205,6 +227,16 @@ final class PlayerController
         $uuid = trim((string) $request->param('uuid', ''));
         $file = $_FILES['photo'] ?? [];
         $result = $this->players->uploadPhoto($orgId, $uuid, is_array($file) ? $file : [], $userId);
+        Session::flash($result['ok'] ? 'success' : 'danger', $result['message']);
+        return Response::redirect('/players/' . $uuid);
+    }
+
+    public function removePhoto(Request $request): Response
+    {
+        $orgId = TenantContext::requireOrganizationId();
+        $userId = (int) TenantContext::userId();
+        $uuid = trim((string) $request->param('uuid', ''));
+        $result = $this->players->removePhoto($orgId, $uuid, $userId);
         Session::flash($result['ok'] ? 'success' : 'danger', $result['message']);
         return Response::redirect('/players/' . $uuid);
     }

@@ -43,6 +43,7 @@ final class Phase16Controller
         $pdo = Database::connection();
         $stmt = $pdo->query(
             "SELECT p.uuid AS player_uuid, p.full_name, p.player_role,
+                    mf.storage_path AS photo_path,
                     t.name AS team_name, t.short_name AS team_short, t.primary_color AS team_color,
                     COUNT(DISTINCT s.match_id) AS matches_played,
                     COALESCE(SUM(s.runs_scored), 0) AS runs_scored,
@@ -59,9 +60,10 @@ final class Phase16Controller
                     COALESCE(SUM(s.run_outs_assisted), 0) AS run_outs_assisted
              FROM player_match_statistics s
              INNER JOIN players p ON p.id = s.player_id
+             LEFT JOIN media_files mf ON mf.organization_id = p.organization_id AND mf.id = p.photo_media_id
              INNER JOIN teams t ON t.id = s.team_id
              INNER JOIN tournaments tr ON tr.id = s.tournament_id AND tr.visibility = 'public'
-             GROUP BY p.id, p.uuid, p.full_name, p.player_role, t.name, t.short_name, t.primary_color
+             GROUP BY p.id, p.uuid, p.full_name, p.player_role, mf.storage_path, t.name, t.short_name, t.primary_color
              LIMIT 100"
         );
         $rows = $stmt ? ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: []) : [];

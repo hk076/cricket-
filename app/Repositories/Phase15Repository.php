@@ -398,8 +398,9 @@ final class Phase15Repository
     {
         $pdo = Database::connection();
         $stmt = $pdo->prepare(
-            "SELECT p.*, p.player_role AS playing_role, o.name AS organization_name
+            "SELECT p.*, p.player_role AS playing_role, mf.storage_path AS photo_path, o.name AS organization_name
              FROM players p
+             LEFT JOIN media_files mf ON mf.organization_id = p.organization_id AND mf.id = p.photo_media_id
              INNER JOIN organizations o ON o.id = p.organization_id AND o.status = 'active'
              WHERE p.uuid = :uuid AND p.status = 'active' LIMIT 1"
         );

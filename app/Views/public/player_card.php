@@ -11,7 +11,14 @@ $c = $profile['career'];
 <div class="row justify-content-center">
     <div class="col-12 col-md-7 col-lg-5">
         <div class="hk-pub-scoreboard p-4 text-white text-center rounded-4 mb-3">
-            <span class="badge bg-warning text-dark mb-2">VERIFIED PLAYER CARD</span>
+            <span class="badge bg-warning text-dark mb-3">VERIFIED PLAYER CARD</span>
+            <div class="mb-2">
+                <?php if (!empty($p['photo_path'])): ?>
+                    <img src="<?= e((string) $p['photo_path']) ?>" alt="<?= e((string) $p['full_name']) ?>" class="rounded-circle border border-3 border-warning shadow" style="width:92px;height:92px;object-fit:cover;">
+                <?php else: ?>
+                    <div class="rounded-circle border border-3 border-warning d-inline-flex align-items-center justify-content-center fw-bold fs-2" style="width:92px;height:92px;background:rgba(255,255,255,0.12);"><?= e(strtoupper(mb_substr((string) $p['full_name'], 0, 2))) ?></div>
+                <?php endif; ?>
+            </div>
             <h1 class="h3 fw-bold mb-0"><?= e((string) $p['full_name']) ?></h1>
             <div class="small text-white-75 mb-3">
                 <?= e(ucwords(str_replace('_', ' ', (string) ($p['player_role'] ?? 'Player')))) ?>

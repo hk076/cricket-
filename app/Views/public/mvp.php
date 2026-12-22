@@ -28,7 +28,14 @@
                         <span class="badge text-dark fw-bold" style="background:<?= $medal ?>;"><?= $badge ?></span>
                         <span class="fw-bold small text-muted"><?= e((string) $p['team_short']) ?></span>
                     </div>
-                    <h2 class="h5 fw-bold mb-1" style="color: var(--hk-primary);"><?= e((string) $p['full_name']) ?></h2>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <?php if (!empty($p['photo_path'])): ?>
+                            <img src="<?= e((string) $p['photo_path']) ?>" alt="<?= e((string) $p['full_name']) ?>" class="rounded-circle border" style="width:46px;height:46px;object-fit:cover;flex-shrink:0;">
+                        <?php else: ?>
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-white" style="width:46px;height:46px;background:<?= e((string) ($p['team_color'] ?: '#0B1F4D')) ?>;flex-shrink:0;"><?= e(strtoupper(mb_substr((string) $p['full_name'], 0, 2))) ?></div>
+                        <?php endif; ?>
+                        <h2 class="h5 fw-bold mb-0 text-truncate" style="color: var(--hk-primary);"><?= e((string) $p['full_name']) ?></h2>
+                    </div>
                     <div class="display-5 fw-bold hk-score-num mb-1" style="color:#f97316;"><?= number_format((float) $p['mvp_points'], 1) ?> <span class="fs-6 text-muted">pts</span></div>
                     <div class="small text-muted">
                         <strong><?= (int) $p['runs_scored'] ?></strong> runs &middot; <strong><?= (int) $p['wickets_credited'] ?></strong> wkts &middot; <strong><?= (int) $p['catches_taken'] ?></strong> catches
@@ -50,8 +57,17 @@
                         <tr>
                             <td class="fw-bold text-muted"><?= $i + 1 ?></td>
                             <td>
-                                <a href="/player/<?= e((string) $p['player_uuid']) ?>" class="fw-bold text-decoration-none" style="color:var(--hk-primary);"><?= e((string) $p['full_name']) ?></a>
-                                <div class="text-muted" style="font-size:0.7rem;"><?= e(ucwords(str_replace('_', ' ', (string) ($p['player_role'] ?? '')))) ?></div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <?php if (!empty($p['photo_path'])): ?>
+                                        <img src="<?= e((string) $p['photo_path']) ?>" alt="" class="rounded-circle border" style="width:32px;height:32px;object-fit:cover;flex-shrink:0;">
+                                    <?php else: ?>
+                                        <span class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-white" style="width:32px;height:32px;font-size:0.7rem;background:<?= e((string) ($p['team_color'] ?: '#0B1F4D')) ?>;flex-shrink:0;"><?= e(strtoupper(mb_substr((string) $p['full_name'], 0, 2))) ?></span>
+                                    <?php endif; ?>
+                                    <div>
+                                        <a href="/player/<?= e((string) $p['player_uuid']) ?>" class="fw-bold text-decoration-none" style="color:var(--hk-primary);"><?= e((string) $p['full_name']) ?></a>
+                                        <div class="text-muted" style="font-size:0.7rem;"><?= e(ucwords(str_replace('_', ' ', (string) ($p['player_role'] ?? '')))) ?></div>
+                                    </div>
+                                </div>
                             </td>
                             <td><span class="badge text-white" style="background:<?= e((string) ($p['team_color'] ?: '#0B1F4D')) ?>;"><?= e((string) $p['team_short']) ?></span></td>
                             <td class="text-end"><?= (int) $p['matches_played'] ?></td>

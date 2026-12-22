@@ -298,6 +298,30 @@ final class PlayerService
     }
 
     /**
+     * Remove the currently linked player photo (tenant-scoped).
+     *
+     * @return array{ok: bool, message: string, status_code: int}
+     */
+    public function removePhoto(int $organizationId, string $playerUuid, int $actorUserId): array
+    {
+        $player = $this->players->findByUuid($organizationId, $playerUuid);
+        if (!$player) {
+            return ['ok' => false, 'message' => 'Player not found in your organization.', 'status_code' => 404];
+        }
+
+        Database::connection()->prepare(
+            'UPDATE players SET photo_media_id = NULL, updated_at = :now WHERE organization_id = :org_id AND id = :id'
+        )->execute([
+            ':now'    => utc_now(),
+            ':org_id' => $organizationId,
+            ':id'     => (int) $player['id'],
+        ]);
+
+        Logger::audit('player.photo_removed', 'players', (int) $player['id'], null, [], $organizationId, $actorUserId);
+        return ['ok' => true, 'message' => 'Player photo removed.', 'status_code' => 200];
+    }
+
+    /**
      * Parse and validate raw CSV text into normalized rows (reusable by unit tests & file upload).
      *
      * @return array{ok: bool, message: string, rows: array<int, array<string, mixed>>, errors: string[]}
