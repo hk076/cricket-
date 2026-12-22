@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { RebuiltInnings } from '../types/scoring';
+import { batterMilestone, bowlerMilestone } from '../lib/analytics';
+import MilestoneBadge from './match/MilestoneBadge';
 
 interface ScorecardViewProps {
   rebuilt: RebuiltInnings;
@@ -28,6 +30,7 @@ export default function ScorecardView({
   const [tab, setTab] = useState<TabKey>('batting');
 
   return (
+    <div className="hk-legacy">
     <section className="bg-white rounded-xl border border-slate-200 overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-slate-100">
         <h2 className="text-sm font-bold text-[#0B1F4D]">
@@ -80,6 +83,7 @@ export default function ScorecardView({
                         <div className="text-sm font-semibold text-[#0B1F4D] whitespace-nowrap">
                           {b.name}
                           {!b.isOut && b.playerId === strikerId ? ' *' : ''}
+                          <MilestoneBadge m={batterMilestone(b)} />
                         </div>
                         <div className="text-xs text-slate-500">{b.dismissalText}</div>
                       </td>
@@ -152,6 +156,7 @@ export default function ScorecardView({
                   <td className="py-2.5 pl-4 pr-2 text-sm font-semibold text-[#0B1F4D] whitespace-nowrap">
                     {bw.name}
                     {bw.playerId === bowlerId ? ' *' : ''}
+                    <MilestoneBadge m={bowlerMilestone(bw)} />
                   </td>
                   <td className="py-2.5 px-2 text-sm text-slate-700 text-right hk-tabular">
                     {bw.oversText}
@@ -210,5 +215,6 @@ export default function ScorecardView({
         </div>
       )}
     </section>
+    </div>
   );
 }

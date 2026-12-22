@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: <html class="dark"> (toggled + persisted by useTheme). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic colour tokens used by the new app shell / pages. Swapped in .dark. */
+@theme inline {
+  --color-bg: var(--hk-bg);
+  --color-surface: var(--hk-surface);
+  --color-surface-2: var(--hk-surface-2);
+  --color-line: var(--hk-border);
+  --color-ink: var(--hk-ink);
+  --color-ink-strong: var(--hk-ink-strong);
+  --color-muted: var(--hk-muted);
+  --color-brand: #0B1F4D;
+  --color-accent: #FF7A00;
+}
+
 :root {
   --hk-primary: #0B1F4D;
   --hk-primary-dark: #071535;
@@ -7,13 +23,29 @@
   --hk-bg: #F5F7FB;
   --hk-surface: #FFFFFF;
   --hk-border: #E2E8F0;
+  --hk-surface-2: #F1F5F9;
+  --hk-ink: #0F172A;
+  --hk-ink-strong: #0B1F4D;
+  --hk-muted: #5B6B82;
+  color-scheme: light;
+}
+
+.dark {
+  --hk-bg: #050C1F;
+  --hk-surface: #0D1937;
+  --hk-surface-2: #142449;
+  --hk-border: #22355F;
+  --hk-ink: #E2E8F0;
+  --hk-ink-strong: #F8FAFC;
+  --hk-muted: #A3B1C8;
+  color-scheme: dark;
 }
 
 @layer base {
   html,
   body {
     background-color: var(--hk-bg);
-    color: #0F172A;
+    color: var(--hk-ink);
     font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -175,3 +207,97 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Skeleton shimmer                                                    */
+/* ------------------------------------------------------------------ */
+@keyframes hkShimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.hk-skeleton {
+  background: linear-gradient(90deg, var(--hk-surface-2) 0%, var(--hk-border) 40%, var(--hk-surface-2) 80%);
+  background-size: 800px 100%;
+  animation: hkShimmer 1.3s linear infinite;
+  border-radius: 0.75rem;
+}
+
+/* Static hero used when WebGL is unavailable / reduced motion. */
+.hk-stadium-fallback {
+  background:
+    radial-gradient(ellipse 60% 38% at 50% 78%, #2f9e44 0%, #1f7a35 55%, transparent 56%),
+    radial-gradient(ellipse 9% 26% at 50% 74%, #d9b77a 0%, #c9a463 60%, transparent 61%),
+    radial-gradient(circle at 12% 18%, rgba(255, 244, 200, 0.55) 0, transparent 12%),
+    radial-gradient(circle at 88% 18%, rgba(255, 244, 200, 0.55) 0, transparent 12%),
+    linear-gradient(180deg, #071535 0%, #0B1F4D 45%, #132E6E 100%);
+}
+
+.hk-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark-mode bridge for the legacy scorer console (hard-coded light     */
+/* utility classes). Scoped to .hk-legacy so new UI uses tokens.        */
+/* ------------------------------------------------------------------ */
+.dark .hk-legacy .bg-white,
+.dark .hk-legacy .bg-\[\#F5F7FB\] { background-color: var(--hk-surface); }
+.dark .hk-legacy .bg-slate-50,
+.dark .hk-legacy .bg-slate-100,
+.dark .hk-legacy .bg-\[\#EEF2F9\],
+.dark .hk-legacy .bg-slate-200\/70 { background-color: var(--hk-surface-2); }
+.dark .hk-legacy .text-\[\#0B1F4D\],
+.dark .hk-legacy .text-slate-900,
+.dark .hk-legacy .text-slate-700 { color: var(--hk-ink-strong); }
+.dark .hk-legacy .text-slate-400,
+.dark .hk-legacy .text-slate-500,
+.dark .hk-legacy .text-slate-600 { color: var(--hk-muted); }
+.dark .hk-legacy .border-slate-100,
+.dark .hk-legacy .border-slate-200,
+.dark .hk-legacy .border-slate-300 { border-color: var(--hk-border); }
+.dark .hk-legacy .bg-orange-50,
+.dark .hk-legacy .bg-orange-50\/40 { background-color: rgba(255, 122, 0, 0.12); }
+.dark .hk-legacy .bg-amber-50,
+.dark .hk-legacy .bg-amber-100 { background-color: rgba(245, 158, 11, 0.14); }
+.dark .hk-legacy .bg-red-50 { background-color: rgba(239, 68, 68, 0.14); }
+.dark .hk-legacy .bg-emerald-50,
+.dark .hk-legacy .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.16); }
+.dark .hk-legacy .bg-blue-50 { background-color: rgba(59, 130, 246, 0.14); }
+.dark .hk-legacy .bg-red-100 { background-color: rgba(239, 68, 68, 0.22); }
+.dark .hk-legacy .text-\[\#C2410C\],
+.dark .hk-legacy .text-orange-950,
+.dark .hk-legacy .text-amber-800,
+.dark .hk-legacy .text-amber-950 { color: #FDBA74; }
+.dark .hk-legacy .text-red-700,
+.dark .hk-legacy .text-red-800 { color: #FCA5A5; }
+.dark .hk-legacy .text-emerald-800,
+.dark .hk-legacy .text-emerald-900 { color: #6EE7B7; }
+.dark .hk-legacy .border-orange-200,
+.dark .hk-legacy .border-orange-300,
+.dark .hk-legacy .border-amber-200,
+.dark .hk-legacy .border-amber-300,
+.dark .hk-legacy .border-red-200,
+.dark .hk-legacy .border-emerald-200 { border-color: var(--hk-border); }
+
+/* ------------------------------------------------------------------ */
+/* Print: only the printable scorecard is shown.                       */
+/* ------------------------------------------------------------------ */
+.hk-print-only { display: none; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .hk-no-print { display: none !important; }
+  .hk-print-only { display: block !important; }
+  .hk-print-only table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .hk-print-only th, .hk-print-only td { border-bottom: 1px solid #ccc; padding: 3px 4px; text-align: left; }
+  .hk-print-only h2, .hk-print-only h3 { break-after: avoid; }
+  .hk-print-section { break-inside: avoid; margin-bottom: 14px; }
+}
+.dark .hk-legacy .divide-slate-100 > :not(:last-child) { border-color: var(--hk-border); }
+.dark .hk-legacy .bg-orange-50\/60 { background-color: rgba(255, 122, 0, 0.1); }
+.dark .hk-legacy .bg-amber-50\/60 { background-color: rgba(245, 158, 11, 0.1); }
+.dark .hk-legacy input,
+.dark .hk-legacy select { background-color: var(--hk-surface-2); color: var(--hk-ink); }
+.dark .hk-legacy .text-slate-300 { color: var(--hk-border); }

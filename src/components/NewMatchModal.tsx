@@ -1,7 +1,11 @@
 import { FormEvent, useState } from 'react';
-import { X } from 'lucide-react';
+import { Coins, X } from 'lucide-react';
 import { MatchState } from '../types/scoring';
 import { buildNewMatch } from '../engine/scoringEngine';
+import CoinToss from './three/CoinToss';
+import type { CoinFace } from './three/CoinToss3D';
+import { haptic } from '../lib/device';
+import { useI18n } from '../lib/i18n';
 
 interface NewMatchModalProps {
   currentMatch: MatchState;
@@ -18,6 +22,34 @@ export default function NewMatchModal({ currentMatch, onClose, onCreate }: NewMa
   const [overs, setOvers] = useState(currentMatch.overs);
   const [tossWinner, setTossWinner] = useState<'A' | 'B'>('A');
   const [tossDecision, setTossDecision] = useState<'bat' | 'bowl'>('bat');
+  const { t } = useI18n();
+
+  // Toss flow: Team A calls, coin flips (3D), winner is set automatically.
+  const [call, setCall] = useState<CoinFace>('heads');
+  const [coin, setCoin] = useState<CoinFace | null>(null);
+  const [flipKey, setFlipKey] = useState(0);
+  const [flipping, setFlipping] = useState(false);
+  const [tossText, setTossText] = useState<string | null>(null);
+
+  const flipCoin = () => {
+    if (flipping) return;
+    haptic(20);
+    const result: CoinFace = Math.random() < 0.5 ? 'heads' : 'tails';
+    setTossText(null);
+    setCoin(result);
+    setFlipKey((k) => k + 1);
+    setFlipping(true);
+  };
+
+  const onFlipDone = () => {
+    if (!coin) return;
+    setFlipping(false);
+    const winner: 'A' | 'B' = coin === call ? 'A' : 'B';
+    setTossWinner(winner);
+    haptic([30, 40, 30]);
+    const name = winner === 'A' ? teamAName || 'Team A' : teamBName || 'Team B';
+    setTossText(`${coin === 'heads' ? t('toss.heads') : t('toss.tails')}! ${name} ${t('toss.won')}`);
+  };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -45,15 +77,15 @@ export default function NewMatchModal({ currentMatch, onClose, onCreate }: NewMa
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0B1F4D]/50 p-0 sm:p-4"
+      className="hk-legacy hk-no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0B1F4D]/50 p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="new-match-title"
     >
-      <div className="w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl shadow-xl overflow-hidden">
+      <div className="w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl shadow-xl overflow-hidden max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
           <h2 id="new-match-title" className="text-base font-bold text-[#0B1F4D]">
-            Start New Match
+            {t('action.newMatch')}
           </h2>
           <button
             type="button"
@@ -122,6 +154,42 @@ export default function NewMatchModal({ currentMatch, onClose, onCreate }: NewMa
             </div>
           </div>
 
+          <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs font-bold text-[#0B1F4D] inline-flex items-center gap-1.5">
+                <Coins className="w-4 h-4 text-amber-600" /> {t('match.toss')}: {teamAShort || 'A'} {t('toss.call')}
+              </div>
+              <div className="flex items-center gap-1 rounded-lg bg-white p-1 border border-amber-200" role="radiogroup">
+                {(['heads', 'tails'] as CoinFace[]).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    role="radio"
+                    aria-checked={call === f}
+                    onClick={() => setCall(f)}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded-md cursor-pointer ${call === f ? 'bg-[#0B1F4D] text-white' : 'text-slate-700'}`}
+                  >
+                    {f === 'heads' ? t('toss.heads') : t('toss.tails')}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <CoinToss result={coin} flipKey={flipKey} onDone={onFlipDone} />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[#0B1F4D] min-h-[1rem]" aria-live="polite">
+                {tossText}
+              </span>
+              <button
+                type="button"
+                onClick={flipCoin}
+                disabled={flipping}
+                className="px-3.5 py-2 text-xs font-bold text-[#3b2600] bg-amber-400 hover:bg-amber-500 rounded-lg disabled:opacity-50 cursor-pointer"
+              >
+                {t('action.flipCoin')}
+              </button>
+            </div>
+          </div>
+
           <div className="grid grid-cols-3 gap-2.5">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Overs</label>
@@ -168,7 +236,7 @@ export default function NewMatchModal({ currentMatch, onClose, onCreate }: NewMa
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 text-sm font-semibold text-white bg-[#FF7A00] hover:bg-[#e56d00] rounded-lg cursor-pointer"
+              className="px-5 py-2.5 text-sm font-semibold text-white bg-[#C2410C] hover:bg-[#9a3412] rounded-lg cursor-pointer"
             >
               Start Match
             </button>
