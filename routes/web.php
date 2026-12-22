@@ -130,15 +130,30 @@ $router->post('/organization/members/remove', [OrganizationController::class, 'r
 ]);
 
 // Phase 3: Platform Super Admin Console (Auth + PlatformAdminMiddleware ONLY)
-$router->get('/platform/admin', [OrganizationController::class, 'platformDashboard'], [
+$router->get('/platform/admin', [\App\Controllers\Web\SuperAdminController::class, 'overview'], [
     $auth, $platform, new PermissionMiddleware('platform.dashboard.view'),
 ]);
 $router->post('/platform/admin/status', [OrganizationController::class, 'platformUpdateStatus'], [
     $auth, $platform, new PermissionMiddleware('platform.organizations.status'), $csrf,
 ]);
 
+// Super Admin Console: cross-organization management (Auth + PlatformAdminMiddleware; CSRF on every POST)
+$sa = \App\Controllers\Web\SuperAdminController::class;
+$router->get('/platform/admin/audit', [$sa, 'audit'], [$auth, $platform]);
+$router->post('/platform/admin/users/{uuid}/status', [$sa, 'userStatus'], [$auth, $platform, $csrf]);
+$router->post('/platform/admin/users/{uuid}/super-admin', [$sa, 'userSuperAdmin'], [$auth, $platform, $csrf]);
+$router->post('/platform/admin/users/{uuid}/role', [$sa, 'userRole'], [$auth, $platform, $csrf]);
+$router->post('/platform/admin/users/{uuid}/reset-password', [$sa, 'userResetPassword'], [$auth, $platform, $csrf]);
+$router->get('/platform/admin/{entity}', [$sa, 'index'], [$auth, $platform]);
+$router->get('/platform/admin/{entity}/{uuid}/edit', [$sa, 'edit'], [$auth, $platform]);
+$router->post('/platform/admin/{entity}/{uuid}/delete', [$sa, 'delete'], [$auth, $platform, $csrf]);
+$router->post('/platform/admin/{entity}/{uuid}', [$sa, 'update'], [$auth, $platform, $csrf]);
+
 // Phase 4: Organizer Dashboard (Auth + TenantMiddleware + Org Permissions)
 $router->get('/dashboard', [DashboardController::class, 'index'], [
+    $auth, $tenant, new PermissionMiddleware('org.profile.view'),
+]);
+$router->get('/dashboard/setup', [DashboardController::class, 'setup'], [
     $auth, $tenant, new PermissionMiddleware('org.profile.view'),
 ]);
 $router->get('/dashboard/module/{module}', [DashboardController::class, 'module'], [
