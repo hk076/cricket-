@@ -32,12 +32,20 @@ $teams = $bundle['teams'];
     <div class="my-auto text-center py-4">
         <div id="aucLiveWrap">
             <?php if ($cp): ?>
+                <div class="mb-3">
+                    <img id="aucPhoto" src="<?= e((string) ($cp['photo_path'] ?? '')) ?>" alt="" class="rounded-circle border border-4 border-warning shadow-lg<?= empty($cp['photo_path']) ? ' d-none' : '' ?>" style="width:150px;height:150px;object-fit:cover;">
+                    <div id="aucAvatarFallback" class="rounded-circle border border-4 border-warning d-inline-flex align-items-center justify-content-center fw-bold display-4 text-white<?= !empty($cp['photo_path']) ? ' d-none' : '' ?>" style="width:150px;height:150px;background:rgba(255,255,255,0.12);"><?= e(strtoupper(mb_substr((string) $cp['player_name'], 0, 2))) ?></div>
+                </div>
                 <div class="text-warning text-uppercase fw-bold mb-1" id="aucRole"><?= e((string) $cp['role_label']) ?></div>
                 <div class="display-2 fw-bold mb-2" id="aucName"><?= e((string) $cp['player_name']) ?></div>
                 <div class="text-white-75 mb-3" id="aucBase">Base Price: &#8377;<?= number_format((float) $cp['base_price'], 0) ?></div>
                 <div class="hk-auction-price mb-2" id="aucPrice">&#8377;<?= number_format((float) $a['current_bid'], 0) ?></div>
                 <div class="fs-3 fw-bold text-success" id="aucLeader"><?= $ct ? ('Leading: ' . e((string) $ct['team_name'])) : 'Waiting for Opening Bid...' ?></div>
             <?php else: ?>
+                <div class="mb-3">
+                    <img id="aucPhoto" src="" alt="" class="rounded-circle border border-4 border-warning shadow-lg d-none" style="width:150px;height:150px;object-fit:cover;">
+                    <div id="aucAvatarFallback" class="rounded-circle border border-4 border-warning d-inline-flex align-items-center justify-content-center fw-bold display-4 text-white d-none" style="width:150px;height:150px;background:rgba(255,255,255,0.12);"></div>
+                </div>
                 <div class="display-4 fw-bold text-white-75" id="aucName">Next Player Coming Up...</div>
                 <div class="text-warning fs-4 mt-2" id="aucRole"></div>
                 <div class="text-white-50" id="aucBase"></div>
@@ -69,13 +77,21 @@ $teams = $bundle['teams'];
           if (!d || !d.auction) return;
           var cp = d.current_player;
           var ct = d.current_team;
+          var ph = document.getElementById('aucPhoto');
+          var fb = document.getElementById('aucAvatarFallback');
           if (cp) {
+            if (cp.photo_path) {
+              ph.src = cp.photo_path; ph.classList.remove('d-none'); fb.classList.add('d-none');
+            } else {
+              ph.classList.add('d-none'); fb.textContent = String(cp.player_name || 'PL').slice(0, 2).toUpperCase(); fb.classList.remove('d-none');
+            }
             document.getElementById('aucRole').textContent = cp.role_label || '';
             document.getElementById('aucName').textContent = cp.player_name || '';
             document.getElementById('aucBase').textContent = 'Base Price: ₹' + Number(cp.base_price || 0).toLocaleString();
             document.getElementById('aucPrice').textContent = '₹' + Number(d.auction.current_bid || 0).toLocaleString();
             document.getElementById('aucLeader').textContent = ct ? ('Leading: ' + ct.team_name) : 'Waiting for Opening Bid...';
           } else {
+            ph.classList.add('d-none'); fb.classList.add('d-none');
             document.getElementById('aucRole').textContent = '';
             document.getElementById('aucName').textContent = 'Next Player Coming Up...';
             document.getElementById('aucBase').textContent = '';

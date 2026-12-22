@@ -65,10 +65,17 @@ $csrf = \App\Core\Session::csrfToken();
             <section class="hk-pub-scoreboard p-4 text-white mb-3">
                 <?php if ($cp): ?>
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-                        <div>
-                            <span class="badge bg-warning text-dark fw-bold mb-1">ON THE BLOCK &middot; <?= e((string) $cp['role_label']) ?></span>
-                            <h2 class="h3 fw-bold mb-0"><?= e((string) $cp['player_name']) ?></h2>
-                            <div class="small text-white-75">Base Price: &#8377;<?= number_format((float) $cp['base_price'], 0) ?></div>
+                        <div class="d-flex align-items-center gap-3">
+                            <?php if (!empty($cp['photo_path'])): ?>
+                                <img src="<?= e((string) $cp['photo_path']) ?>" alt="<?= e((string) $cp['player_name']) ?>" class="rounded-circle border border-3 border-warning shadow" style="width:92px;height:92px;object-fit:cover;flex-shrink:0;">
+                            <?php else: ?>
+                                <div class="rounded-circle border border-3 border-warning d-flex align-items-center justify-content-center fw-bold fs-2 text-white" style="width:92px;height:92px;background:rgba(255,255,255,0.14);flex-shrink:0;"><?= e(strtoupper(mb_substr((string) $cp['player_name'], 0, 2))) ?></div>
+                            <?php endif; ?>
+                            <div>
+                                <span class="badge bg-warning text-dark fw-bold mb-1">ON THE BLOCK &middot; <?= e((string) $cp['role_label']) ?></span>
+                                <h2 class="h3 fw-bold mb-0"><?= e((string) $cp['player_name']) ?></h2>
+                                <div class="small text-white-75">Base Price: &#8377;<?= number_format((float) $cp['base_price'], 0) ?></div>
+                            </div>
                         </div>
                         <div class="text-end">
                             <div class="hk-auction-price" style="font-size:2.8rem;">&#8377;<?= number_format((float) $a['current_bid'], 0) ?></div>
@@ -130,7 +137,7 @@ $csrf = \App\Core\Session::csrfToken();
                     </form>
                 </div>
                 <div class="col-12 col-md-6">
-                    <form method="post" action="/auction/<?= e($aUuid) ?>/players" class="hk-card p-3 d-flex flex-column gap-2">
+                    <form method="post" action="/auction/<?= e($aUuid) ?>/players" enctype="multipart/form-data" class="hk-card p-3 d-flex flex-column gap-2">
                         <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
                         <h3 class="h6 fw-bold mb-0">Add Player to Pool</h3>
                         <input type="text" name="player_name" class="form-control form-control-sm" placeholder="Player Full Name" required>
@@ -142,6 +149,7 @@ $csrf = \App\Core\Session::csrfToken();
                             </div>
                             <div class="col-5"><input type="number" name="base_price" class="form-control form-control-sm" value="5000" min="500"></div>
                         </div>
+                        <input type="file" name="photo" accept="image/png,image/jpeg,image/webp" class="form-control form-control-sm" title="Player Photo (auto-cropped 400x400)">
                         <button type="submit" class="btn hk-btn-accent btn-sm">Add Player</button>
                     </form>
                 </div>
@@ -159,7 +167,23 @@ $csrf = \App\Core\Session::csrfToken();
                             <tbody>
                                 <?php foreach ($players as $p): ?>
                                     <tr>
-                                        <td class="fw-semibold"><?= e((string) $p['player_name']) ?></td>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <?php if (!empty($p['photo_path'])): ?>
+                                                    <img src="<?= e((string) $p['photo_path']) ?>" alt="" class="rounded-circle border" style="width:36px;height:36px;object-fit:cover;flex-shrink:0;">
+                                                <?php else: ?>
+                                                    <span class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-white" style="width:36px;height:36px;font-size:0.72rem;background:#0b1f4d;flex-shrink:0;"><?= e(strtoupper(mb_substr((string) $p['player_name'], 0, 2))) ?></span>
+                                                <?php endif; ?>
+                                                <div>
+                                                    <div class="fw-semibold"><?= e((string) $p['player_name']) ?></div>
+                                                    <form method="post" action="/auction/<?= e($aUuid) ?>/players/<?= (int) $p['id'] ?>/photo" enctype="multipart/form-data" class="d-inline-flex align-items-center gap-1 mt-1">
+                                                        <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
+                                                        <input type="file" name="photo" accept="image/png,image/jpeg,image/webp" class="form-control form-control-sm py-0" style="width:140px;font-size:0.65rem;" required>
+                                                        <button type="submit" class="btn btn-outline-secondary btn-sm py-0 px-1" style="font-size:0.65rem;">Save</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </td>
                                         <td class="text-muted"><?= e((string) $p['role_label']) ?></td>
                                         <td>&#8377;<?= number_format((float) $p['base_price'], 0) ?></td>
                                         <td>

@@ -504,6 +504,9 @@ $router->post('/auction/{uuid}/teams', [\App\Controllers\Web\Phase15Controller::
 $router->post('/auction/{uuid}/players', [\App\Controllers\Web\Phase15Controller::class, 'addAuctionPlayer'], [
     $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
 ]);
+$router->post('/auction/{uuid}/players/{playerId}/photo', [\App\Controllers\Web\Phase15Controller::class, 'uploadAuctionPlayerPhoto'], [
+    $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
+]);
 $router->post('/auction/{uuid}/action', [\App\Controllers\Web\Phase15Controller::class, 'auctionAction'], [
     $auth, $tenant, new PermissionMiddleware('tournaments.manage'), $csrf,
 ]);

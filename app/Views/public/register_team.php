@@ -28,8 +28,19 @@ $remaining = max(0, (int) $link['max_submissions'] - (int) $link['submissions_co
                 <div class="alert alert-light border small mb-3"><?= e((string) $link['instructions']) ?></div>
             <?php endif; ?>
 
-            <form method="post" action="/register-team/<?= e(rawurlencode((string) $link['public_code'])) ?>" class="d-flex flex-column gap-3">
+            <form method="post" action="/register-team/<?= e(rawurlencode((string) $link['public_code'])) ?>" enctype="multipart/form-data" class="d-flex flex-column gap-3">
                 <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
+
+                <!-- Optional Team Logo Upload -->
+                <div class="d-flex align-items-center gap-3 p-2 border rounded-3 bg-light">
+                    <img id="rtLogoPrev" src="" alt="" class="rounded-circle border d-none" style="width:58px;height:58px;object-fit:cover;">
+                    <div id="rtLogoPh" class="rounded-circle border d-flex align-items-center justify-content-center fw-bold text-white flex-shrink-0" style="width:58px;height:58px;background:#0b1f4d;">LG</div>
+                    <div class="flex-grow-1">
+                        <label class="form-label small fw-bold mb-1" for="rtLogoInput">Team Logo / Photo (Optional &middot; Auto 400&times;400)</label>
+                        <input type="file" id="rtLogoInput" name="team_logo" accept="image/png,image/jpeg,image/webp" class="form-control form-control-sm">
+                    </div>
+                </div>
+
                 <div class="row g-3">
                     <div class="col-12 col-sm-8">
                         <label class="form-label small fw-semibold" for="rtName">Team Name *</label>
@@ -54,9 +65,25 @@ $remaining = max(0, (int) $link['max_submissions'] - (int) $link['submissions_co
                         <input type="text" id="rtPhone" name="captain_phone" class="form-control" required maxlength="20" placeholder="98XXXXXXXX">
                     </div>
                 </div>
+
+                <!-- Player Photo Upload Rows -->
+                <div class="border rounded-3 p-3 bg-light">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small fw-bold">Players with Photos (Optional &middot; Max 16)</span>
+                        <button type="button" id="rtAddPlayerBtn" class="btn btn-outline-primary btn-sm py-0 px-2">+ Add Player</button>
+                    </div>
+                    <div id="rtPhotoRows" class="d-flex flex-column gap-2">
+                        <div class="row g-2 align-items-center">
+                            <div class="col-6"><input type="text" name="photo_player_names[]" class="form-control form-control-sm" placeholder="Player Name (e.g. Rohit)" maxlength="120"></div>
+                            <div class="col-6"><input type="file" name="player_photos[]" accept="image/png,image/jpeg,image/webp" class="form-control form-control-sm"></div>
+                        </div>
+                    </div>
+                    <div class="form-text small mt-1">Phone camera photos are auto-cropped &amp; compressed to 400&times;400 WebP/JPEG.</div>
+                </div>
+
                 <div>
-                    <label class="form-label small fw-semibold" for="rtPlayers">Squad Player Names (one per line)</label>
-                    <textarea id="rtPlayers" name="players_list" rows="5" class="form-control" placeholder="Rohit Sharma&#10;Virat Patel&#10;Arjun Verma..."></textarea>
+                    <label class="form-label small fw-semibold" for="rtPlayers">Additional Squad Names (one per line, optional)</label>
+                    <textarea id="rtPlayers" name="players_list" rows="3" class="form-control" placeholder="Virat Patel&#10;Arjun Verma..."></textarea>
                 </div>
                 <div>
                     <label class="form-label small fw-semibold" for="rtPayRef">UPI / Payment Transaction Ref (optional)</label>
@@ -69,3 +96,35 @@ $remaining = max(0, (int) $link['max_submissions'] - (int) $link['submissions_co
         </div>
     </div>
 </div>
+<script>
+(function () {
+  'use strict';
+  var li = document.getElementById('rtLogoInput');
+  var lp = document.getElementById('rtLogoPrev');
+  var ph = document.getElementById('rtLogoPh');
+  if (li && lp) {
+    li.addEventListener('change', function () {
+      var f = li.files && li.files[0];
+      if (!f || !f.type || f.type.indexOf('image/') !== 0 || f.type === 'image/svg+xml') return;
+      lp.src = URL.createObjectURL(f); lp.classList.remove('d-none'); if (ph) ph.classList.add('d-none');
+    });
+  }
+  var addBtn = document.getElementById('rtAddPlayerBtn');
+  var rows = document.getElementById('rtPhotoRows');
+  if (addBtn && rows) {
+    addBtn.addEventListener('click', function () {
+      if (rows.children.length >= 16) return;
+      var row = document.createElement('div');
+      row.className = 'row g-2 align-items-center';
+      var c1 = document.createElement('div'); c1.className = 'col-6';
+      var n = document.createElement('input'); n.type = 'text'; n.name = 'photo_player_names[]'; n.className = 'form-control form-control-sm'; n.placeholder = 'Player Name'; n.maxLength = 120;
+      c1.appendChild(n);
+      var c2 = document.createElement('div'); c2.className = 'col-6';
+      var f = document.createElement('input'); f.type = 'file'; f.name = 'player_photos[]'; f.accept = 'image/png,image/jpeg,image/webp'; f.className = 'form-control form-control-sm';
+      c2.appendChild(f);
+      row.appendChild(c1); row.appendChild(c2);
+      rows.appendChild(row);
+    });
+  }
+})();
+</script>

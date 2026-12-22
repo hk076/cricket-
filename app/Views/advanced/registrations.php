@@ -109,8 +109,28 @@ $csrf = \App\Core\Session::csrfToken();
                     <?php foreach ($submissions as $s): ?>
                         <tr>
                             <td>
-                                <div class="fw-bold"><?= e((string) $s['team_name']) ?> (<?= e((string) $s['short_name']) ?>)</div>
-                                <div class="text-muted"><?= e((string) $s['tournament_name']) ?><?= !empty($s['city']) ? ' · ' . e((string) $s['city']) : '' ?></div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <?php if (!empty($s['team_logo_path'])): ?>
+                                        <img src="<?= e((string) $s['team_logo_path']) ?>" alt="" class="rounded-circle border flex-shrink-0" style="width:36px;height:36px;object-fit:cover;">
+                                    <?php endif; ?>
+                                    <div>
+                                        <div class="fw-bold"><?= e((string) $s['team_name']) ?> (<?= e((string) $s['short_name']) ?>)</div>
+                                        <div class="text-muted"><?= e((string) $s['tournament_name']) ?><?= !empty($s['city']) ? ' · ' . e((string) $s['city']) : '' ?></div>
+                                    </div>
+                                </div>
+                                <?php
+                                $pPhotos = json_decode((string) ($s['player_photos_json'] ?? '[]'), true);
+                                if (is_array($pPhotos) && $pPhotos !== []):
+                                ?>
+                                    <div class="d-flex flex-wrap gap-1 mt-1">
+                                        <?php foreach ($pPhotos as $pp): if (!is_array($pp)) continue; ?>
+                                            <span class="badge bg-light text-dark border d-inline-flex align-items-center gap-1" style="font-size:0.65rem;">
+                                                <?php if (!empty($pp['photo'])): ?><img src="<?= e((string) $pp['photo']) ?>" alt="" class="rounded-circle" style="width:16px;height:16px;object-fit:cover;"><?php endif; ?>
+                                                <?= e((string) ($pp['name'] ?? '')) ?>
+                                            </span>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
                             </td>
                             <td>
                                 <div><?= e((string) $s['captain_name']) ?></div>

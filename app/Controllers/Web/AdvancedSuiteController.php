@@ -295,12 +295,57 @@ final class AdvancedSuiteController
         $players = array_values(array_filter(array_map('trim', preg_split('/\r?\n/', $playersRaw) ?: [])));
         $players = array_slice($players, 0, 20);
 
+        // Optional Team Logo self-upload (auto-cropped 400x400 WebP/JPEG via PHP GD)
+        $teamLogoPath = null;
+        if (isset($_FILES['team_logo']) && is_array($_FILES['team_logo']) && (int) ($_FILES['team_logo']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+            $tlUp = \App\Services\MediaUploadHelper::uploadPublicSquareImage($_FILES['team_logo'], 'team-reg', 'treg', 400);
+            if ($tlUp['ok']) {
+                $teamLogoPath = (string) $tlUp['public_path'];
+            }
+        }
+
+        // Optional individual player photo rows (name + selfie/photo)
+        $playerPhotos = [];
+        $pNames = is_array($request->body['photo_player_names'] ?? null) ? $request->body['photo_player_names'] : [];
+        if (isset($_FILES['player_photos']) && is_array($_FILES['player_photos']['name'] ?? null)) {
+            $count = min(16, count($_FILES['player_photos']['name']));
+            for ($i = 0; $i < $count; $i++) {
+                $pName = mb_substr(trim((string) ($pNames[$i] ?? '')), 0, 120);
+                $err = (int) ($_FILES['player_photos']['error'][$i] ?? UPLOAD_ERR_NO_FILE);
+                if ($pName === '' && $err !== UPLOAD_ERR_OK) {
+                    continue;
+                }
+                $photoUrl = null;
+                if ($err === UPLOAD_ERR_OK) {
+                    $singleFile = [
+                        'name'     => (string) ($_FILES['player_photos']['name'][$i] ?? ''),
+                        'type'     => (string) ($_FILES['player_photos']['type'][$i] ?? ''),
+                        'tmp_name' => (string) ($_FILES['player_photos']['tmp_name'][$i] ?? ''),
+                        'error'    => $err,
+                        'size'     => (int) ($_FILES['player_photos']['size'][$i] ?? 0),
+                    ];
+                    $up = \App\Services\MediaUploadHelper::uploadPublicSquareImage($singleFile, 'player-reg', 'preg', 400);
+                    if ($up['ok']) {
+                        $photoUrl = (string) $up['public_path'];
+                    }
+                }
+                if ($pName !== '' || $photoUrl !== null) {
+                    $label = $pName !== '' ? $pName : ('Player ' . ($i + 1));
+                    $playerPhotos[] = ['name' => $label, 'photo' => $photoUrl];
+                    if ($pName !== '' && !in_array($pName, $players, true)) {
+                        $players[] = $pName;
+                    }
+                }
+            }
+        }
+        $players = array_slice($players, 0, 25);
+
         $pdo = Database::connection();
         $pdo->prepare(
             'INSERT INTO team_registration_submissions
-                (uuid, organization_id, tournament_id, registration_link_id, team_name, short_name, city,
-                 captain_name, captain_phone, players_json, payment_status, payment_ref, status)
-             VALUES (:uuid, :org_id, :tourn_id, :link_id, :tname, :short, :city, :cname, :cphone, :pjson, :pstatus, :pref, \'pending\')'
+                (uuid, organization_id, tournament_id, registration_link_id, team_name, short_name, team_logo_path, city,
+                 captain_name, captain_phone, players_json, player_photos_json, payment_status, payment_ref, status)
+             VALUES (:uuid, :org_id, :tourn_id, :link_id, :tname, :short, :tlogo, :city, :cname, :cphone, :pjson, :ppjson, :pstatus, :pref, \'pending\')'
         )->execute([
             ':uuid'     => self::uuidV4(),
             ':org_id'   => (int) $link['organization_id'],
@@ -308,10 +353,12 @@ final class AdvancedSuiteController
             ':link_id'  => (int) $link['id'],
             ':tname'    => $teamName,
             ':short'    => $short,
+            ':tlogo'    => $teamLogoPath,
             ':city'     => $city !== '' ? $city : null,
             ':cname'    => $capName,
             ':cphone'   => $capPhone,
             ':pjson'    => json_encode($players, JSON_UNESCAPED_UNICODE) ?: '[]',
+            ':ppjson'   => json_encode($playerPhotos, JSON_UNESCAPED_UNICODE) ?: '[]',
             ':pstatus'  => $payRef !== '' ? 'paid' : 'pending',
             ':pref'     => $payRef !== '' ? $payRef : null,
         ]);
@@ -319,7 +366,7 @@ final class AdvancedSuiteController
         $pdo->prepare('UPDATE team_registration_links SET submissions_count = submissions_count + 1 WHERE id = :id')
             ->execute([':id' => (int) $link['id']]);
 
-        Session::flash('success', 'Team registration submitted! Organizer will review and approve soon.');
+        Session::flash('success', 'Team registration submitted with photos! Organizer will review and approve soon.');
         return Response::redirect('/register-team/' . rawurlencode($code));
     }
 

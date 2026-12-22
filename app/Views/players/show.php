@@ -49,7 +49,7 @@ $pUuid = (string) $player['uuid'];
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-3 border-top">
             <form method="post" action="/players/<?= e($pUuid) ?>/photo" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2 m-0">
                 <input type="hidden" name="_csrf_token" value="<?= e($csrf) ?>">
-                <span class="small fw-semibold">Update Photo (PNG/JPEG/WebP, max 2 MB):</span>
+                <span class="small fw-semibold">Update Photo (PNG/JPEG/WebP, max 8 MB &middot; auto 400&times;400):</span>
                 <input type="file" id="plShowPhotoInput" name="photo" accept="image/png,image/jpeg,image/webp" required class="form-control form-control-sm" style="max-width:260px;">
                 <button type="submit" class="btn hk-btn-primary btn-sm">Upload Photo</button>
             </form>

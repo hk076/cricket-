@@ -359,20 +359,59 @@ final class Phase15Controller
         $name = trim((string) ($request->body['player_name'] ?? ''));
         $role = trim((string) ($request->body['role_label'] ?? 'All-Rounder'));
         $base = max(500, (float) ($request->body['base_price'] ?? 5000));
+        $photoPath = null;
+        if (isset($_FILES['photo']) && is_array($_FILES['photo']) && (int) ($_FILES['photo']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+            $up = \App\Services\MediaUploadHelper::uploadPublicSquareImage($_FILES['photo'], 'auction-photos', 'auc', 400);
+            if ($up['ok']) {
+                $photoPath = (string) $up['public_path'];
+            }
+        }
         if ($name !== '') {
             Database::connection()->prepare(
-                'INSERT INTO auction_players (auction_id, organization_id, player_name, role_label, base_price, status, sort_order)
-                 VALUES (:aid, :org_id, :name, :role, :base, "pending", :ord)'
+                'INSERT INTO auction_players (auction_id, organization_id, player_name, role_label, photo_path, base_price, status, sort_order)
+                 VALUES (:aid, :org_id, :name, :role, :photo, :base, "pending", :ord)'
             )->execute([
                 ':aid'    => (int) $bundle['auction']['id'],
                 ':org_id' => $orgId,
                 ':name'   => mb_substr($name, 0, 140),
                 ':role'   => mb_substr($role, 0, 50),
+                ':photo'  => $photoPath,
                 ':base'   => $base,
                 ':ord'    => count($bundle['players']) + 1,
             ]);
-            Session::flash('success', 'Player added to auction pool.');
+            Session::flash('success', 'Player added to auction pool' . ($photoPath ? ' with photo!' : '.'));
         }
+        return Response::redirect('/auction?auction=' . urlencode($uuid));
+    }
+
+    public function uploadAuctionPlayerPhoto(Request $request): Response
+    {
+        $orgId = $this->orgId();
+        $uuid = (string) $request->param('uuid', '');
+        $playerId = (int) $request->param('playerId', 0);
+        $bundle = $this->repo->getAuctionBundleByUuid($orgId, $uuid);
+        if ($bundle === null || $playerId <= 0) {
+            return Response::redirect('/auction');
+        }
+        $up = \App\Services\MediaUploadHelper::uploadPublicSquareImage(
+            is_array($_FILES['photo'] ?? null) ? $_FILES['photo'] : [],
+            'auction-photos',
+            'auc-' . $playerId,
+            400
+        );
+        if (!$up['ok']) {
+            Session::flash('error', $up['message']);
+            return Response::redirect('/auction?auction=' . urlencode($uuid));
+        }
+        Database::connection()->prepare(
+            'UPDATE auction_players SET photo_path = :photo WHERE id = :pid AND auction_id = :aid AND organization_id = :org_id'
+        )->execute([
+            ':photo'  => (string) $up['public_path'],
+            ':pid'    => $playerId,
+            ':aid'    => (int) $bundle['auction']['id'],
+            ':org_id' => $orgId,
+        ]);
+        Session::flash('success', 'Auction player photo updated (auto-cropped 400×400)!');
         return Response::redirect('/auction?auction=' . urlencode($uuid));
     }
 

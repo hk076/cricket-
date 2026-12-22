@@ -36,7 +36,7 @@ $err = static fn (string $f): string => isset($errors[$f][0]) ? (string) $errors
             <?php endif; ?>
         </div>
         <div class="flex-grow-1">
-            <label for="plPhotoInput" class="form-label small fw-bold mb-1">Player Photo (Optional &middot; PNG, JPEG, WebP &middot; Max 2 MB)</label>
+            <label for="plPhotoInput" class="form-label small fw-bold mb-1">Player Photo (Optional &middot; PNG, JPEG, WebP &middot; Max 8 MB &middot; Auto-Crop 400&times;400)</label>
             <input type="file" id="plPhotoInput" name="photo" accept="image/png,image/jpeg,image/webp" class="form-control form-control-sm" style="max-width:340px;">
             <div class="form-text small">Upload a clear face/jersey photo — it appears on the Digital QR Card, MVP Leaderboard, Compare &amp; Public Profile.</div>
         </div>

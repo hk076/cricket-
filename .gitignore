@@ -9,3 +9,4 @@ coverage/
 config/env.php
 storage/logs/*.log
 storage/cache/
+storage/backups/*.sql*

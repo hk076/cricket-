@@ -278,7 +278,7 @@ final class PlayerService
             'player-photos',
             'player_photo',
             'player-' . $player['id'],
-            2 * 1024 * 1024
+            8 * 1024 * 1024
         );
         if (!$uploaded['ok']) {
             return $uploaded;
