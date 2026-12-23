@@ -37,9 +37,10 @@ $partialsDir = APP_PATH . '/Views/partials';
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
     <link href="/assets/css/theme.css" rel="stylesheet">
-    <link href="/assets/css/theme-3d.css?v=3" rel="stylesheet">
+    <link href="/assets/css/theme-3d.css?v=4" rel="stylesheet">
     <link href="/assets/css/theme-pro.css?v=5" rel="stylesheet">
     <link href="/assets/css/theme-phase15.css?v=2" rel="stylesheet">
+    <link href="/assets/css/hk-mobile.css?v=1" rel="stylesheet">
 </head>
 <body class="hk-dashboard-body">
     <div class="hk-app-shell">
@@ -105,6 +106,6 @@ $partialsDir = APP_PATH . '/Views/partials';
     <script src="/assets/js/advanced-tools.js?v=4" defer></script>
     <script src="/assets/js/phase15-tools.js?v=1" defer></script>
     <script src="/assets/js/pwa.js?v=5" defer></script>
-    <script src="/assets/js/dashboard.js" defer></script>
+    <script src="/assets/js/dashboard.js?v=2" defer></script>
 </body>
 </html>

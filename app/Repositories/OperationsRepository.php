@@ -133,7 +133,7 @@ final class OperationsRepository
     public function exportPlayersRows(int $organizationId): array
     {
         $stmt = Database::connection()->prepare(
-            "SELECT full_name, display_name, jersey_number, playing_role, batting_style, bowling_style, city, status
+            "SELECT full_name, display_name, jersey_number, player_role AS playing_role, batting_style, bowling_style, city, status
              FROM players
              WHERE organization_id = :org_id
              ORDER BY full_name ASC

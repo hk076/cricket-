@@ -106,12 +106,12 @@ $isLiveState = in_array((string) $m['status'], ['live', 'innings_break', 'super_
                     <div class="small fw-semibold hk-brand-accent mt-1" id="mc-equation">
                         <?php if (!empty($m['result_summary'])): ?>
                             <?= e((string) $m['result_summary']) ?>
-                        <?php elseif ($live['target_runs'] !== null): ?>
+                        <?php elseif ($live['target_runs'] !== null && $live['runs_needed'] !== null): ?>
                             Target <?= (int) $live['target_runs'] ?> &middot; Need <?= (int) $live['runs_needed'] ?> runs from <?= (int) $live['balls_remaining'] ?> balls
                         <?php elseif (!empty($live['has_innings'])): ?>
                             Innings in progress
                         <?php elseif (!empty($m['scheduled_at_utc'])): ?>
-                            Scheduled: <?= e(substr((string) $m['scheduled_at_utc'], 0, 16)) ?> UTC
+                            Scheduled: <?= e(utc_to_local((string) $m['scheduled_at_utc'])) ?>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -489,5 +489,5 @@ $isLiveState = in_array((string) $m['status'], ['live', 'innings_break', 'super_
     <?php endif; ?>
 </div>
 
-<script src="/assets/js/public_live.js" defer></script>
+<script src="/assets/js/public_live.js?v=2" defer></script>
 <script src="/assets/js/phase16-pro.js?v=1" defer></script>

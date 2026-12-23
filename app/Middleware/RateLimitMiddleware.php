@@ -47,6 +47,15 @@ final class RateLimitMiddleware
             }
 
             if ((int) $row['request_count'] >= $max) {
+                if (!$request->expectsJson()) {
+                    return Response::errorPage(
+                        429,
+                        'Too many attempts. Please wait ' . max(1, (int) ceil($window / 60)) . ' minute(s) and try again.',
+                        $request,
+                        null,
+                        ['Retry-After' => (string) $window],
+                    );
+                }
                 return Response::json(
                     success: false,
                     message: 'Too many requests. Please slow down.',

@@ -25,7 +25,7 @@ $statusPill = match ((string) $match['status']) {
     'completed'                           => 'hk-status-completed',
     default                               => 'hk-status-other',
 };
-$scheduledLocal = !empty($match['scheduled_at_utc']) ? str_replace(' ', 'T', substr((string) $match['scheduled_at_utc'], 0, 16)) : '';
+$scheduledLocal = utc_to_input($match['scheduled_at_utc'] ?? null);
 
 $buildSelectionMap = static function (array $rows): array {
     $map = ['xi' => [], 'sub' => [], 'c' => '', 'vc' => '', 'wk' => ''];
@@ -39,8 +39,29 @@ $buildSelectionMap = static function (array $rows): array {
     }
     return $map;
 };
-$selA = $buildSelectionMap($teamAPlayers);
-$selB = $buildSelectionMap($teamBPlayers);
+/**
+ * When no Playing XI has been saved yet, pre-fill from the team squad:
+ * captain / vice-captain / keeper radios from the squad roles, and those
+ * players pre-ticked in the XI (the whole squad when it has 11 or fewer).
+ */
+$withSquadDefaults = static function (array $sel, array $saved, array $squad): array {
+    if ($saved !== [] || $squad === []) {
+        return $sel;
+    }
+    $tickAll = count($squad) <= 11;
+    foreach ($squad as $pl) {
+        $pu = (string) $pl['player_uuid'];
+        if (!empty($pl['is_captain']) && $sel['c'] === '') $sel['c'] = $pu;
+        if (!empty($pl['is_vice_captain']) && $sel['vc'] === '') $sel['vc'] = $pu;
+        if (!empty($pl['is_wicket_keeper']) && $sel['wk'] === '') $sel['wk'] = $pu;
+        if ($tickAll || !empty($pl['is_captain']) || !empty($pl['is_vice_captain']) || !empty($pl['is_wicket_keeper'])) {
+            $sel['xi'][$pu] = true;
+        }
+    }
+    return $sel;
+};
+$selA = $withSquadDefaults($buildSelectionMap($teamAPlayers), $teamAPlayers, $teamASquad ?? []);
+$selB = $withSquadDefaults($buildSelectionMap($teamBPlayers), $teamBPlayers, $teamBSquad ?? []);
 ?>
 <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-4">
     <div>
@@ -58,7 +79,7 @@ $selB = $buildSelectionMap($teamBPlayers);
             <span class="hk-status-pill <?= $statusPill ?>"><?= e($statuses[(string) $match['status']] ?? ucwords(str_replace('_', ' ', (string) $match['status']))) ?></span>
             <span><?= (int) $match['overs_per_innings'] ?> overs (<?= (int) $match['max_legal_balls_per_innings'] ?> legal balls)</span>
             <span>&middot; Venue: <strong><?= e((string) ($match['venue_name'] ?: 'TBD')) ?></strong></span>
-            <span>&middot; Kickoff (UTC): <strong class="hk-mono"><?= !empty($match['scheduled_at_utc']) ? e(substr((string) $match['scheduled_at_utc'], 0, 16)) : 'TBD' ?></strong></span>
+            <span>&middot; Kickoff: <strong class="hk-mono"><?= e(utc_to_local($match['scheduled_at_utc'] ?? null)) ?></strong></span>
         </div>
     </div>
     <div class="d-flex flex-wrap gap-2">

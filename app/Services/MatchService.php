@@ -111,20 +111,24 @@ final class MatchService
     }
 
     /**
-     * Parse datetime-local or SQL datetime string to UTC 'Y-m-d H:i:s'.
+     * Parse an organizer-entered date/time (wall clock in the display timezone,
+     * APP_TIMEZONE = Asia/Kolkata by default) into a UTC DATETIME string.
      */
-    public static function parseDateTimeToUtc(?string $raw): ?string
+    public static function parseDateTimeToUtc(?string $raw, ?\DateTimeZone $tz = null): ?string
     {
-        $val = trim((string) $raw);
+        $val = str_replace('T', ' ', trim((string) $raw));
         if ($val === '') {
             return null;
         }
-        $normalized = str_replace('T', ' ', $val);
-        $formats = ['Y-m-d H:i:s', 'Y-m-d H:i', 'Y-m-d'];
-        foreach ($formats as $fmt) {
-            $dt = \DateTimeImmutable::createFromFormat($fmt, $normalized, new \DateTimeZone('UTC'));
-            if ($dt instanceof \DateTimeImmutable) {
-                return $fmt === 'Y-m-d' ? $dt->format('Y-m-d 09:00:00') : $dt->format('Y-m-d H:i:s');
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $val)) {
+            $val .= ' 09:00';
+        }
+        $zone = $tz ?? app_tz();
+        foreach (['Y-m-d H:i:s', 'Y-m-d H:i'] as $fmt) {
+            $dt = \DateTimeImmutable::createFromFormat('!' . $fmt, $val, $zone);
+            $errs = \DateTimeImmutable::getLastErrors();
+            if ($dt instanceof \DateTimeImmutable && ($errs === false || ($errs['warning_count'] === 0 && $errs['error_count'] === 0))) {
+                return $dt->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
             }
         }
         return null;
@@ -878,7 +882,8 @@ final class MatchService
             $startTime,
             $perDay,
             $interval,
-            $venueIds
+            $venueIds,
+            app_tz()
         );
 
         $pdo = Database::connection();

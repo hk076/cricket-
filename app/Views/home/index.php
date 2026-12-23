@@ -225,7 +225,7 @@ $renderLogo = static function (?string $logoPath, string $shortName, string $col
                         <a href="/match/<?= e((string) $m['uuid']) ?>" class="list-group-item list-group-item-action px-0 py-2">
                             <div class="d-flex justify-content-between small text-muted mb-1">
                                 <span class="text-truncate"><?= e((string) $m['tournament_name']) ?></span>
-                                <span class="flex-shrink-0"><?= !empty($m['scheduled_at_utc']) ? e(substr((string) $m['scheduled_at_utc'], 0, 16) . ' UTC') : 'TBA' ?></span>
+                                <span class="flex-shrink-0"><?= e(utc_to_local($m['scheduled_at_utc'] ?? null, 'd M Y, h:i A', true, 'TBA')) ?></span>
                             </div>
                             <div class="fw-semibold small" style="color: var(--hk-primary);">
                                 <?= e((string) $m['team_a_name']) ?> <span class="hk-brand-accent">vs</span> <?= e((string) $m['team_b_name']) ?>

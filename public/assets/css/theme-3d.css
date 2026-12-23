@@ -722,7 +722,8 @@ body {
 @media (max-width: 991.98px) {
   .hk-admin-split { grid-template-columns: 1fr; }
   .hk-admin-visual { min-height: 220px; }
-  .hk-admin-visual-overlay { padding: 1.5rem; }
+  .hk-admin-visual-overlay { position: relative; inset: auto; padding: 1.5rem; }
+  .hk-admin-feature-grid { grid-template-columns: 1fr; }
   .hk-telemetry-card { display: none; }
 }
 

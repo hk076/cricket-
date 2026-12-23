@@ -39,7 +39,7 @@ $formatUtc = static function (?string $dt): string {
     if (!$dt) {
         return 'TBD';
     }
-    return substr(str_replace('T', ' ', $dt), 0, 16) . ' UTC';
+    return utc_to_local($dt);
 };
 ?>
 
@@ -70,6 +70,11 @@ $formatUtc = static function (?string $dt): string {
         </div>
     </div>
 </section>
+
+<?php if (!empty($guide)): ?>
+    <?php $guideCompact = ($guide['next'] ?? null) === null || (int) $guide['done'] >= 3; ?>
+    <?php require APP_PATH . '/Views/partials/setup-guide.php'; ?>
+<?php endif; ?>
 
 <!-- KPI Stat Cards -->
 <section class="row g-3 mb-4" aria-label="Organization metrics">
@@ -248,7 +253,7 @@ $formatUtc = static function (?string $dt): string {
                     <th>Match</th>
                     <th>Tournament</th>
                     <th>Venue</th>
-                    <th>Schedule (UTC)</th>
+                    <th>Schedule (<?= e(app_tz_label()) ?>)</th>
                     <th>Status</th>
                     <th>Result</th>
                 </tr>
@@ -329,7 +334,7 @@ $formatUtc = static function (?string $dt): string {
                         <th>Action</th>
                         <th>Entity</th>
                         <th>Actor</th>
-                        <th>Timestamp (UTC)</th>
+                        <th>Timestamp (<?= e(app_tz_label()) ?>)</th>
                     </tr>
                 </thead>
                 <tbody>

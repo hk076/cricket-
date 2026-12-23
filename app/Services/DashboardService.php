@@ -56,6 +56,7 @@ final class DashboardService
     {
         $items = [
             ['key' => 'dashboard',    'label' => 'Dashboard',             'href' => '/dashboard',                  'icon' => 'grid',     'perms' => ['org.profile.view']],
+            ['key' => 'setup',        'label' => 'Setup Guide / गाइड',     'href' => '/dashboard/setup',            'icon' => 'check',    'perms' => ['tournaments.manage', 'matches.manage']],
             ['key' => 'tournaments',  'label' => 'Tournaments',           'href' => '/tournaments',                  'icon' => 'trophy', 'perms' => ['tournaments.view']],
             ['key' => 'teams',        'label' => 'Teams',                 'href' => '/teams',                        'icon' => 'shield', 'perms' => ['teams.manage', 'tournaments.view']],
             ['key' => 'players',      'label' => 'Players',               'href' => '/players',                      'icon' => 'users',  'perms' => ['teams.manage', 'tournaments.view']],

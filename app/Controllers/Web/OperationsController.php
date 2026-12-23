@@ -114,7 +114,7 @@ final class OperationsController
 
             case 'audit-logs':
                 if (!TenantContext::hasPermission('audit.view')) {
-                    return new Response('403 Forbidden', 403, ['Content-Type' => 'text/plain; charset=UTF-8']);
+                    return Response::errorPage(403, 'You do not have permission to export this data.', $request);
                 }
                 $filename = 'audit-logs-report.csv';
                 $headers = ['Timestamp UTC', 'Action', 'Entity Type', 'Entity ID', 'Actor Name', 'Actor Email', 'IP Address'];
@@ -130,12 +130,12 @@ final class OperationsController
                 break;
 
             default:
-                return new Response('Unknown export type.', 404, ['Content-Type' => 'text/plain; charset=UTF-8']);
+                return Response::errorPage(404, 'Unknown export type.', $request);
         }
 
         $fp = fopen('php://temp', 'r+');
         if ($fp === false) {
-            return new Response('Unable to build CSV export.', 500, ['Content-Type' => 'text/plain; charset=UTF-8']);
+            return Response::errorPage(500, 'Unable to build CSV export. Please try again.', $request);
         }
         fputcsv($fp, $headers);
         foreach ($rows as $row) {

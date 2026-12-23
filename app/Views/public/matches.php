@@ -95,7 +95,7 @@ $actionUrl = match ($mode) {
                             <?php if (!empty($m['result_summary'])): ?>
                                 <div class="small text-success fw-semibold mb-2"><?= e((string) $m['result_summary']) ?></div>
                             <?php elseif (!empty($m['scheduled_at_utc'])): ?>
-                                <div class="small text-muted mb-2"><?= e(substr((string) $m['scheduled_at_utc'], 0, 16)) ?> UTC</div>
+                                <div class="small text-muted mb-2"><?= e(utc_to_local((string) $m['scheduled_at_utc'])) ?></div>
                             <?php endif; ?>
                         </div>
                         <div class="border-top pt-2 mt-2 d-flex justify-content-between align-items-center small">
@@ -116,5 +116,5 @@ $actionUrl = match ($mode) {
 
 <?php if ($mode === 'live'): ?>
     <div class="small text-muted text-end mt-3" id="hk-live-clock"></div>
-    <script src="/assets/js/public_live.js" defer></script>
+    <script src="/assets/js/public_live.js?v=2" defer></script>
 <?php endif; ?>

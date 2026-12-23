@@ -1,0 +1,80 @@
+/* HK Cricket — mobile usability layer + Super Admin console + Organizer guide.
+ * Loaded after the theme files. Keep rules additive and low-specificity. */
+
+/* ---------- Generic touch / mobile fixes ---------- */
+.hk-tap { min-height: 44px; }
+.hk-tap-check { min-height: 44px; display: flex; align-items: center; gap: .5rem; }
+.hk-tap-check .form-check-input { width: 2.6em; height: 1.4em; }
+
+body { overflow-x: clip; }
+img, svg, video, canvas { max-width: 100%; }
+.table-responsive { -webkit-overflow-scrolling: touch; }
+.text-break, td, dd { overflow-wrap: anywhere; }
+
+@media (max-width: 767.98px) {
+  /* 16px inputs stop iOS from zooming into fields */
+  .form-control, .form-select { font-size: 16px; min-height: 44px; }
+  .hk-dashboard-body .btn:not(.btn-close):not(.btn-sm),
+  .hk-sa-body .btn:not(.btn-close) { min-height: 44px; }
+  .hk-dashboard-body .btn-sm { min-height: 38px; padding-left: .7rem; padding-right: .7rem; }
+  .alert { font-size: .95rem; word-break: break-word; }
+  .hk-topbar { padding: .5rem .65rem; }
+  .hk-topbar .btn { font-size: .78rem; }
+  .hk-topbar .hk-admin-tag { display: none; }
+  .hk-topbar .hk-getapp-btn { display: none; }
+  .hk-dashboard-content { padding: .85rem .6rem 5rem; }
+  .hk-card { border-radius: .75rem; }
+  h1.h3, h1.h4 { font-size: 1.2rem; }
+  /* long tables scroll inside their card instead of pushing the page wide */
+  .hk-card > .table, .hk-card table.table { min-width: 0; }
+}
+
+/* Flash messages: stay visible above sticky bars */
+.alert { position: relative; z-index: 5; }
+
+/* ---------- Super Admin console ---------- */
+.hk-sa-body { background: #F4F5F8; padding-bottom: 0 !important; }
+.hk-sa-topbar { background: linear-gradient(90deg, #3B0A0A, #0B1F4D); color: #fff; position: sticky; top: 0; z-index: 30; padding-top: .5rem; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.hk-sa-brand { color: #fff; font-weight: 700; display: inline-flex; align-items: center; gap: .5rem; }
+.hk-sa-badge { background: #FFC107; color: #3B0A0A; font-weight: 800; font-size: .72rem; letter-spacing: .06em; padding: .3rem .55rem; border-radius: .35rem; }
+.hk-sa-nav { margin-top: .5rem; border-top: 1px solid rgba(255,255,255,.12); }
+.hk-sa-nav-inner { display: flex; gap: .35rem; overflow-x: auto; padding-top: .45rem; padding-bottom: .5rem; scrollbar-width: thin; }
+.hk-sa-chip { flex: 0 0 auto; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: .55rem .9rem; font-size: .86rem; min-height: 40px; display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
+.hk-sa-chip small { opacity: .7; font-size: .72rem; }
+.hk-sa-chip:hover { background: rgba(255,255,255,.1); color: #fff; }
+.hk-sa-chip.is-active { background: #FFC107; color: #3B0A0A; border-color: #FFC107; font-weight: 700; }
+.hk-sa-stat { display: flex; flex-direction: column; background: #fff; border: 1px solid #E2E8F0; border-radius: .75rem; padding: .9rem 1rem; height: 100%; color: #0B1F4D; min-height: 84px; }
+a.hk-sa-stat:hover { border-color: #0B1F4D; }
+.hk-sa-stat-num { font-size: 1.6rem; font-weight: 800; line-height: 1.1; }
+.hk-sa-stat-label { font-size: .85rem; color: #5C6B84; }
+.hk-sa-list { display: flex; flex-direction: column; gap: .6rem; }
+.hk-sa-row { background: #fff; border: 1px solid #E2E8F0; border-radius: .75rem; padding: .8rem 1rem; display: flex; gap: .75rem; align-items: center; justify-content: space-between; }
+.hk-sa-row-main { min-width: 0; flex: 1 1 auto; }
+.hk-sa-meta { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .35rem 0 0; font-size: .82rem; }
+.hk-sa-meta dt { font-weight: 500; color: #5C6B84; display: inline; }
+.hk-sa-meta dt::after { content: ': '; }
+.hk-sa-meta dd { display: inline; margin: 0; color: #10203E; }
+.hk-sa-row-actions { display: flex; gap: .4rem; flex: 0 0 auto; }
+.hk-sa-table td, .hk-sa-table th { white-space: nowrap; }
+@media (max-width: 767.98px) {
+  .hk-sa-row { flex-direction: column; align-items: stretch; }
+  .hk-sa-row-actions { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .hk-sa-row-actions form, .hk-sa-row-actions form .btn { width: 100%; }
+  .hk-sa-meta { flex-direction: column; gap: .1rem; }
+}
+
+/* ---------- Organizer guided setup ---------- */
+.hk-guide-steps { counter-reset: hkstep; display: grid; gap: .6rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .hk-guide-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .hk-guide-steps { grid-template-columns: repeat(3, 1fr); } }
+.hk-guide-step { display: flex; gap: .8rem; align-items: center; background: #fff; border: 2px solid #E2E8F0; border-radius: .9rem; padding: .85rem 1rem; text-decoration: none; color: #10203E; min-height: 76px; }
+.hk-guide-step:hover { border-color: #0B1F4D; color: #10203E; }
+.hk-guide-step .hk-guide-num { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; background: #EEF2F9; color: #0B1F4D; }
+.hk-guide-step.is-done { border-color: #198754; }
+.hk-guide-step.is-done .hk-guide-num { background: #198754; color: #fff; }
+.hk-guide-step.is-next { border-color: #FF7A00; box-shadow: 0 0 0 3px rgba(255,122,0,.18); }
+.hk-guide-step.is-next .hk-guide-num { background: #FF7A00; color: #fff; }
+.hk-guide-title { font-weight: 700; line-height: 1.2; }
+.hk-guide-title small { display: block; font-weight: 500; color: #5C6B84; font-size: .8rem; }
+.hk-guide-status { font-size: .78rem; color: #5C6B84; }
+.hk-guide-next { background: #FFF4E8; border: 1px solid #FFD2A8; border-radius: .9rem; padding: 1rem; }

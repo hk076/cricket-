@@ -10,7 +10,7 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'hk-cricket-static-v7';
+var CACHE_VERSION = 'hk-cricket-static-v8';
 var OFFLINE_URL = '/offline.html';
 
 var STATIC_PRECACHE = [

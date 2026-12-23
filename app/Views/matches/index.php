@@ -88,7 +88,7 @@ $statusPillClass = static function (string $st): string {
                         <th>#</th>
                         <th>Match</th>
                         <th>Tournament / Stage</th>
-                        <th>Schedule (UTC)</th>
+                        <th>Schedule (<?= e(app_tz_label()) ?>)</th>
                         <th>Venue</th>
                         <th>Overs</th>
                         <th>Status</th>
@@ -112,7 +112,7 @@ $statusPillClass = static function (string $st): string {
                                     <?php if (!empty($m['group_name'])): ?>&middot; <?= e((string) $m['group_name']) ?><?php endif; ?>
                                 </div>
                             </td>
-                            <td class="small hk-mono"><?= !empty($m['scheduled_at_utc']) ? e(substr((string) $m['scheduled_at_utc'], 0, 16)) : 'TBD' ?></td>
+                            <td class="small hk-mono"><?= e(utc_to_local($m['scheduled_at_utc'] ?? null)) ?></td>
                             <td class="small"><?= e((string) ($m['venue_name'] ?: 'TBD')) ?></td>
                             <td class="small"><?= (int) $m['overs_per_innings'] ?> ov</td>
                             <td>

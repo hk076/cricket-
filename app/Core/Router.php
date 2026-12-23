@@ -102,12 +102,12 @@ final class Router
             if ($request->expectsJson()) {
                 return Response::json(false, 'Method not allowed.', null, [], 405, ['allowed' => array_values(array_unique($allowedMethods))]);
             }
-            return new Response('405 Method Not Allowed', 405, ['Content-Type' => 'text/plain; charset=UTF-8']);
+            return Response::errorPage(405, 'This page does not accept that kind of request.', $request);
         }
 
         if ($request->expectsJson()) {
             return Response::json(false, 'Endpoint not found.', null, [], 404);
         }
-        return new Response('404 Not Found', 404, ['Content-Type' => 'text/plain; charset=UTF-8']);
+        return Response::errorPage(404, 'The page you are looking for does not exist or has moved.', $request);
     }
 }

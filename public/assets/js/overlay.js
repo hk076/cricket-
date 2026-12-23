@@ -65,7 +65,7 @@
       if (eq) {
         if (data.result_summary) {
           eq.textContent = data.result_summary;
-        } else if (live.target_runs !== null && live.target_runs !== undefined) {
+        } else if (live.target_runs !== null && live.target_runs !== undefined && live.runs_needed !== null && live.runs_needed !== undefined) {
           eq.textContent = 'NEED ' + (live.runs_needed || 0) + ' (' + (live.balls_remaining || 0) + 'B)';
         } else {
           eq.textContent = data.status_label || 'LIVE';

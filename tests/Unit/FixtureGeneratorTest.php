@@ -87,5 +87,11 @@ assertSame(20, MatchService::resolveBattingFirstTeamId(10, 20, 10, 'bowl'), 'Win
 assertSame(null, MatchService::resolveBattingFirstTeamId(10, 20, 99, 'bat'), 'Non-participating team rejected for toss winner');
 
 // 10. UTC DateTime parsing
-assertSame('2026-06-15 14:30:00', MatchService::parseDateTimeToUtc('2026-06-15T14:30'), 'datetime-local parses to UTC SQL format');
+assertSame('2026-06-15 14:30:00', MatchService::parseDateTimeToUtc('2026-06-15T14:30', new DateTimeZone('UTC')), 'datetime-local parses to UTC SQL format');
+assertSame('2026-06-15 09:00:00', MatchService::parseDateTimeToUtc('2026-06-15T14:30', new DateTimeZone('Asia/Kolkata')), 'IST 14:30 input stored as 09:00 UTC');
+assertSame('2026-06-15T14:30', utc_to_input('2026-06-15 09:00:00'), 'UTC prefill converts back to IST for datetime-local');
+assertSame('15 Jun 2026, 02:30 PM IST', utc_to_local('2026-06-15 09:00:00'), 'UTC displays as IST');
+$istSched = FixtureGenerator::assignSchedule(array_slice($league4['matches'], 0, 1), '2026-05-10', '09:30', 2, 1, [], new DateTimeZone('Asia/Kolkata'));
+assertSame('2026-05-10 04:00:00', $istSched[0]['scheduled_at_utc'], 'Fixture slot 09:30 IST stored as 04:00 UTC');
+assertSame(null, MatchService::parseDateTimeToUtc('2026-02-30 10:00'), 'Impossible date rejected');
 assertSame(null, MatchService::parseDateTimeToUtc('not-a-date'), 'Invalid datetime returns null');

@@ -50,7 +50,7 @@ $iconPaths = [
         <div class="border-top border-light border-opacity-10 my-2"></div>
         <a href="/platform/admin" class="hk-sidebar-link">
             <svg class="hk-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?= $iconPaths['shield'] ?></svg>
-            <span class="hk-brand-accent fw-semibold">Platform Admin</span>
+            <span class="hk-brand-accent fw-semibold">Super Admin Console</span>
         </a>
     <?php endif; ?>
 </nav>

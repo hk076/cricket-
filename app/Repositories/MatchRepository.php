@@ -48,12 +48,13 @@ final class MatchRepository
             $params[':status'] = (string) $filters['status'];
         }
         if (!empty($filters['date_from'])) {
-            $where[] = 'DATE(m.scheduled_at_utc) >= :date_from';
-            $params[':date_from'] = (string) $filters['date_from'];
+            $where[] = 'm.scheduled_at_utc >= :date_from';
+            $params[':date_from'] = local_to_utc((string) $filters['date_from'], '00:00') ?? (string) $filters['date_from'];
         }
         if (!empty($filters['date_to'])) {
-            $where[] = 'DATE(m.scheduled_at_utc) <= :date_to';
-            $params[':date_to'] = (string) $filters['date_to'];
+            $where[] = 'm.scheduled_at_utc <= :date_to';
+            $toUtc = local_to_utc((string) $filters['date_to'], '23:59');
+            $params[':date_to'] = $toUtc !== null ? substr($toUtc, 0, 17) . '59' : (string) $filters['date_to'] . ' 23:59:59';
         }
 
         $search = trim((string) ($filters['search'] ?? ''));

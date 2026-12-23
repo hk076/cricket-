@@ -49,7 +49,7 @@ $csrf = \App\Core\Session::csrfToken();
                     <th>Members</th>
                     <th>Timezone</th>
                     <th>Status</th>
-                    <th>Created (UTC)</th>
+                    <th>Created (<?= e(app_tz_label()) ?>)</th>
                 </tr>
             </thead>
             <tbody>
@@ -74,7 +74,7 @@ $csrf = \App\Core\Session::csrfToken();
                                     <button type="submit" class="btn btn-outline-primary btn-sm">Save</button>
                                 </form>
                             </td>
-                            <td><?= e((string) $org['created_at']) ?></td>
+                            <td><?= e(utc_to_local((string) $org['created_at'], 'd M Y, h:i A', false)) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 <?php endif; ?>
@@ -89,7 +89,7 @@ $csrf = \App\Core\Session::csrfToken();
         <table class="table hk-table table-bordered align-middle mb-0 small">
             <thead>
                 <tr>
-                    <th>Timestamp (UTC)</th>
+                    <th>Timestamp (<?= e(app_tz_label()) ?>)</th>
                     <th>Action</th>
                     <th>Organization</th>
                     <th>Actor</th>
@@ -102,7 +102,7 @@ $csrf = \App\Core\Session::csrfToken();
                 <?php else: ?>
                     <?php foreach ($auditLogs as $log): ?>
                         <tr>
-                            <td><?= e((string) $log['created_at']) ?></td>
+                            <td><?= e(utc_to_local((string) $log['created_at'], 'd M Y, h:i A', false)) ?></td>
                             <td class="hk-mono"><?= e((string) $log['action']) ?></td>
                             <td><?= e((string) ($log['organization_name'] ?? 'Platform')) ?></td>
                             <td><?= e((string) ($log['actor_email'] ?? 'System')) ?></td>

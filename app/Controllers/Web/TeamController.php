@@ -124,6 +124,14 @@ final class TeamController
         $csvImportErrors = Session::get('_csv_import_errors');
         Session::forget('_csv_import_errors');
 
+        // Offer only tournaments this team has not joined yet.
+        $registeredTournaments = $this->teams->repository()->listRegisteredTournaments($orgId, $teamId);
+        $joinedTournamentUuids = array_flip(array_map(static fn (array $r): string => (string) $r['tournament_uuid'], $registeredTournaments));
+        $availableTournaments = array_values(array_filter(
+            $this->teams->repository()->listAvailableTournaments($orgId),
+            static fn (array $t): bool => !isset($joinedTournamentUuids[(string) $t['uuid']])
+        ));
+
         return Response::view('teams/show', [
             'title'                => $team['name'] . ' — HK Cricket SaaS',
             'activeNav'            => 'teams',
@@ -132,8 +140,8 @@ final class TeamController
             'activeSquad'          => $activeSquad,
             'historySquad'         => $historySquad,
             'allPlayers'           => $this->players->repository()->listAllActive($orgId),
-            'registeredTournaments'=> $this->teams->repository()->listRegisteredTournaments($orgId, $teamId),
-            'availableTournaments' => $this->teams->repository()->listAvailableTournaments($orgId),
+            'registeredTournaments'=> $registeredTournaments,
+            'availableTournaments' => $availableTournaments,
             'canManage'            => TenantContext::hasPermission('teams.manage'),
             'csvImportErrors'      => is_array($csvImportErrors) ? $csvImportErrors : [],
             'flash'                => Session::pullFlash(),

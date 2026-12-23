@@ -25,7 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
     <link href="/assets/css/theme.css" rel="stylesheet">
-    <link href="/assets/css/theme-3d.css?v=3" rel="stylesheet">
+    <link href="/assets/css/theme-3d.css?v=4" rel="stylesheet">
     <link href="/assets/css/theme-pro.css?v=5" rel="stylesheet">
 </head>
 <body class="hk-admin-auth-body">

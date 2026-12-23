@@ -73,7 +73,7 @@ $uuid = (string) $t['uuid'];
                             <?php if (!empty($m['result_summary'])): ?>
                                 <div class="small text-success"><?= e((string) $m['result_summary']) ?></div>
                             <?php elseif (!empty($m['scheduled_at_utc'])): ?>
-                                <div class="small text-muted"><?= e(substr((string) $m['scheduled_at_utc'], 0, 16)) ?> UTC</div>
+                                <div class="small text-muted"><?= e(utc_to_local((string) $m['scheduled_at_utc'])) ?></div>
                             <?php endif; ?>
                         </a>
                     <?php endforeach; ?>

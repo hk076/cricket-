@@ -91,6 +91,49 @@ final class Response
         );
     }
 
+    /**
+     * Styled HTML error page (layouts/main), or the API JSON envelope when the
+     * request expects JSON (/api/* or Accept: application/json).
+     *
+     * @param array<string, string> $headers
+     */
+    public static function errorPage(
+        int $statusCode,
+        string $message,
+        ?Request $request = null,
+        ?string $heading = null,
+        array $headers = [],
+    ): self {
+        if ($request !== null && $request->expectsJson()) {
+            return self::json(false, $message, null, [], $statusCode);
+        }
+
+        $defaults = [
+            400 => 'Bad Request',
+            401 => 'Sign-in Required',
+            403 => 'Access Denied',
+            404 => 'Page Not Found',
+            405 => 'Method Not Allowed',
+            419 => 'Page Expired',
+            429 => 'Too Many Requests',
+            500 => 'Something Went Wrong',
+        ];
+        $heading ??= $defaults[$statusCode] ?? 'Error';
+
+        if (!is_file(APP_PATH . '/Views/errors/page.php')) {
+            return new self($statusCode . ' ' . $heading . ' — ' . $message, $statusCode, array_merge(['Content-Type' => 'text/plain; charset=UTF-8'], $headers));
+        }
+
+        $page = self::view('errors/page', [
+            'title'      => $statusCode . ' · ' . $heading,
+            'statusCode' => $statusCode,
+            'heading'    => $heading,
+            'message'    => $message,
+        ], 'layouts/main', $statusCode);
+
+        return new self($page->content(), $statusCode, array_merge($page->headers(), ['Cache-Control' => 'no-store'], $headers));
+    }
+
     public static function redirect(string $url, int $statusCode = 302): self
     {
         return new self('', $statusCode, ['Location' => $url]);

@@ -112,10 +112,7 @@ final class StreamingController
         $token = (string) $request->param('token', '');
         $payload = $this->streaming->getOverlayPayload($token);
         if ($payload === null) {
-            return new Response('Overlay token is invalid, paused, or expired.', 404, [
-                'Content-Type' => 'text/plain; charset=UTF-8',
-                'Cache-Control'=> 'no-store',
-            ]);
+            return Response::errorPage(404, 'Overlay token is invalid, paused, or expired.', $request);
         }
 
         $bg = strtolower(trim((string) ($request->query['bg'] ?? 'transparent')));
