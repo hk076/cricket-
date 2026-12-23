@@ -122,17 +122,20 @@ final class MatchController
     public function calendar(Request $request): Response
     {
         $orgId = TenantContext::requireOrganizationId();
-        $monthRaw = trim((string) ($request->query['month'] ?? gmdate('Y-m')));
+        $nowLocalMonth = (new \DateTimeImmutable('now', app_tz()))->format('Y-m');
+        $monthRaw = trim((string) ($request->query['month'] ?? $nowLocalMonth));
         if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $monthRaw)) {
-            $monthRaw = gmdate('Y-m');
+            $monthRaw = $nowLocalMonth;
         }
 
-        $firstDay = \DateTimeImmutable::createFromFormat('Y-m-d', $monthRaw . '-01', new \DateTimeZone('UTC'))
-            ?: new \DateTimeImmutable('first day of this month', new \DateTimeZone('UTC'));
+        // Calendar days are display-timezone (IST) days; query the matching UTC window.
+        $firstDay = \DateTimeImmutable::createFromFormat('!Y-m-d', $monthRaw . '-01', app_tz())
+            ?: new \DateTimeImmutable('first day of this month 00:00', app_tz());
         $daysInMonth = (int) $firstDay->format('t');
         $startWeekday = (int) $firstDay->format('w'); // 0 = Sun
-        $monthStartUtc = $firstDay->format('Y-m-d 00:00:00');
-        $monthEndUtc = $firstDay->format('Y-m-t 23:59:59');
+        $utc = new \DateTimeZone('UTC');
+        $monthStartUtc = $firstDay->setTimezone($utc)->format('Y-m-d H:i:s');
+        $monthEndUtc = $firstDay->modify('+1 month')->modify('-1 second')->setTimezone($utc)->format('Y-m-d H:i:s');
 
         $tournUuid = trim((string) ($request->query['tournament'] ?? ''));
         $tournId = null;
@@ -148,7 +151,7 @@ final class MatchController
         $rows = $this->matches->repository()->listByMonth($orgId, $monthStartUtc, $monthEndUtc, $tournId);
         $byDay = [];
         foreach ($rows as $r) {
-            $dayKey = substr((string) $r['scheduled_at_utc'], 0, 10);
+            $dayKey = utc_to_local((string) $r['scheduled_at_utc'], 'Y-m-d', false, '');
             $byDay[$dayKey][] = $r;
         }
 
@@ -295,7 +298,7 @@ final class MatchController
         }
 
         if (!empty($match['scheduled_at_utc'])) {
-            $match['scheduled_at'] = str_replace(' ', 'T', substr((string) $match['scheduled_at_utc'], 0, 16));
+            $match['scheduled_at'] = utc_to_input((string) $match['scheduled_at_utc']);
         }
 
         return Response::view('matches/form', [

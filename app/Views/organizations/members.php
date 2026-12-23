@@ -115,7 +115,7 @@ $safeInviteUrl = ($devInviteUrl !== null && preg_match('#^https?://#i', $devInvi
                     <tr>
                         <th>Email</th>
                         <th>Role</th>
-                        <th>Expires (UTC)</th>
+                        <th>Expires (<?= e(app_tz_label()) ?>)</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -123,7 +123,7 @@ $safeInviteUrl = ($devInviteUrl !== null && preg_match('#^https?://#i', $devInvi
                         <tr>
                             <td><?= e((string) $inv['email']) ?></td>
                             <td><?= e((string) $inv['role_name']) ?></td>
-                            <td><?= e((string) $inv['expires_at']) ?></td>
+                            <td><?= e(utc_to_local((string) $inv['expires_at'], 'd M Y, h:i A', false)) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

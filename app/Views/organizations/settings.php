@@ -116,7 +116,7 @@ $safeLogo = ($logoPath !== '' && str_starts_with($logoPath, '/uploads/org-logos/
             <table class="table hk-table table-bordered align-middle mb-0 small">
                 <thead>
                     <tr>
-                        <th>Timestamp (UTC)</th>
+                        <th>Timestamp (<?= e(app_tz_label()) ?>)</th>
                         <th>Action</th>
                         <th>Actor</th>
                         <th>IP</th>
@@ -125,7 +125,7 @@ $safeLogo = ($logoPath !== '' && str_starts_with($logoPath, '/uploads/org-logos/
                 <tbody>
                     <?php foreach ($auditLogs as $log): ?>
                         <tr>
-                            <td><?= e((string) $log['created_at']) ?></td>
+                            <td><?= e(utc_to_local((string) $log['created_at'], 'd M Y, h:i A', false)) ?></td>
                             <td class="hk-mono"><?= e((string) $log['action']) ?></td>
                             <td><?= e((string) ($log['actor_email'] ?? 'System')) ?></td>
                             <td class="hk-mono"><?= e((string) ($log['ip_address'] ?? '-')) ?></td>

@@ -71,7 +71,7 @@ $metaJson = json_encode($tournaments, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SL
             </div>
 
             <div class="col-6 col-md-3">
-                <label for="fxStart" class="form-label small fw-semibold">Start Date (UTC)</label>
+                <label for="fxStart" class="form-label small fw-semibold">Start Date (<?= e(app_tz_label()) ?>)</label>
                 <input type="date" id="fxStart" name="start_date" class="form-control form-control-sm">
             </div>
             <div class="col-6 col-md-2">
@@ -158,7 +158,7 @@ $metaJson = json_encode($tournaments, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SL
                         <th>Round</th>
                         <th>Match</th>
                         <th>Tournament / Group</th>
-                        <th>Schedule (UTC)</th>
+                        <th>Schedule (<?= e(app_tz_label()) ?>)</th>
                         <th>Venue</th>
                         <th>Status</th>
                         <th class="text-end">Action</th>
@@ -178,7 +178,7 @@ $metaJson = json_encode($tournaments, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SL
                                 <div><?= e((string) $m['tournament_name']) ?></div>
                                 <div class="text-muted"><?= e((string) ($m['stage_name'] ?: '')) ?><?= !empty($m['group_name']) ? ' · ' . e((string) $m['group_name']) : '' ?></div>
                             </td>
-                            <td class="small hk-mono"><?= !empty($m['scheduled_at_utc']) ? e(substr((string) $m['scheduled_at_utc'], 0, 16)) : 'TBD' ?></td>
+                            <td class="small hk-mono"><?= e(utc_to_local($m['scheduled_at_utc'] ?? null)) ?></td>
                             <td class="small"><?= e((string) ($m['venue_name'] ?: 'TBD')) ?></td>
                             <td><span class="hk-status-pill <?= in_array((string) $m['status'], ['live', 'innings_break'], true) ? 'hk-status-live' : ((string) $m['status'] === 'completed' ? 'hk-status-completed' : 'hk-status-upcoming') ?>"><?= e($statuses[(string) $m['status']] ?? ucfirst((string) $m['status'])) ?></span></td>
                             <td class="text-end"><a href="/matches/<?= e((string) $m['uuid']) ?>" class="btn hk-btn-primary btn-sm">Open</a></td>

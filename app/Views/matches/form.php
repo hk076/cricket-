@@ -24,7 +24,7 @@ $selectedVenue = (string) ($match['venue_uuid'] ?? '');
 <div class="d-flex align-items-center justify-content-between mb-4">
     <div>
         <h1 class="h4 fw-bold mb-1" style="color: var(--hk-primary);"><?= $mode === 'edit' ? 'Edit Match' : 'Create Match' ?></h1>
-        <p class="small text-muted mb-0">Teams must be registered in the selected tournament. All times are stored in UTC.</p>
+        <p class="small text-muted mb-0">Teams must be registered in the selected tournament. Enter times in Indian Standard Time (<?= e(app_tz_label()) ?>); they are stored safely in UTC.</p>
     </div>
     <a href="/matches" class="btn btn-outline-secondary btn-sm">&larr; Back to Matches</a>
 </div>
@@ -92,7 +92,7 @@ $selectedVenue = (string) ($match['venue_uuid'] ?? '');
                     <?php if ($err('venue_uuid')): ?><div class="invalid-feedback"><?= e($err('venue_uuid')) ?></div><?php endif; ?>
                 </div>
                 <div class="col-12 col-md-4">
-                    <label for="mScheduled" class="form-label small fw-semibold">Date &amp; Time (UTC)</label>
+                    <label for="mScheduled" class="form-label small fw-semibold">Date &amp; Time (<?= e(app_tz_label()) ?>)</label>
                     <input type="datetime-local" id="mScheduled" name="scheduled_at" value="<?= e((string) ($match['scheduled_at'] ?? '')) ?>" class="form-control<?= $err('scheduled_at') ? ' is-invalid' : '' ?>">
                     <?php if ($err('scheduled_at')): ?><div class="invalid-feedback"><?= e($err('scheduled_at')) ?></div><?php endif; ?>
                 </div>

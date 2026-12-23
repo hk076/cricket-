@@ -171,7 +171,7 @@ $baseOrigin = $scheme . '://' . $host;
                                         <?php elseif ($isObs): ?>
                                             <div class="text-muted" style="font-size: 0.72rem;">
                                                 Token: <?= !empty($lnk['has_overlay_token']) ? 'SHA-256 secured' : 'Missing' ?>
-                                                &middot; Expires: <?= !empty($lnk['expires_at_utc']) ? e(substr((string) $lnk['expires_at_utc'], 0, 16) . ' UTC') : 'Never' ?>
+                                                &middot; Expires: <?= e(utc_to_local($lnk['expires_at_utc'] ?? null, 'd M Y, h:i A', true, 'Never')) ?>
                                             </div>
                                         <?php endif; ?>
                                     </td>

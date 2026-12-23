@@ -41,7 +41,7 @@ $playersB = array_values(array_filter($match['players'] ?? [], static fn (array 
             </div>
         </div>
         <div class="meta" style="text-align:right;">
-            <strong>Date/UTC:</strong> <?= e(substr((string) ($match['scheduled_at_utc'] ?? 'TBD'), 0, 16)) ?><br>
+            <strong>Date/Time:</strong> <?= e(utc_to_local($match['scheduled_at_utc'] ?? null)) ?><br>
             <strong>Toss:</strong> <?= !empty($match['toss_winner_name']) ? e((string) $match['toss_winner_name']) . ' (' . e((string) $match['toss_decision']) . ')' : '_________________' ?>
         </div>
     </div>

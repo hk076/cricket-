@@ -39,7 +39,7 @@ $formatUtc = static function (?string $dt): string {
     if (!$dt) {
         return 'TBD';
     }
-    return substr(str_replace('T', ' ', $dt), 0, 16) . ' UTC';
+    return utc_to_local($dt);
 };
 ?>
 
@@ -253,7 +253,7 @@ $formatUtc = static function (?string $dt): string {
                     <th>Match</th>
                     <th>Tournament</th>
                     <th>Venue</th>
-                    <th>Schedule (UTC)</th>
+                    <th>Schedule (<?= e(app_tz_label()) ?>)</th>
                     <th>Status</th>
                     <th>Result</th>
                 </tr>
@@ -334,7 +334,7 @@ $formatUtc = static function (?string $dt): string {
                         <th>Action</th>
                         <th>Entity</th>
                         <th>Actor</th>
-                        <th>Timestamp (UTC)</th>
+                        <th>Timestamp (<?= e(app_tz_label()) ?>)</th>
                     </tr>
                 </thead>
                 <tbody>

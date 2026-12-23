@@ -1,6 +1,6 @@
 <?php
 /**
- * Phase 7 — Monthly Fixture Calendar View (UTC)
+ * Phase 7 — Monthly Fixture Calendar View (display timezone, IST)
  * @var string $month
  * @var string $monthLabel
  * @var string $prevMonth
@@ -18,7 +18,7 @@ $weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-4">
     <div>
         <h1 class="h4 fw-bold mb-1" style="color: var(--hk-primary);">Fixture Calendar</h1>
-        <p class="small text-muted mb-0"><?= e($monthLabel) ?> (UTC) &middot; <?= (int) $totalMatches ?> scheduled match(es).</p>
+        <p class="small text-muted mb-0"><?= e($monthLabel) ?> (<?= e(app_tz_label()) ?>) &middot; <?= (int) $totalMatches ?> scheduled match(es).</p>
     </div>
     <div class="d-flex flex-wrap gap-2">
         <a href="/fixtures" class="btn btn-outline-secondary btn-sm">Fixture List</a>
@@ -64,7 +64,7 @@ $weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
                 <?php foreach ($events as $ev): ?>
                     <a href="/matches/<?= e((string) $ev['uuid']) ?>" class="hk-calendar-event" title="<?= e((string) $ev['team_a_name'] . ' vs ' . (string) $ev['team_b_name']) ?>">
                         <div class="fw-bold"><?= e((string) $ev['team_a_short']) ?> vs <?= e((string) $ev['team_b_short']) ?></div>
-                        <div class="hk-mono text-muted"><?= e(substr((string) $ev['scheduled_at_utc'], 11, 5)) ?> UTC</div>
+                        <div class="hk-mono text-muted"><?= e(utc_to_local((string) $ev['scheduled_at_utc'], 'h:i A')) ?></div>
                     </a>
                 <?php endforeach; ?>
             </div>

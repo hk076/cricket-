@@ -224,6 +224,8 @@ $tUuid = (string) $team['uuid'];
                 <button type="submit" class="btn hk-btn-accent btn-sm px-3">Register Team</button>
             </div>
         </form>
+    <?php elseif ($canManage && $registeredTournaments !== []): ?>
+        <p class="small text-muted mb-3 pb-3 border-bottom">This team is already registered in every open tournament.</p>
     <?php endif; ?>
 
     <?php if ($registeredTournaments === []): ?>

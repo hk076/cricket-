@@ -506,7 +506,11 @@ final class PublicCricketService
             $ballsLeft = max(0, $maxBalls - $legal);
             if ($target !== null && $target > 0) {
                 $runsNeeded = max(0, $target - $runs);
-                $rrr = self::calculateRequiredRunRate($target, $runs, $legal, $maxBalls, $bpo);
+                if (self::isChaseLive((string) ($match['status'] ?? ''), (string) ($inn['status'] ?? ''), (int) $target, $runs, $ballsLeft, $wkts)) {
+                    $rrr = self::calculateRequiredRunRate((int) $target, $runs, $legal, $maxBalls, $bpo);
+                } else {
+                    $runsNeeded = null;
+                }
             }
 
             $live = [
@@ -652,6 +656,32 @@ final class PublicCricketService
     /**
      * Pure helper: exact required run rate when chasing a target.
      */
+    /**
+     * RRR is only meaningful during a live chase: a target exists, the match
+     * and innings are still in progress, runs are still needed, balls remain
+     * and the chasing side is not all out.
+     */
+    public static function isChaseLive(
+        ?string $matchStatus,
+        ?string $inningsStatus,
+        ?int $targetRuns,
+        int $currentRuns,
+        int $ballsLeft,
+        int $wicketsLost = 0,
+        int $maxWickets = 10
+    ): bool {
+        if ($targetRuns === null || $targetRuns <= 0) {
+            return false;
+        }
+        if (in_array((string) $matchStatus, ['completed', 'tied', 'no_result', 'abandoned', 'postponed', 'scheduled'], true)) {
+            return false;
+        }
+        if ($inningsStatus !== null && $inningsStatus !== '' && $inningsStatus !== 'in_progress') {
+            return false;
+        }
+        return ($targetRuns - $currentRuns) > 0 && $ballsLeft > 0 && $wicketsLost < $maxWickets;
+    }
+
     public static function calculateRequiredRunRate(
         int $targetRuns,
         int $currentRuns,

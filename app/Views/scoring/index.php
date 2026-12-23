@@ -45,14 +45,14 @@
         <div class="table-responsive">
             <table class="table table-hover align-middle hk-table mb-0">
                 <thead>
-                    <tr><th>Match</th><th>Tournament</th><th>Schedule (UTC)</th><th>Status</th><th class="text-end">Action</th></tr>
+                    <tr><th>Match</th><th>Tournament</th><th>Schedule (<?= e(app_tz_label()) ?>)</th><th>Status</th><th class="text-end">Action</th></tr>
                 </thead>
                 <tbody>
                     <?php foreach ($readyMatches as $m): ?>
                         <tr>
                             <td class="fw-semibold"><?= e((string) $m['team_a_name']) ?> vs <?= e((string) $m['team_b_name']) ?></td>
                             <td class="small"><?= e((string) $m['tournament_name']) ?></td>
-                            <td class="small hk-mono"><?= !empty($m['scheduled_at_utc']) ? e(substr((string) $m['scheduled_at_utc'], 0, 16)) : 'TBD' ?></td>
+                            <td class="small hk-mono"><?= e(utc_to_local($m['scheduled_at_utc'] ?? null)) ?></td>
                             <td><span class="hk-status-pill hk-status-upcoming"><?= e(ucfirst((string) $m['status'])) ?></span></td>
                             <td class="text-end text-nowrap">
                                 <a href="/scoring/<?= e((string) $m['uuid']) ?>" class="btn hk-btn-primary btn-sm">Open Scorer</a>

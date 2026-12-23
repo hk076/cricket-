@@ -47,7 +47,7 @@ $tUuid = (string) $tournament['uuid'];
                                     <div class="small text-muted"><?= e(trim(($m['stage_name'] ?? '') . ' ' . ($m['group_name'] ?? ''))) ?></div>
                                 <?php endif; ?>
                             </td>
-                            <td class="small text-muted"><?= !empty($m['scheduled_at_utc']) ? e(substr((string) $m['scheduled_at_utc'], 0, 16) . ' UTC') : 'TBA' ?></td>
+                            <td class="small text-muted"><?= e(utc_to_local($m['scheduled_at_utc'] ?? null, 'd M Y, h:i A', true, 'TBA')) ?></td>
                             <td class="small text-muted"><?= e((string) ($m['venue_name'] ?: '—')) ?></td>
                             <td class="small">
                                 <span class="hk-status-pill <?= in_array((string) $m['status'], ['live', 'innings_break', 'super_over'], true) ? 'hk-status-live' : ((string) $m['status'] === 'completed' ? 'hk-status-completed' : 'hk-status-other') ?>">

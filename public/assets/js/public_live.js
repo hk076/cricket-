@@ -228,7 +228,7 @@
             if (eqEl) {
                 if (match.result_summary) {
                     eqEl.textContent = match.result_summary;
-                } else if (live.target_runs !== null && live.target_runs !== undefined) {
+                } else if (live.target_runs !== null && live.target_runs !== undefined && live.runs_needed !== null && live.runs_needed !== undefined) {
                     eqEl.textContent = 'Target ' + live.target_runs + ' · Need ' + (live.runs_needed ?? 0) + ' runs from ' + (live.balls_remaining ?? 0) + ' balls';
                 } else if (live.has_innings) {
                     eqEl.textContent = 'Innings in progress';

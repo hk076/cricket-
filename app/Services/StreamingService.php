@@ -435,9 +435,13 @@ final class StreamingService
             $target = $activeInn['target_runs'] !== null ? (int) $activeInn['target_runs'] : null;
             $ballsLeft = max(0, $maxBalls - $legal);
             $runsNeeded = ($target !== null && $target > 0) ? max(0, $target - $runs) : null;
-            $rrr = ($target !== null && $target > 0)
-                ? PublicCricketService::calculateRequiredRunRate($target, $runs, $legal, $maxBalls, $bpo)
+            $chaseLive = PublicCricketService::isChaseLive((string) ($overlay['status'] ?? ''), (string) ($activeInn['status'] ?? ''), $target, $runs, $ballsLeft, $wkts);
+            $rrr = $chaseLive
+                ? PublicCricketService::calculateRequiredRunRate((int) $target, $runs, $legal, $maxBalls, $bpo)
                 : null;
+            if (!$chaseLive) {
+                $runsNeeded = null;
+            }
 
             $sId = (int) ($st['striker_player_id'] ?? 0);
             $nsId = (int) ($st['non_striker_player_id'] ?? 0);

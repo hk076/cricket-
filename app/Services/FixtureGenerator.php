@@ -333,6 +333,7 @@ final class FixtureGenerator
 
     /**
      * Assign UTC schedule timestamps across generated matches.
+     * Start date/time are wall-clock values in \$localTz (UTC when null).
      *
      * @param array<int, array<string, mixed>> $fixtures
      * @param int[] $venueIds
@@ -344,7 +345,8 @@ final class FixtureGenerator
         string $firstSlotHm = '09:30',
         int $matchesPerDay = 2,
         int $daysInterval = 1,
-        array $venueIds = []
+        array $venueIds = [],
+        ?\DateTimeZone $localTz = null
     ): array {
         if ($fixtures === []) {
             return [];
@@ -356,7 +358,7 @@ final class FixtureGenerator
 
         if ($startDateYmd !== null && preg_match('/^\d{4}-\d{2}-\d{2}$/', $startDateYmd)) {
             $timePart = preg_match('/^\d{2}:\d{2}$/', $firstSlotHm) ? $firstSlotHm : '09:30';
-            $baseDt = \DateTimeImmutable::createFromFormat('Y-m-d H:i', $startDateYmd . ' ' . $timePart, new \DateTimeZone('UTC')) ?: null;
+            $baseDt = \DateTimeImmutable::createFromFormat('Y-m-d H:i', $startDateYmd . ' ' . $timePart, $localTz ?? new \DateTimeZone('UTC')) ?: null;
         }
 
         $venueCount = count($venueIds);
@@ -369,7 +371,7 @@ final class FixtureGenerator
                 $slotDt = $baseDt
                     ->modify('+' . ($dayBucket * $safeInterval) . ' days')
                     ->modify('+' . ($slotInDay * 4) . ' hours');
-                $fx['scheduled_at_utc'] = $slotDt->format('Y-m-d H:i:s');
+                $fx['scheduled_at_utc'] = $slotDt->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
             } else {
                 $fx['scheduled_at_utc'] = null;
             }

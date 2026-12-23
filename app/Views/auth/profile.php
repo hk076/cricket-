@@ -114,8 +114,8 @@ $verified = !empty($user['email_verified_at']);
                     <tr>
                         <th>Device</th>
                         <th>IP Address</th>
-                        <th>Last Active (UTC)</th>
-                        <th>Expires (UTC)</th>
+                        <th>Last Active (<?= e(app_tz_label()) ?>)</th>
+                        <th>Expires (<?= e(app_tz_label()) ?>)</th>
                         <th class="text-end">Action</th>
                     </tr>
                 </thead>
@@ -129,8 +129,8 @@ $verified = !empty($user['email_verified_at']);
                                 <?php endif; ?>
                             </td>
                             <td class="hk-mono"><?= e((string) ($s['ip_address'] ?? '-')) ?></td>
-                            <td><?= e((string) $s['last_activity_at']) ?></td>
-                            <td><?= e((string) $s['expires_at']) ?></td>
+                            <td><?= e(utc_to_local((string) $s['last_activity_at'], 'd M Y, h:i A', false)) ?></td>
+                            <td><?= e(utc_to_local((string) $s['expires_at'], 'd M Y, h:i A', false)) ?></td>
                             <td class="text-end">
                                 <?php if ((int) ($s['is_current'] ?? 0) !== 1): ?>
                                     <form method="post" action="/profile/sessions/revoke" class="d-inline">
@@ -160,7 +160,7 @@ $verified = !empty($user['email_verified_at']);
             <table class="table hk-table table-bordered align-middle mb-0 small">
                 <thead>
                     <tr>
-                        <th>Date / Time (UTC)</th>
+                        <th>Date / Time (<?= e(app_tz_label()) ?>)</th>
                         <th>Result</th>
                         <th>IP Address</th>
                         <th>Detail</th>
@@ -169,7 +169,7 @@ $verified = !empty($user['email_verified_at']);
                 <tbody>
                     <?php foreach ($loginHistory as $entry): ?>
                         <tr>
-                            <td><?= e((string) $entry['created_at']) ?></td>
+                            <td><?= e(utc_to_local((string) $entry['created_at'], 'd M Y, h:i A', false)) ?></td>
                             <td class="fw-semibold <?= (int) $entry['succeeded'] === 1 ? 'text-success' : 'text-danger' ?>">
                                 <?= (int) $entry['succeeded'] === 1 ? 'Succeeded' : 'Failed' ?>
                             </td>

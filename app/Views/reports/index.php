@@ -88,7 +88,7 @@
             <table class="table table-sm hk-table mb-0 align-middle small">
                 <thead>
                     <tr>
-                        <th>Time (UTC)</th>
+                        <th>Time (<?= e(app_tz_label()) ?>)</th>
                         <th>Action</th>
                         <th>Entity</th>
                         <th>Actor</th>
@@ -98,7 +98,7 @@
                 <tbody>
                     <?php foreach ($auditLogs as $log): ?>
                         <tr>
-                            <td class="hk-mono text-muted text-nowrap"><?= e(substr((string) ($log['created_at'] ?? ''), 0, 19)) ?></td>
+                            <td class="hk-mono text-muted text-nowrap"><?= e(utc_to_local($log['created_at'] ?? null, 'd M Y, h:i:s A', false, '')) ?></td>
                             <td><span class="fw-semibold" style="color: var(--hk-primary);"><?= e((string) ($log['action'] ?? '')) ?></span></td>
                             <td><?= e((string) ($log['entity_type'] ?? '')) ?><?= !empty($log['entity_id']) ? ' #' . (int) $log['entity_id'] : '' ?></td>
                             <td><?= e((string) ($log['actor_name'] ?? 'System')) ?></td>

@@ -53,7 +53,17 @@
     if (!value) {
       return 'TBD';
     }
-    return String(value).replace('T', ' ').slice(0, 16) + ' UTC';
+    var iso = String(value).replace(' ', 'T');
+    if (!/Z|[+-]\d{2}:?\d{2}$/.test(iso)) iso += 'Z';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) {
+      return String(value).replace('T', ' ').slice(0, 16) + ' UTC';
+    }
+    try {
+      return d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }) + ' IST';
+    } catch (e) {
+      return String(value).replace('T', ' ').slice(0, 16) + ' UTC';
+    }
   }
 
   function setViewState(mode, message) {

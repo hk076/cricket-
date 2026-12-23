@@ -79,7 +79,9 @@ $maxLegalBalls = $activeInnings ? (int) $activeInnings['max_legal_balls'] : 0;
 $targetRuns = ($activeInnings && $activeInnings['target_runs'] !== null) ? (int) $activeInnings['target_runs'] : null;
 $runsNeeded = $targetRuns !== null ? max(0, $targetRuns - $totalRuns) : null;
 $ballsRemaining = $maxLegalBalls > 0 ? max(0, $maxLegalBalls - $legalBalls) : 0;
-$reqRunRate = ($targetRuns !== null && $ballsRemaining > 0)
+$reqRunRate = ($targetRuns !== null && $ballsRemaining > 0 && $runsNeeded > 0
+    && $activeInnings && (string) $activeInnings['status'] === 'in_progress'
+    && !in_array((string) $match['status'], ['completed', 'tied', 'no_result', 'abandoned'], true))
     ? round(($runsNeeded / $ballsRemaining) * $bpo, 2)
     : null;
 
@@ -807,14 +809,14 @@ $matchStatus = (string) $match['status'];
             <h2 class="h6 fw-bold mb-2 hk-console-title">Scoring Audit &amp; Revision History</h2>
             <div class="table-responsive">
                 <table class="table table-sm mb-0">
-                    <thead><tr><th>Type</th><th>Reason</th><th>By</th><th>Time (UTC)</th></tr></thead>
+                    <thead><tr><th>Type</th><th>Reason</th><th>By</th><th>Time (<?= e(app_tz_label()) ?>)</th></tr></thead>
                     <tbody>
                         <?php foreach ($revisions as $rev): ?>
                             <tr>
                                 <td><span class="hk-status-pill hk-status-other"><?= e((string) $rev['revision_type']) ?></span></td>
                                 <td class="small"><?= e((string) $rev['reason']) ?></td>
                                 <td class="small"><?= e((string) $rev['revised_by_name']) ?></td>
-                                <td class="small hk-mono"><?= e(substr((string) $rev['created_at'], 0, 19)) ?></td>
+                                <td class="small hk-mono"><?= e(utc_to_local((string) $rev['created_at'], 'd M Y, h:i:s A', false)) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
