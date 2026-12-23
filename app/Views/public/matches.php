@@ -116,5 +116,5 @@ $actionUrl = match ($mode) {
 
 <?php if ($mode === 'live'): ?>
     <div class="small text-muted text-end mt-3" id="hk-live-clock"></div>
-    <script src="/assets/js/public_live.js" defer></script>
+    <script src="/assets/js/public_live.js?v=2" defer></script>
 <?php endif; ?>

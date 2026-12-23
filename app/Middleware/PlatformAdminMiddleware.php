@@ -39,7 +39,7 @@ final class PlatformAdminMiddleware
             if ($request->expectsJson()) {
                 return Response::json(false, 'Forbidden: platform administrator access required.', null, [], 403);
             }
-            return new Response('403 Forbidden — Platform administrator access required.', 403, ['Content-Type' => 'text/plain; charset=UTF-8']);
+            return Response::errorPage(403, 'Platform administrator access is required for this page.', $request);
         }
 
         TenantContext::set(

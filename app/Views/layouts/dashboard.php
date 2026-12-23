@@ -106,6 +106,6 @@ $partialsDir = APP_PATH . '/Views/partials';
     <script src="/assets/js/advanced-tools.js?v=4" defer></script>
     <script src="/assets/js/phase15-tools.js?v=1" defer></script>
     <script src="/assets/js/pwa.js?v=5" defer></script>
-    <script src="/assets/js/dashboard.js" defer></script>
+    <script src="/assets/js/dashboard.js?v=2" defer></script>
 </body>
 </html>

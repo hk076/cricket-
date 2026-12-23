@@ -315,6 +315,6 @@ $lastSix = is_array($live['last_six'] ?? null) ? $live['last_six'] : [];
         <div id="ovSlateCard" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);min-width:460px;max-width:86vw;padding:26px 38px;border-radius:16px;background:linear-gradient(145deg,rgba(7,19,38,.96),rgba(11,31,77,.98));border:2px solid #f97316;box-shadow:0 24px 60px rgba(0,0,0,.65);text-align:center;"></div>
     <?php endif; ?>
 </div>
-<script src="/assets/js/overlay.js" defer></script>
+<script src="/assets/js/overlay.js?v=2" defer></script>
 </body>
 </html>

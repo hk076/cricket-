@@ -29,7 +29,7 @@ final class CsrfMiddleware
             if ($request->expectsJson()) {
                 return Response::json(false, 'Invalid or missing CSRF token.', null, [], 419);
             }
-            return new Response('419 Page Expired — Invalid CSRF token.', 419, ['Content-Type' => 'text/plain; charset=UTF-8']);
+            return Response::errorPage(419, 'Your session form expired. Please go back, refresh the page and try again.', $request);
         }
 
         return $next($request);

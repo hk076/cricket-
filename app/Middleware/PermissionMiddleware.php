@@ -22,7 +22,7 @@ final class PermissionMiddleware
             if ($request->expectsJson()) {
                 return Response::json(false, 'Forbidden: insufficient permissions.', null, [], 403);
             }
-            return new Response('403 Forbidden — Insufficient permissions.', 403, ['Content-Type' => 'text/plain; charset=UTF-8']);
+            return Response::errorPage(403, 'You do not have permission to open this page.', $request);
         }
 
         return $next($request);

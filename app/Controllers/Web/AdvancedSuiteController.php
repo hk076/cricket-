@@ -95,7 +95,7 @@ final class AdvancedSuiteController
         $uuid = trim((string) $request->param('uuid', ''));
         $profile = (new PublicCricketService())->getPlayerProfile($uuid);
         if ($profile === null) {
-            return new Response('Player card not found or private.', 404, ['Content-Type' => 'text/plain; charset=UTF-8']);
+            return Response::errorPage(404, 'Player card not found or private.', $request);
         }
         $shareUrl = self::baseOrigin() . '/player/' . rawurlencode($uuid);
         return Response::view('public/player_card', [
@@ -660,7 +660,7 @@ final class AdvancedSuiteController
         $uuid = trim((string) $request->param('uuid', ''));
         $match = $this->repo->findMatchFullForPrint($orgId, $uuid);
         if (!$match) {
-            return new Response('Match not found.', 404, ['Content-Type' => 'text/plain; charset=UTF-8']);
+            return Response::errorPage(404, 'Match not found.', $request);
         }
         return Response::view('matches/print_sheet', [
             'match' => $match,

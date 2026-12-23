@@ -489,5 +489,5 @@ $isLiveState = in_array((string) $m['status'], ['live', 'innings_break', 'super_
     <?php endif; ?>
 </div>
 
-<script src="/assets/js/public_live.js" defer></script>
+<script src="/assets/js/public_live.js?v=2" defer></script>
 <script src="/assets/js/phase16-pro.js?v=1" defer></script>
